@@ -4,6 +4,8 @@
 
 *Changes: v2 working title "NEST AI infrastructure", NEST Desktop as MCP server and client · v2.1 NEST Server API as backend of `nest-mcp` (checked against the source) · v2.2 NESTML Server with per-session compiled models · v2.3 standard AI/MCP interface concept (WP0) · v3.1 NEST Desktop provides UI components for MCP clients (MCP Apps) · **v3 consistency pass**: architecture overview, D1/D3 updated, new D8/D9, objectives and milestones, risks and open questions updated.*
 
+*Open tasks (what is missing): [NEST_AI_open_tasks.md](NEST_AI_open_tasks.md).*
+
 *Sources: [DFG_12-19_eResearch_guidelines.md](DFG_12-19_eResearch_guidelines.md), [DFG_e-Research-Technologien_Call.md](DFG_e-Research-Technologien_Call.md), `materials/` (NEST Desktop draft, interviews, survey, workshop notes).*
 
 ---
