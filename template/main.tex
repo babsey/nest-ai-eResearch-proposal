@@ -1,0 +1,266 @@
+% !TeX encoding = utf-8
+%%% alternativ: !TeX encoding = windows-1252
+%%% alternativ: encoding = ISO-8859-1
+
+% % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % %
+% % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % %
+%
+%   Main document of the 
+%              DFG eResearch Proposal - NEST Desktop
+%
+%   The main project location is on JuGit:
+%
+%     https://jugit.fz-juelich.de/csn/administration/proposals/dfg-eresearch-proposal-nest-desktop
+%
+%   If you need access please contact
+%      Chioma Onyeagusi <f.onyeagusi@fz-juelich.de>,
+%      Dennis Terhorst <d.terhorst@fz-juelich.de>, or
+%      Sebastian Spreizer <spreizer@uni-trier.de>
+%
+% % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % %
+% % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % % %
+
+%\documentclass[a4paper,11pt,draft]{article}
+\documentclass[a4paper,11pt]{article}
+
+\PassOptionsToPackage{table,usenames,x11names,dvipsnames}{xcolor}
+
+\newcommand{\trenneAbschnitte}{\newpage}
+%\newcommand{\trenneAbschnitte}{}
+
+\newcommand{\COMMENT}[1]{}
+
+\usepackage{standalone}
+\usepackage{pgfgantt}
+%\usepackage[binary-units = true, exponent-product = \cdot]{siunitx}
+%\sisetup{detect-all}
+
+\usepackage{caption}
+\captionsetup[figure]{font=small,labelfont=small, skip=6pt, name=Fig.}
+
+\usepackage{geometry}
+\geometry{verbose,a4paper,tmargin=25mm,bmargin=15mm,lmargin=25mm,rmargin=20mm,nomarginpar}
+%\geometry{showframe}
+
+\usepackage{setspace}
+
+
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{helvet}
+
+\usepackage{eurosym}
+
+\usepackage{array}
+\usepackage{float}
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=magenta,      
+    urlcolor=blue,
+    pdftitle={eResearch: NEST Desktop},
+    pdfpagemode=FullScreen,
+    citecolor=blue
+    }
+
+\urlstyle{same}
+
+
+\usepackage{german}
+%%\usepackage{epsf}
+%%\usepackage{lucidabr}
+%\usepackage[latin1]{inputenc}
+\usepackage[utf8]{inputenc}
+%\usepackage[ansinew]{inputenc}
+%\usepackage{hyperref}
+\usepackage{amsmath}
+\usepackage{amssymb}
+%\usepackage{a4wide}
+%\usepackage{wrapfig}
+\usepackage{calc}
+
+%\usepackage[table,usenames,dvipsnames]{xcolor}
+
+\usepackage{graphicx}
+\usepackage{graphics}
+%\usepackage{sftitle}
+\usepackage{url}
+%\usepackage{pstricks,pst-node,pst-tree}
+\usepackage{boxedminipage}      % Boxed minipages
+\usepackage{xspace}
+\usepackage{multicol}
+
+\usepackage{tcolorbox}
+
+\usepackage{wrapfig}
+\usepackage{floatflt}
+\usepackage{float}
+
+%\renewcommand{\baselineskip}{6pt}
+
+\usepackage{listings}
+\lstset
+{  %basicstyle=\tiny,
+    %basicstyle=\fontsize{8}{10}\ttfamily,
+    basicstyle=\footnotesize\ttfamily,
+    numbers=left,
+    stepnumber=1,
+    showstringspaces=false,
+    tabsize=1,
+    %breaklines=true,
+    breakatwhitespace=false,
+    flexiblecolumns=true
+    }
+
+
+\usepackage{soul}
+
+\newcommand{\myinput}[1]{\input{abschnitte/#1}}
+\newcommand{\fillin}[1]{\fbox{\large \bf #1}}
+\newcommand{\related}[1]{\stackrel{\footnotesize #1\%\ \text{Konf.}}{=\!\!=\!\!=\!\!=\!\!=\!\!\Longrightarrow}}
+\newcommand{\hypo}[1]{($\rightarrow$#1)}
+
+\newcommand{\doi}[1]{DOI: \href{https://doi.org/#1}{#1}}
+
+\parindent 0pt
+%\parskip 4pt minus 2pt
+
+\renewcommand{\arraystretch}{1.25}
+
+% Editorial Commands
+\newcommand{\boxedtext}[1]{\mbox{\scriptsize\bfseries\textsf{#1}}} %% was fbox
+\newcommand{\nota}[2]{
+	\boxedtext{#1}{
+		\small$\blacktriangleright$\emph{\textsl{#2}}$\blacktriangleleft$
+	}
+}
+
+%\newcommand\DETAILS[1]{\colorbox{yellow}{\nota{DETAILS}{#1}}}
+
+\newcommand\CHECK[1]{\hl{#1}}
+
+\newcommand\todo[1]{{ \color{red}\nota{TODO}{#1}}} % Wichtig: Vor oder nach \todo{} Leerzeichen entfernen
+%\renewcommand\todo[1]{} % todos ein-/ausschalten
+
+\newcommand\veraltet[1]{{ \color{blue}\nota{ALT}{#1}}} % Wichtig: Vor oder nach \todo{} Leerzeichen entfernen
+\renewcommand\veraltet[1]{} % todos ein-/ausschalten
+
+
+\newcommand{\xdetails}[1]{#1}
+\renewcommand{\xdetails}[1]{}
+
+\newcommand{\xtodo}[1]{\todo{ALT: #1}}
+\renewcommand{\xtodo}[1]{}
+
+
+\newcommand{\xdraft}[1]{#1}
+
+
+\newcommand{\xcomment}[2]{ {\large \bf #1}}
+
+%\newcommand{\xcomment}[2]{#2}
+
+% \usepackage{enumitem}
+\usepackage[shortlabels]{enumitem}
+
+
+\usepackage{tabularx}
+\usepackage[table]{xcolor}
+
+\newcommand{\grey}{\cellcolor{lightgray}}
+
+\newcommand{\ueberschrift}[2]{
+       \vspace{\baselineskip}
+       \noindent
+       \begin{tabularx}{\textwidth}{@{}lX@{}}  
+                   \normalsize \bf #1 &  \normalsize \bf #2 
+      \end{tabularx}}
+
+%\date{}
+
+\usepackage{lastpage}
+\usepackage{fancyhdr}
+
+\newcommand{\project}{Rapid Prototyping...}
+% German Title: KI-gestützte interaktive Analyse von Workflow-Provenienz zur Steigerung der Reproduzierbarkeit in der Elektrophysiologie
+
+% Keyword(s) German: Elektrophysiologische Ableitungen, KI-basierte Datenanalyse, Scientific Workflows, Provenienz, Visuelle Datenanalyse, Reproduzierbarkeit, Graphähnlichkeit
+% Keyword(s) English: Electrophysiological Recordings, AI-Based Data Analysis, Scientific Workflows, Provenance, Visual Data Analysis, Reproducability, Graph Similarity
+\newcommand{\acronym}{Acronym}
+
+\newcounter{maxpages}
+\setcounter{maxpages}{15}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+%\cfoot{\rule{\textwidth}{0.5pt}\ \\[6pt]\footnotesize\color{gray}{Beschreibung des Vorhabens - Projektanträge\hfill Page \thepage\ of \pageref{LastPage}}}
+%\cfoot{\ \\[6pt]\footnotesize\color{gray}{Vorlage: DFG-Vordruck 53.01 -- 04/20}}
+%\chead{\color{gray}{\small \project \hfill Seite \thepage\ von \pageref{LastPage}}}
+
+%\fancyfoot[L]{\footnotesize\color{gray}{Vorlage: DFG-Vordruck 53.01 -- 09/22}}
+%\fancyhead[L]{\color{gray}{\footnotesize \project \hfill page \thepage\ of max. \thelastpage}}
+\fancyhead[L]{\color{gray}{\footnotesize DFG form 53.01 -- 09/25 \hfill page \thepage\ of max. \themaxpages}}
+
+
+\setlength{\headheight}{13.6pt}% ...at least 13.59999pt
+
+
+% for cross-referencing list items
+\makeatletter
+\def\namedlabel#1#2{\begingroup
+    #2%
+    \def\@currentlabel{#2}%
+    \phantomsection\label{#1}\endgroup
+}
+\makeatother
+
+
+
+\usepackage[
+    style=trad-abbrv,
+    defernumbers=true,
+    maxnames=5,
+    eprint=false,
+    isbn=false
+]{biblatex}
+% \addbibresource{bib/literature.bib}
+% \addbibresource{bib/denker.bib}
+% \addbibresource{bib/bergmann.bib}
+% \addbibresource{bib/weyers.bib}
+\addbibresource{bib/references.bib}
+
+% Bibitem formatting
+% \DefineBibliographyStrings{english}{
+%   and = {\&},
+% }
+\DeclareBibliographyCategory{highlighted}
+\AtEveryBibitem{%
+    % Avoid some rogue fields that cause issues with certain styles
+    \clearfield{urlyear}
+    \clearfield{urlmonth}
+    \clearlist{language}
+
+    % Uncomment to abbreviate titles in bibliography entries
+    %\clearfield{title}
+
+    % Highlight entries in the highlighted group, and make sure that all authors are printed in the highlighted group
+    \ifcategory{highlighted}
+        {\defcounter{maxnames}{99}\bfseries\color{DodgerBlue4}}
+        {\defcounter{maxnames}{5}} % reset maxnames counter
+}
+
+
+\begin{document}
+
+% TODO: Update footnote with new DFG logo and addresses etc. 
+\setcounter{maxpages}{15}
+\setstretch{1.0}
+\include{part_one}
+
+\setcounter{maxpages}{10}
+\setcounter{page}{1}
+\setstretch{1.0}
+\include{part_two}
+
+\end{document}

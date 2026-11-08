@@ -1,0 +1,438 @@
+{\bf Project Description – Project Proposals} \\
+\ \\
+{\bf Prof. Dr. Benjamin Weyers}\\
+{\bf Prof. Dr. Markus Diesmann}\\
+{\bf Prof. Dr. Sonja Grün}\\
+{\bf Prof. Dr. Abigail Morrison}\\
+{\bf Dr. Sebastian Spreizer}\\
+{\bf Dr. Michael Denker}\\
+% MDe: Decide how many and which PIs to include -- being included means the position of that person cannot be funded.
+% {\bf Dr. Cristiano K\"ohler}\\
+% {\bf Dr. Charl Linssen}\\
+\ \\
+{\bf \acronym~--~\project}\\
+
+\hrule
+
+
+%Title
+%English: NEST Desktop
+%German: NEST Desktop
+
+% Abstract goes here [3000 characters], german and english, easy to understand
+% 
+% In English
+
+%
+% In German
+
+
+
+{\bf Project Description}
+%Sections 1-3 must not exceed 15 pages in total.
+
+Neuroscience increasingly depends on the ability to summarize the complex structure and activity dynamics of neuronal circuits in mathematical models~\cite{Aertsen:2023}.
+These models are non-linear even at the level of single nerve cells, and neuronal networks have a complex recurrently coupled topology~\cite{Sterratt:2023}.
+These properties make it difficult to obtain an intuitive understanding of the equations, and often analytically solvable ad hoc models are not sufficiently accurate to describe biological phenomena~\cite{Kandel:2021}.
+Therefore, numerical simulation has become the third pillar of neuroscience, in addition to experiment and theory~\cite{Aertsen:2023}.
+The leading simulation code for the level of resolution of neurons and synapses is NEST Simulator~\cite{NEST:2007}.
+The code scales from laptops to supercomputers and has established itself as a reference for neuromorphic computing systems in terms of accuracy, speed, and energy demands~\cite{Kunkel:2014}.
+In the computational neuroscience community, Python is the primary user interface for the simulation and data analysis codes.
+Furthermore, the community has agreed on Python as a glue between tools that enables the construction of digital workflows.
+In contrast, in the area of analysis and visualization of electro-physiological data, no generally accepted framework has emerged.
+However, the Elephant analysis toolbox~\cite{Denker:2018} collects reliable implementations of electrophysiology analysis algorithms and represents the counterpart of the NEST simulation code.
+The focus on programmatic interfaces (models and analysis tasks are textually expressed as computer programs) has the advantage of increasing reproducibility and of supporting complex projects.
+It enables the interoperability of tools in which new developments can be built on existing well-tested foundations%~\cite{}.
+This leads to stronger interactions between tool communities and to increased testing and adaptation of tools in diverse usage scenarios.
+However, the central disadvantage of the tool is the first need to learn programming (e.g. Python) and master a complex installation process.
+This may hamper or even prohibit research that is only possible with the mentioned tools.
+
+\ueberschrift{1}{Starting Point}
+% Motivation 
+
+% Bedarfsanalyse
+% - extensible analysis approach, export results for external usage (UE)
+% - educational purpose of Elephant / NESTML application (UE, AA)
+% - HPC as target plattform (AA) -> unicore?
+% - specific models / usecases for industry (MB) -> KG ?
+% - parameter space screen analysis (Elephant) of models (BK)
+% - 
+
+% Deprecated
+% - professional code development in github workflow
+% - regular software releases and patches for Linux, MacOS and Windows
+% - well maintained documentation and lecture workflows
+
+% Umfeldanalyse
+% - community of NEST simulator, NESTML builder and Elephant analytics
+% - service infrastructure (EBRAINS 2.0)
+% - other GUIs for neuro simulators, Nengo GUI, NetPyNE UI
+
+NEST Simulator has been used in teaching and training undergraduate and advanced courses in computational neuroscience for about two decades.
+%Initially, Mathematica Notebooks were used as an interface to NEST to express simulation experiments and document the results.
+%Five years ago, Mathematica was replaced by a radically different approach.
+The web application NEST Desktop~\cite{Spreizer:2021} enables the student to construct a neuronal network model graphically, simulate it, and explore the results interactively.
+Thus, no programming skills are required, leaving the student and the lecturer free to concentrate on neuroscience from day one.
+This has dramatically accelerated the acquisition of knowledge about the biophysics and information processing of neuronal networks.
+Within the same time frame of a semester, students can advance to much more sophisticated questions.
+With its development over the last years, funded by the Human Brain Project (HBP) and its successful integration into EBRAINS 2.0 (the resulting research infrastructure developed by the Human Brain Project), it is easy to access and use by students all over the world \footnote{\url{https://ebrains.eu/data-tools-services/tools/nest-desktop}}.
+A final push for NEST Desktop came with the Corona crisis where classroom teaching had to be replaced with distance/remote teaching within days.
+Thanks to the installation-free concept, NEST Desktop based courses, in which the students accessed the simulation servers from their laptops or tablets at home, could be rolled out immediately.
+This stress test enabled us to further improve the user experience of NEST Desktop in the subsequent months.
+Recently, several research labs exert NEST Desktop in their lecture session.
+More than 650 students practice NEST Desktop in STEM labs during multiple lecture sessions (January '24 to April '26)  using EBRAINS 2.0 online service.\footnote{\url{https://www.deib.polimi.it/eng/people/details/669646}}
+Presenting and promoting NEST Desktop at a variety of scientific conferences and workshops has made us acutely aware of the increasing demand for interactive visual tools not only for education but also for professional scientific workflows, especially for such cases where the rapid prototyping of neural network models is a crucial part of theory development and advanced simulation-based analysis of experimental data.
+This led to the innovative concept of rapid prototyping and exploration in computational neuroscience.
+
+% ...
+
+\ueberschrift{1.1}{Rapid prototyping as novel approach to modeling in neuroscience}
+% Bedarfsanalyse
+
+The current version of NEST Desktop focuses on the dynamics of neuronal networks with basic characteristics of the single neuron and the synapse encoded in well-established and commonly used models.
+However, advanced scientific projects require modification of the equations of neuron and synapse models.
+The domain specific language NESTML~\cite{Linssen:2025} has been developed to describe neuron and synapse dynamics in a succinct and simple domain-specific language.
+The idea in this proposal is to integrate NESTML into NEST Desktop such that new neuron and synapse models can be defined interactively and made immediately available in the NEST simulation engine running on the server.
+Consequently, the neuroscientist can define, explore and modify new dynamical entities in an iterative fashion without ever leaving NEST Desktop.
+
+% 28.07.2026, written by Charl (NESTML)
+
+NESTML is a domain-specific language (DSL) for the neuron and synapse models that constitute a (spiking) neural network. The language is agnostic of the numerical methods used for simulating the model, or which simulation platform is used; this makes the language itself completely independent of implementation details. To enable efficient and large-scale simulation of the models, the language is combined with a code generation toolchain, that, in addition to syntactically and semantically validating the models, generates high-performance code for specific platforms. The combination of a DSL with a code generation toolchain enables accessible high-performance simulation for computational neuroscience researchers and developers. Additionally, a standard model interchange format like NESTML helps in making models more findable, accessible, interoperable, and reusable (“FAIR” principles).
+
+As computational neuroscience progresses toward increasingly biological realism, single-neuron and synapse models, such as multi-compartmental dynamics, complex receptor kinetics, and activity-dependent plasticity mechanisms like Spike-Timing-Dependent Plasticity (STDP), have grown in mathematical complexity. Designing, debugging, and fine-tuning these dynamics directly within large-scale network configurations is inherently inefficient and prone to error. We propose extending NEST Desktop with dedicated "Single Neuron Workbench" and "Single Synapse Workbench" modules to bridge the gap between the NESTML DSL-based model definition, and GUI-driven simulation. By establishing a direct, bi-directional coupling between the NEST Desktop GUI and the NESTML DSL and code generation, researchers can visually edit existing NESTML code or construct new model equations graphically within the GUI. This module allows users to rapidly execute targeted stimulus protocols, explore multi-dimensional parameter spaces, and immediately evaluate low-level phenomena (such as firing rates, membrane voltage traces, or STDP pairing windows), accelerating the development of models and the adpotion of existing models for the purposes of the network simulation set out by the user.
+
+This workflow drastically lowers the barrier to entry for model building, while accelerating the iteration cycle for expert computational neuroscientists. Once a single-neuron or single-synapse model is validated and parameter-tuned within its respective workbench, it can be seamlessly instantiated into the NEST Desktop network builder as a standard, already-tested building block. Users can transition effortlessly from inspecting individual synaptic weight changes under precise pre- and postsynaptic spike timings to observing how millions of these identical synapses shape emergent network dynamics across large-scale circuits. By tightly coupling the code-generation power of NESTML with the intuitive graphical workflow of NEST Desktop, this approach provides a unified pipeline from low-level equation design to large-scale network exploration.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.9\textwidth]{figures/NESTML_interface_concept.png}
+\caption{NESTML interface}
+\end{figure}
+
+\vspace{1cm}
+
+... DESCRIPTION of NESTML Interface ... [CHARL, POOJA]
+
+\vspace{1cm}
+
+%%%
+
+Simulations with NEST Desktop result in data such as time series of action potentials of the model neurons or the time courses of their membrane potentials.
+For the original audience of NEST Desktop, the student in the classroom, it is sufficient to be able to inspect simple statistics of these measures over time or across neurons.
+NEST Desktop includes this functionality in the form of algorithms and visualizations computed on the client device and expressed in the implementation language of NEST Desktop JavaScript.
+This is, however, unfit for professional use.
+The neuroscientist needs access to advanced statistical tools that can efficiently process large amounts of data.
+To overcome this limitation, we will give NEST Desktop access to the most widely-used statistical measures in the Elephant analysis toolbox and implement server-side computing in the same way as it has been done for the simulation engine NEST.
+In this way, the neuroscientist is equipped with a digital environment that represents the full cycle of model investigation.
+New ideas can immediately be tried out without ever resorting to a programmatic interface or a compiler.
+From the perspective of the neuroscientist, the whole workflow is completely installation-free, as all computations are carried out by the digital research infrastructure. \\
+
+To gather a comprehensive needs assessment, we conducted a two-stage evaluation consisting of structured workshops and an online survey.
+First, we held individual online workshops with four potential user candidates sequentially.
+These candidates represented key domain perspectives: computational neurophysics and theory, neuro-engineering and education, clinical and industrial neurotechnology, and experimental biology and teaching.
+During these workshops, we demonstrated prototypes of NEST Desktop featuring the proposed integrations of NESTML and Elephant.
+Following the workshops, we surveyed the participants about their specific workflows and requirements to identify what is needed for them to adopt NEST Desktop in their teaching and research.
+Second, to substantiate the qualitative feedback from these interviews, we distributed an online questionnaire to user groups.
+This survey gathered twelve responses in total, consisting of five fully completed and seven partially completed questionnaires.
+A core theme that emerged across both workshops and the survey was the critical need for a fully hosted and maintained server infrastructure.
+Participants emphasized that the utility of advanced modeling tools is severely limited if users must install, configure, and host the complex underlying backend services themselves.
+
+
+The user workshops highlighted distinct requirements across the different scientific and industrial domains.
+For computational neurophysicists focused on theory, model development is highly iterative.
+They require the ability to modify the mathematical equations defining neuronal and synaptic dynamics, which is currently a major roadblock for using established simulators instead of custom Python code.
+Furthermore, their workflows are heavily weighted toward analysis: typically, only 5-10\% of the code is dedicated to simulation, while the remaining 90-95\% is dedicated to analysis.
+They expect to write custom analysis code blocks directly within the workspace and load external data files.
+They also emphasize the need for parameter space sweeps and screening to analyze model behaviors systematically.
+While simulation compilation times are considered uncritical (typically taking 1--2 days of work per model iteration), a seamless visual interface and debugging helper are essential.
+
+
+For neuro-engineering and computational education, web-based and cloud-hosted platforms are strongly preferred to eliminate local installation barriers.
+However, rapid prototyping requires a fast turnaround cycle with informative error messages.
+The current lack of detailed debugging feedback within the GUI is a critical bottleneck.
+These users also require the integration of Elephant for correlation analysis of spike trains.
+
+
+From a clinical and industrial perspective, such as the development and testing of cochlear implants or transcranial magnetic stimulation (TMS) devices, the primary interest lies in the availability of standardized, validated, and well-documented models.
+Industrial users are less concerned with the underlying service infrastructure and more focused on a curated catalog of models, potentially integrated with repositories like the EBRAINS Knowledge Graph or ModelDB.
+Tight integration between the model and the modeling tool is seen as having high potential for simulating sensory structures, provided that intellectual property concerns are addressed.
+
+
+For experimental biologists and teachers, the programming hurdle of text-based interfaces represents a significant barrier to entry.
+An installation-free online infrastructure like EBRAINS helps lower this barrier.
+Biologists rely on visual exploration and the ability to ``play around'' with models to generate scientific hypotheses.
+Key use cases in education include short-term training formats, such as internships, lectures, and theses.
+Because tools with programmatic interfaces like NEST and Elephant are largely inaccessible to experimentalists, a visual interface is a key requirement to make simulation-based research accessible to a broader, interdisciplinary community.
+
+
+The online survey confirmed these qualitative insights and provided additional details on the requirements of professional neuroscientists.
+Respondents reported extensive experience with various simulation tools (such as NEST, NEURON, and Brian) and analysis packages (predominantly Matlab and custom Python scripts).
+Many participants indicated that they currently rely on ad-hoc libraries (e.g., NumPy, SciPy, scikit-posthocs, or fooof) because the standard Elephant library is not sufficiently user-friendly in its current form.
+Cumbersome iteration loops (the code-compile-error cycle) and dependency installation issues were cited as the main roadblocks in their current scientific workflows.
+To support their research, survey respondents demanded the integration of biophysical mechanisms (such as astrocytes and synaptic plasticity like STDP), structural plasticity, and heterosynaptic connectivity.
+Specifically, when implementing complex synaptic plasticity models that carry significant mathematical constraints, respondents expressed a strong need for an integrated AI helper.
+Furthermore, professional workflows require the capability to scale to large-scale network simulations (e.g., up to 160k neurons and millions of synapses).
+This requires direct and easy deployment from the graphical user interface to High-Performance Computing (HPC) targets to prevent local performance bottlenecks.
+Overwhelmingly, the feedback on the proposed toolset was positive, indicating that a visual integration of NESTML and Elephant would streamline the prototyping process into a cohesive workflow, accelerate training for beginners, and finally bridge the gap between experimental and theoretical neuroscience.
+
+
+In summary, the needs assessment yields four core requirements that must be met to support modern neuroscience workflows.
+First, there is a functional requirement to integrate visual neuron and synapse model editing directly within the graphical workspace, supporting biophysical details with fast compile feedback.
+Second, there is a functional requirement to enable server-side data analysis accessible via the visual environment, including support for data loading, parameter space sweeps, and custom analysis scripts.
+Third, there is a systemic infrastructure requirement to deliver this entire environment as a centrally hosted, web-accessible service.
+To prevent the installation, version compatibility, and hosting issues that currently fragment scientific workflows, the backend simulation, compilation, and analysis engines must be provided pre-configured and hosted on server infrastructure, requiring no local setup from students, educators, or researchers.
+Fourth, there is a requirement to support the integration of AI-assisted helpers to assist users in writing, debugging, and navigating complex mathematical and syntax constraints of model descriptions.
+
+
+\ueberschrift{1.2}{Research infrastructure for neuroscience}
+% Umfeldanalyse
+% - gerne mehr Details inkludierend Links und auch Funktionsanalyse 
+% - EBRAINS 2.0 as infrastructure for neuroscience
+% - requirements/what is missing what we need.
+% - diagram / workflow of architecture
+
+EBRAINS 2.0 infrastructure provides a unified software ecosystem for the neuroscience that was created by the researchers and developers from the EU countries to integrate EBRAINS tools and workflows.
+It contains all required tools/software for our proposed project which can executed on Jupyter Lab, a web-based interactive computing platform.
+
+However, a scripting/programming skill is still needed to compute them and is challenging for students from non-technical fields.
+With integration of NESTML and Elephant NEST Desktop provides an easy-to-learn, interactive interface for EBRAINS users in online workshops/lectures.
+Resulting these integration as API server instances as well as interface extensions for NESTML and Elephant in NEST Desktop are main tasks of this proposal.
+
+A NESTML server instance is designed to receive human-readable syntax of neuron and synapse models and then generate machine-ready binaries which can be installed on NEST server instance.
+As proof-of-concept we have already tested a prototype of NESTML server instance on EBRAINS 2.0 infrastructure and afterwards validated user-custom models on NEST server instance.
+
+Since NEST Desktop 5.0 the code engine based on code graph which enables to generate modular code blocks from various Python modules.
+With this concept, NEST Desktop is able to generate Python scripts for Elephant for the backend server instance.
+
+As the efforts made in Elephant analysis approach requires `in-situ` capabilities, the investigation of the already existing \emph{Insite} matured pipeline program developed at RWTH Aachen~\cite{Krüger:2022}.
+However, it was applied for other project in EBRAINS 2.0 infrastructure.
+
+In summary, the infrastructure of EBRAINS 2.0 fulfills the requirements for the extension of NEST Desktop with NESTML and Elephant.
+
+...
+
+
+\ueberschrift{2}{Objectives and work programme}
+
+\ueberschrift{2.1}{Anticipated total duration of the project}
+
+3 years \\
+
+\ueberschrift{2.2}{Objectives}
+
+%What needs to be discussed here is: 
+% - Repeat goal, e.g. with a stronger specification on what to do
+% - How to address the requirements à Architecture
+% - Our proposal / infrastructure is one in the implementation phase
+
+% - NESTML integration in NEST Desktop
+% - Elephant extension and integration in NEST Desktop
+
+% 05.03.26
+% --> Envisioned Architecture , diagramm
+% --> Envisioned reserach process --> Das braucht Bezug zur Umfelds- und Bedarfsanalyse 
+
+% Liste der zentralen Ziele:
+% - Wofür machen wir mit integration -> rapidprototyping, exploration, komplexere analyse, eigene Neuronmodelle
+
+\ueberschrift{2.3}{Work programme and proposed methods}
+% Give an account of the steps you are planning to take and describe and justify the methods you will use. List the steps planned for each applicant and draw up a clear overview of the structure and work schedule.
+% - work program and architecture 
+
+\ueberschrift{2.3.1}{Work Package 1 – NESTML Integration}
+This work package focuses on the integration of NEST and NESTML.
+First, preparatory work has been done with a state-of-the-art prototype.
+Based on this, a stable and efficient just-in-time-compilation of neuronal and synapse models will be implemented.
+This would eliminate the need for a separated integration of NESTML in NEST Desktop, as NESTML would already be included in the NEST kernel.
+
+
+% \\ Methods:
+
+\ueberschrift{2.3.2}{Work Package 2 – NESTML Extension}
+
+Work package 1 requires major changes in NEST Desktop: 
+Since version 3.1, a model editor interface is integrated to NEST Desktop.
+This section should be extended significantly to meet the new requirements on NEST Desktop resulting from the additions on the NEST side.
+Additionally, a new editing view for the NESTML code would be required (NESTML code editor).
+Currently, a code editor section is already contained in NEST Desktop.
+Some of the basic implementation work done for this or the knowledge gained from it could be used further for this module.
+It is investigated which IDE features are suitable for this use case and the most reasonable ones will be implemented in the editor.
+It needs to be considered that for features like live code checking, concurrency will be required, which will pose a greater challenge than the current implementation for the already existing NEST code section (code checking only by the NEST Server for a submitted simulation).
+Due to the tight coupling with NESTML, this work package has to be implemented in close coordination with the team of WP1.
+%Another new feature is to implement the support of multi-compartment neurons in NEST Desktop.
+%This helps to make full use of the features of NESTML.
+Another work package would be the integration of a functionality, such that the patterns for the connections in NEST Desktop. 
+% https://doi.org/10.1371/journal.pcbi.1010086
+% This is motivated by the upcoming plugin system in NEST, which allows hot reloading of models, random number generators, connection rules, etc.
+% \\ Methods:
+
+% For 20.07.2026, summary for Elephant
+
+\ueberschrift{Elephant}{What Elephant will focus in this grant}
+
+The main contribution is the implementation of Elephant Server, a front-end-agnostic analysis backend based on Elephant. The Server will be decoupled from any specific consumer (NEST Desktop, Jupyter Lab, or other clients). Instead, it will interface with distinct data providers that can be selected interchangeably based on the simulation/analysis needs. The clients will interact with the Server using a REST API. The data providers are defined as plugins and consist of (1) a standard JSON payload, suitable for direct packaging of data in REST API requests, (2) an Insight connector for in-situ/online data, and (3) a Datalad link for file-based/offline sources. The server gets the input data and applies the requested operations, returning the outputs to the client. The Server analysis capabilities will be exposed to the clients using the NEAO ontology, giving analysis methods standardized, machine-readable terminology instead of implementation-specific naming. This ontology-based description decouples front-ends from the internal evolution of the Elephant API, as queries will use standard NEAO terms rather than hardcoded method names, ensuring long-term interoperability. A robust data model will complement this to structure the analysis results and validate function inputs and parameters, supporting the serialization required to support the distinct data providers (based on Pydantic/VINAS). On the front-end side, an embedable visualization layer (Elephant Visuals) and interactive widgets for Jupyter (Elephant Lab) will be adapted to use the Server capabilities and enable a web-accessible interface for data and results supporting interactive visualizations. These components would work inside Jupyter Lab but could also be reused in another web-based visualization frameworks (e.g., NEST Desktop). At the same time, Elephant Lab will provide a platform to seamlessly transfer from simulation on NEST Desktop to an UI-assisted programming environment to conduct analysis, using both local and server-based Elephant functionality. In the end, NEST Server and NEST Desktop interact with the Elephant Server through the same shared, ontology-described interfaces and will be able to use functionality from Elephant Lab and Elephant Trace to support the GUI.
+
+\ueberschrift{}{Concepts to resolve and communicate before writing the grant can start}:
+\begin{itemize}
+    \item Decision on supporting online analyses. It requires Insight and this depends on its status, who will be responsible, and its actual development plan. Additional development from the Elephant side will provide only updated functionality to support computing rolling analyses, but we won't worry about how to communicate with a running simulation and get online data from NEST
+    \item Where will the services be run? Ideally, any service can be hosted locally, but to fulfill the prototyping role for larger simulations, this requires dedicated cloud or cluster hosting. The details need to be known to put together the exact plan for developing the Elephant Server and the communications with data providers.
+    \item Where to host file outputs? Assuming that NEST generates a large simulation and we use Datalad as a client for managing storage and transfer, where are the repositories stored?
+    \item What is the final plan for NEST Desktop as a GUI? Embed it into Jupyter Lab, as it is already a mature tool supporting interactive widgets and code, or will the existing GUI be updated and remain independent? This affects how we can reuse existing functionality already implemented or planned in Elephant Lab
+\end{itemize}
+
+\ueberschrift{}{Technical hurdles to overcome within the funding period}:
+\begin{itemize}
+    \item Implement the AnalysisObjects as the core data model in Elephant and update the existing functions. The AnalysisOjbects will leverage Pydantic, will use NEAO classes for interoperable descriptions, and will support serialization and communication with distinct data providers. However, its adoption over the existing plain NumPy arrays or generic Neo objects is a significant refactor. The Analysis Objects are part of the awared VINAS grant, but must be done in a way that they are compartible with this project.
+    \item Reading data from Insight and passing it to Elephant functions. Streaming data out of a running simulation (via Insight) is a different data-access pattern. The code of existing functions needs to be updated to handle partial/incremental data and ensure that the resulting analysis remains meaningful compared to using a complete dataset. Currently, there are prototypes for a few functions only, and many new functions need to be updated to support online analyses. 
+    \item Decoupling visualization from control logic in Elephant Lab. Elephant Lab currently mixes rendering logic (e.g., the Neo object visualization tree, details panel, overview plots, and the workflow editor UI) with core functional logic (data selection, analysis configuration, analysis execution/code generation). It will be refactored into a clean Model-View-Controller architecture without breaking existing functionality, to separate "how things are displayed" from "what the widget actually does" so that its functionality can be reused in multiple front-end contexts (e.g., NEST Desktop vs. standalone Jupyter) from the same core widgets.
+\end{itemize}
+
+\ueberschrift{2.3.3}{Work Package 3 – Elephant Server}
+In this work package, the data flows during the use of Elephant and NEST with the associated tools such as NEST Desktop for are examined in detail.
+Currently, the data flows contain redundancies, which is counter-effective, especially for complex simulations with large data sets.
+
+Overall goals:
+\begin{itemize}
+    \item Make sure we build a reusable server that is perfect for NEST Desktop and still works for other services (e.g., offload heavy computations)
+    \item Handle multiple ways of getting data to the server
+    \item Streamline standard data analysis tasks -- harness the heterogeneity of approaches
+    \item Support transition from NEST Desktop to Python (Jupyter) environment for in-depth analysis -- ease the path from analyzing simulation and data in the same way
+    \item Standard visualizations
+\end{itemize}
+
+The following use cases are considered
+\begin{enumerate}[a)]
+    \itemsep0em 
+    \item Post-analysis: User makes a small simulation using NEST Desktop, data is sent back to NEST Desktop, and NEST Desktop provides several pre-defined options to perform an analysis
+    \item NEST Desktop instructs NEST Server to perform an online analysis by placing specific analysis nodes into the NEST network description; NEST sends data to Elephant Server at fixed intervals, and updated analysis results are sent to either NEST Desktop or an attached Elephant La session; online results of this node are directly plotted
+    \item User instructs NEST Server to push (larger) simulation results to a web-accessible location; from there full analysis is possible using Elephant Server by instructing the server from NEST Desktop or an attached Elephant Lab session; simulation data can be seamlessly imported to a running Jupyter Lab session using Elephant Lab
+\end{enumerate}
+
+The new implementation for data flows should be inspected in detail:
+The Elephant server receives data:
+\begin{enumerate}[a)]
+    \itemsep0em 
+    \item via API/web (scenario a) from NEST Server or NEST Desktop at the end of a simulation (`online`)
+    \item continuously during a simulation (`in-situ`) (scenario b)
+    \item from previous simulation runs provided on the backend or via a storage provider like Nextcloud/Seafile/...(`offline`). (scenario c)
+\end{enumerate}
+The Elephant Integration will require `in-situ` capabilities, this work package will also investigate the possibilities to provide such a setup for NEST Desktop.
+A natural starting point would be the investigation of the already existing \emph{Insite} pipeline -- which is already used with NEST and NEST Desktop -- and to examine whether it provides some help for this task.
+\emph{Insite} is a well-developed program, which on the one hand makes it a mature tool, but on the other hand raises the possibility that it is too expensive for this purpose in terms of maintenance and code size (`eternity costs`).
+Therefore, a profound analysis will be carried out and based on its results, a suitable solution for the `in-situ` capabilities will be implemented.
+An nice-to-have extension will be the connecting Elephant server with Viziphant \footnote{\url{https://viziphant.readthedocs.io}} to visualize analyzed data on other interface like Jupyter Lab.
+This will require efforts for the implementation and configuration works.
+% During the work, the structure of the setup has to be considered, as NEST server is also kept close to PyNN.
+% \\ Methods:
+
+Tasks:
+\begin{enumerate}
+    \item Extend Elephant with descriptor data models for inputs, outputs and metadata to expose functionality (using pydantic)
+    \item Construct standalone, elephant-version agnostic server to (i) read data from a source (Rest API / insight / file at web-accessible location (datalad)), (ii) analyze Elephant capabilities using the Elephant descriptor data model and expose these to other services via REST API, (iii)  perform analysis, (iv) return result/result visualization
+    \item Integrate standard data analysis outcome models (VINAS) for packaging results and visualizations on disk / as JSON
+    \item Develop generic visualization engine Elephant Trance for data analysis outcomes (extend viziphant)
+\end{enumerate}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.95\linewidth]{figures/NEST_Desktop-Elephant_Integration.pdf}
+    \caption{Rough sketch of required Elephant developments, see \url{https://miro.com/app/board/uXjVH-7TA-s=/?share_link_id=426216943229}}
+    \label{fig:placeholder}
+\end{figure}
+
+\ueberschrift{2.3.4}{Work Package 4 – Elephant Lab}
+The integration of Elephant is delivered in another work package (WP3) which will provide an API offering the functionalities of Elephant to external services like NEST Desktop.
+By that, it is possible to:
+\begin{enumerate}[a)]
+    \itemsep0em 
+    \item analyze data after simulation (`online`),
+    \item to analyze an existing data set (`offline`) and
+    \item analyze low-performance data during simulation (`in-situ`).
+\end{enumerate}
+It has to be considered that the `in-situ` analysis capabilities require the recording of huge data streams.
+The `in-situ` analysis functionality will require appropriate data handling capabilities and by that, a close communication with WP3.
+% Possible alternatives in the provision of the Elephant capabilities can be a web interface, a NEST Desktop extension and a Python package.
+It will be investigated to provide options for selecting only a relevant subset to return to the user/application in order to avoid unnecessary data transports.
+Finally, a workflow to deliver analysis results (histograms, correlation, \dots) from Elephant to NEST Desktop will be implemented.
+% \\ Methods:
+Keyword to insert: Model-View-Controller Architecture
+
+Tasks:
+\begin{enumerate}
+    \item Add NEST Desktop bindings to Elephant Lab to retrieve simulation data into Jupyter Lab using Elephant Server 
+    \item Add result data inspection capabilities to Elephant Lab
+    \item Add workflow capabilities to Elephant Lab to analyze simulation data in standard workflows
+    \item Develop library of standard analaysis workflows to run on NEST type data
+    \item Decouple Elephant Lab from Jupyter Ecosystem to use Elephant Lab functionality 
+\end{enumerate}
+
+% \ueberschrift{2.3.4}{Work Package 4 – Alternative Services and API access}
+% As another work package, the web layer is analyzed in general.
+% A search and detailed analysis of potential alternatives is conducted, as this is of major importance for the development of the functionalities described above as well as for prototype development.
+% As the use cases here deal with huge data sets, the performance is of utmost relevance.
+% Since there are a lot of changes in web technology at the moment, an evaluation based on a comprehensive set of tests will feed helpful information into the development process, e.g. if a sub component should use a particular technology to provide the best performance and maintainability.
+% Another aspect would be the development of further open interfaces, in order to create connections to different services.
+% Methods: \\
+
+\ueberschrift{2.3.5}{Work Package – Up-scaling, Performance and Usability Testing}
+
+% - continous integration (CI), continous deployment (CD)
+% - HPC - compatability
+% - E2E testing / Unit testing
+
+\ueberschrift{2.3.6}{Work Package – Documentation, Demos, and Tutorials}
+
+% - tutorials for usecases (NESTML / Elephant)
+% - docs for education/lectures
+% - structure established and communicated - will be build up on!
+
+\ueberschrift{2.3.7}{Work Package – Distribution and Installation}
+
+% - Existed options for installation: PyPI, Docker, Conda, Snap, Flatpak, 
+% - Online service: EBRAINS 2.0, ESD
+% - Compatible for Windows
+
+\ueberschrift{2.3.8}{Work Package – User community building and involvement}
+
+% - user feedback  --> user centred design
+% - ongoing identification of use cases and scientific workflows 
+% - workshop/seminar
+% - evaluation
+
+\ueberschrift{2.3.9}{Work Package – Coordination}
+
+% - Workshop Organization
+% - Handling the development process: Sprints, Hackathons, etc.
+% - Handling and support for hardware infrastructure
+
+\ueberschrift{2.3.10}{Time Plan}
+
+% Grantt-Chart für 3 Jahre mit Verantwortlichen
+
+\begin{tabularx}{{\columnwidth}}{|l|l|l|l|l|l|l|l|l|l|l|l|l|}
+Work Package (WP) & Q1 & Q2 & Q3 & Q4 & Q5 & Q6 & Q7 & Q8 & Q9 & Q10 & Q11 & Q12 \\
+\hline
+WP1 NESTML Integration & \grey & \grey & \grey & \grey & \grey & & & & & & & \\
+WP2 NESTML Extension &  & \grey & \grey & \grey & \grey & \grey &  &  &  &  &  &  \\
+WP3 Elephant Integration &  &  &  &  & \grey & \grey & \grey & \grey & \grey &  &  &  \\
+WP4 Elephant Extension &  &  &  &  &  & \grey & \grey & \grey & \grey & \grey &  & \\
+WP5 Testing &  &  & \grey &  &  & \grey &  &  & \grey &  &  & \grey \\
+WP6 Documentation &  &  &  & \grey &  &  & \grey & \grey &  & \grey &  & \grey \\
+WP7 Installation &  &  &  &  & \grey &  & \grey &  & \grey &  & \grey & \\
+WP8 Workshops &  &  & \grey &  &  & \grey & \grey &  &  & \grey & \grey & \\
+\end{tabularx}
+
+
+
+\ueberschrift{2.4}{Relevance of sex, gender and/or diversity in the research project}
+
+[text]
+
+\ueberschrift{3}{Project- and subject-related list of publications}
+
+% Works cited from chapters 1 and 2, both by the applicant and by third parties. Please include DOI/URL if available. A maximum of ten of your own works cited may be highlighted; font at least Arial 9 pt.
+{
+\renewcommand{\section}[2]{}%
+
+\printbibliography %Prints bibliography
+}

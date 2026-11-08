@@ -1,0 +1,15 @@
+NEST Desktop [*] is a web application that allows users to construct biologically inspired neuronal networks and visualize the simulation results without the need for programming skills.
+The intuitive app design delivers essential steps to learn the dynamics from simple neuron models to complex setups of neuronal networks of the simulation tool 'NEST' [*].
+
+The web application lowers the entry barrier for newcomers to learn the concept of computational neuroscience. 
+However, the full potential of the web application is limited by the built-in neuron/synapse models provided by the simulation tools and by the mathematical approach for the analysis of the network dynamics. 
+
+
+NEST Desktop on infrastructure
+The application can be installed and run on the user machine or on a server. 
+Currently, NEST Desktop has been successfully deployed in the European infrastructure `EBRAINS 2.0` providing an online service for workshops or student lectures.
+Here, no installation is needed for registered participants.
+
+NESTML [*] is a markup language that compiles and builds neuron/synapse models for NEST. Here, users are able to construct their own neuron/synapse model in a single file format.
+
+Elephant [*] is an electrophysiology analysis toolkit for data recorded from the experiment or from the simulation.
