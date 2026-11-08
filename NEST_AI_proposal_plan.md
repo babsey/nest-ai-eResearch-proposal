@@ -113,6 +113,18 @@ This takes up the interview wish for integration with the Neurorobotics Platform
 
 *Finding for WP1/WP2 (now in the plan: tool table in §0, WP0 "Closed loop and streaming", WP1, WP2, MS3, risks):* changing a `poisson_generator` rate between `nest.Run()` calls inside one `Prepare()/Cleanup()` block had no effect in this test, so each step used `nest.Simulate()` (slower). A closed-loop tool therefore needs a proper **step-wise interface in NEST Server** (set inputs → run Δt → read outputs, without re-preparing) **[verify whether this is a usage issue or a NEST limitation]**; for large set-ups, coupling via the NRP or MUSIC is the alternative.
 
+**Example with structural plasticity (Rotter lab, Freiburg)** (mockup: [SVG](figures/sp_example.svg) · [PDF for LaTeX](figures/sp_example.pdf) · [PNG](figures/sp_example.png); data from [sp_engram.py](figures/sp_engram.py), drawn by [make_sp_example.py](figures/make_sp_example.py)):
+
+![NEST AI with homeostatic structural plasticity – engram formation](figures/sp_example.svg)
+
+This brings in the research line of the Rotter lab: **homeostatic structural plasticity** forms memory engrams (Gallinaro & Rotter 2018, *Sci Rep*; Gallinaro, Gašparović & Rotter 2022, *PLoS Comput Biol* **[verify citations]**). Each excitatory neuron grows or retracts synaptic elements to keep its firing rate at a target; new E–E synapses form where free elements meet. Stimulating a group pushes its rate above target, so it loses its synapses; when the stimulus ends, the group is below target at the same time and its neurons reconnect mainly with each other.
+- **Network graph:** stimulated E group (40), other E (360), I (100, static synapses); dashed E–E connections rewire.
+- **Rates and rewiring over time:** grow → stimulate → relax, with the target rate and the E–E connection probability within and between groups.
+- **E–E connectivity at the end:** connection matrix (stimulated block vs. a sample of other neurons) and connection probabilities after growth, after stimulation and at the end.
+- **New tool:** `nest-mcp.get_connectivity` (connections at regular intervals while the network rewires).
+
+*Data:* real **NEST 3.10.0** simulation with NEST's structural plasticity (MSP, Butz & van Ooyen 2013): 400 E + 100 I `iaf_psc_delta`, linear growth curves on calcium (target 8 spikes/s), E–E weight 1.5 mV, update every 1 s; grow 400 s → stimulate 50 s → relax 400 s (about 6 min wall time). Within-group connection probability: **0.039 → 0.000 → 0.064**, other neurons **0.028 → 0.029 → 0.029**, so the stimulated neurons end **2.2×** more connected among themselves. This is a simplified re-implementation of the protocol, not the lab's original code; the first attempt (faster growth, network not at equilibrium before stimulation) showed no engram, so parameters matter and should be checked with the Rotter lab.
+
 
 Why this matters:
 - **Reuse:** the components come from the existing NEST Desktop code (Vue/TypeScript); they are factored out, not rebuilt.
