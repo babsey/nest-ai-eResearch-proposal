@@ -134,6 +134,7 @@ Critical external dependencies: MCP spec and SDKs (AAIF), FastMCP, the LLM servi
 - **NFDI**: NFDI-Neuro (*verify name/status*) for neuroscience data; NFDI4Ing and NFDI4DS for research software and AI practices **[verify]**; base4NFDI services (e.g. IAM) **[verify]**.
 - **Helmholtz AI** / JSC (Blablador) and **KISSKI** (GWDG): LLM inference as a service.
 - **Other scientific MCP ecosystems** (ToolUniverse, Jupyter MCP): NEST AI servers can be registered there.
+- **Other EBRAINS simulators** (Arbor, TVB, also NEURON): the NEST AI interface spec can be implemented as `arbor-mcp` / `tvb-mcp` adapters, building on existing multi-scale co-simulation (TVB–NEST, Arbor–NEST) **[verify]**; see the multi-simulator example in the plan.
 - **Model repositories** (EBRAINS KG, ModelDB, Open Source Brain): sources for validated models.
 
 **Vertical** (local → international):

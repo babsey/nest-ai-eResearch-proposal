@@ -139,6 +139,31 @@ The Potjans & Diesmann (2014) microcircuit is a standard reference model for NES
 
 *Data:* real **NEST 3.10.0** simulation of my own re-implementation from the published parameters (connection probabilities, K_ext, 8 Hz background, PSP 0.15 mV, g = −4, doubled L4E→L2/3E weight, `iaf_psc_exp`), down-scaled to 10 % of neurons and in-degrees with DC compensation as in the NEST example: 7 717 neurons, 3.0 M synapses, 1.5 s in 5.6 s wall time (4 threads). Rates (spikes/s): L2/3E 0.4, L2/3I 1.9, L4E 3.9, L4I 4.9, L5E 6.2, L5I 7.7, L6E 0.8, L6I 6.9; CV 0.56–0.66. The layer pattern matches the full-scale model, but rates are 10–57 % below the reference rates, which are approximate values from the NEST example **[verify]**; the original NEST example code should replace this re-implementation in the final figure. The HPC job status is illustrative.
 
+**Example with other simulators: Arbor and TVB** (mockup: [SVG](figures/multisim_example.svg) · [PDF for LaTeX](figures/multisim_example.pdf) · [PNG](figures/multisim_example.png); drawn by [make_multisim_example.py](figures/make_multisim_example.py)):
+
+![NEST AI interface applied to Arbor and TVB – multi-scale study (illustrative)](figures/multisim_example.svg)
+
+The interface specification (WP0) is not tied to NEST. Other EBRAINS simulators can join by implementing the same tools, schemas, sessions, error format and provenance:
+- **TVB** (The Virtual Brain): whole-brain neural mass models (here 68 regions) via a proposed `tvb-mcp`.
+- **NEST**: one region (V1) as a spiking E/I network via `nest-mcp`.
+- **Arbor**: a morphologically detailed pyramidal cell receiving NEST spikes via a proposed `arbor-mcp`.
+- A **coupling tool** (generalising `run_closed_loop`) synchronises the time steps; the AI host uses the same tool names for all three.
+
+Components: the multi-scale model graph, activity at three scales on one time axis, and a table of which spec tools each adapter would provide.
+
+*Data:* **all plots are illustrative** (synthetic, seeded); `tvb-mcp` and `arbor-mcp` do not exist yet. The scenario builds on existing EBRAINS multi-scale co-simulation work (TVB–NEST, Arbor–NEST) **[verify references and current status]**. In the proposal this belongs to **WP0 governance (D9) and dissemination**: the spec is offered to other simulator communities; implementing `tvb-mcp` or `arbor-mcp` is out of scope for Phase 1 unless a partner joins.
+
+**Example: benchmark across simulators (Brian 2, NEURON, Nengo)** (mockup: [SVG](figures/benchmark_example.svg) · [PDF for LaTeX](figures/benchmark_example.pdf) · [PNG](figures/benchmark_example.png); drawn by [make_benchmark_example.py](figures/make_benchmark_example.py)):
+
+![Cross-simulator benchmark for AI-assisted modelling (illustrative)](figures/benchmark_example.svg)
+
+Extends the WP6 benchmark: the **same JSON task specifications** run on several simulators through an AI host, once as a generic assistant (G) and once with an adapter following the NEST AI spec (A); a validator compares the output with a reference solution using Elephant.
+- **Benchmark harness:** task spec → AI host → `nest-mcp` / `brian-mcp` / `neuron-mcp` / `nengo-mcp` → validator → score (valid, time, prompts, errors); six tasks from building an E/I network to exporting a runnable script.
+- **Valid outputs per task:** heatmap of the share of valid outputs per task, simulator and condition (20 repetitions per cell); tasks that need custom spiking dynamics are marked n/a for Nengo.
+- **Reference network:** build and simulation time of the same Brunel network, and cross-simulator agreement of rate, CV and correlation.
+
+*Data:* **all values are illustrative**, except the NEST row of the agreement table (rate 17.3, CV 1.03, correlation 0.035 from [nest_ei_network.py](figures/nest_ei_network.py)). The runtime bars carry no numbers on purpose: an invented performance ranking of real simulators must not appear as a result. `brian-mcp`, `neuron-mcp` and `nengo-mcp` are hypothetical. For the proposal: the benchmark design (task specs, validator, conditions) is a WP6 deliverable; other simulators are an **offer to their communities** (D9) and a strong argument for the interface standard, not Phase 1 work.
+
 
 Why this matters:
 - **Reuse:** the components come from the existing NEST Desktop code (Vue/TypeScript); they are factored out, not rebuilt.
