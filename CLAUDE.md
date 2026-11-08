@@ -1,4 +1,4 @@
-# NEST AI Infractructure
+# NEST AI Infrastructure
 
 - **Call for research and technology:** `DFG_e-Research-Technologien_Call`
 - **Guidelines and supplementary information:** `DFG_12-19_eResearch_guidelines.md`
@@ -11,4 +11,24 @@ Write a proposal about NEST AI infrastructure containing these elements:
 - **Elephant:** Analysis tool kit
 
 IDEA: NEST AI infrastructure provides openAPIs that contains mcp servers and mcp client for various mcp host.
+
+## Files
+- `NEST_AI_proposal_plan.md` - main plan (architecture, WP0–WP8, milestones, risks); keep it consistent when adding ideas
+- `NEST_AI_environment_analysis.md` - environment analysis (proposal §1.2); facts marked **[verify]** are unchecked
+- `figures/` - data scripts (`*.py` → `.npz`) + drawing scripts (`make_*.py` → `.svg`); `template/` - LaTeX proposal template
+
+## Conventions
+- Proposal in English, DFG form 53.35 (09/26: §4.1 adds ethics-vote yes/no); Phase 1; write "objectives", never "research questions"
+- Names: "NESTML model builder" (not neuron builder); AI hosts = Claude Code, Claude Desktop, Codex, Jupyter AI, VS Code, others; NEST Desktop assistant panel and model builder appear only as graphics in figures
+- Figures: label every plot as real (name NEST/Elephant version) or illustrative/synthetic; never present invented numbers as results
+
+## Environment
+- `uv venv .venv-nest --python 3.12 && uv pip install --python .venv-nest/bin/python nest-simulator==3.10.0 elephant==1.2.1 matplotlib` - NEST/Elephant env (gitignored)
+- `.venv-nest/bin/python -m py_compile figures/*.py` - smoke check before commits (no test suite exists)
+- `soffice --headless --convert-to png|pdf file.svg` - render figures; LibreOffice uses only the first font-family (put `DejaVu Sans Mono` first) and collapses leading spaces (use U+00A0)
+
+## Gotchas
+- NEST: changing `poisson_generator` rates between `nest.Run()` calls in one `Prepare()/Cleanup()` had no effect → use `nest.Simulate(dt)` per step in closed loops
+- NEST structural plasticity needs `nest.EnableStructuralPlasticity()`; growth only happens while rates are below target
+- HuMAM v2.0.2 (INM-6) runs with NEST 3.10 only with `pandas==2.2.3`; it executes external repo code, so ask the user before running it
 
