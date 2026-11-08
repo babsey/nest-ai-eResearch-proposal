@@ -112,6 +112,8 @@ The NEST Desktop draft lists R1–R4 (model development, analysis, infrastructur
 
 ## 5 Remaining data collection (before submission)
 
+*Instruments: [NEST_AI_questionnaires.md](NEST_AI_questionnaires.md) (Q1 main survey, Q2 pilot test feedback, Q3 interview guide, Q4 infrastructure partners).*
+
 | Step | Purpose | Method | Output | When |
 |---|---|---|---|---|
 | 1 | Fix the survey numbers | recount E3 raw data (N = 15 or 16?), check percentages | corrected table | week 1 |
