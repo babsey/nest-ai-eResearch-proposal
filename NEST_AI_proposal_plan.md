@@ -390,6 +390,8 @@ Boundary with the NEST Desktop proposal: the NESTML editor and Single Neuron Wor
 
 ## 2 Mapping DFG requirements to proposal content
 
+*Rated evaluation with gaps and actions: [NEST_AI_guideline_evaluation.md](NEST_AI_guideline_evaluation.md).*
+
 | Requirement (12.19 / FAQ) | What NEST AI must show | Evidence available | Gap → action |
 |---|---|---|---|
 | **Needs analysis** (the key justification) | Researchers want AI help for modelling, debugging and analysis | Survey: "strong wish for an integrated AI assistant" for complex plasticity models. Interviews: uninformative error messages, NESTML debugging, Elephant "not user-friendly", 90–95 % of code is analysis. Bachelor courses (650+ students) | **Too thin for a standalone AI proposal.** Run a short AI-specific survey or workshop (Section 5, step 2): which tasks, which hosts, acceptance, concerns. Collect 3–6 letters of support. |
