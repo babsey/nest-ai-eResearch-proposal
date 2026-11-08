@@ -1,0 +1,5 @@
+# Python environment for NEST / Elephant / HuMAM (recreate with uv, see NEST_AI_proposal_plan.md)
+.venv-nest/
+__pycache__/
+*.pyc
+.ruff_cache/
