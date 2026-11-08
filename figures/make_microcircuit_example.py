@@ -91,7 +91,7 @@ card(x2, cy, w2, ch, "ui://nest-desktop/activity-explorer", "Activity explorer Â
 ax0, ax1, ry0, ry1 = x2+64, x2+w2-16, cy+50, cy+470
 t0w, t1w = 1000.0, 1500.0
 share = Nf / Nf.sum()
-rows = np.maximum(np.round(share * 380).astype(int), 10)
+rows = np.maximum(np.round(share * 200).astype(int), 8)
 total = rows.sum(); y = ry0
 for i in range(8):
     h = (ry1 - ry0) * rows[i] / total
@@ -99,7 +99,7 @@ for i in range(8):
     m = (pop == i) & (t >= t0w) & (t < t1w) & (gid < rows[i])
     col = "#1d4ed8" if i % 2 == 0 else "#dc2626"
     for tt_, g_ in zip(t[m], gid[m]):
-        o.append(f'<rect x="{ax0+(ax1-ax0)*(tt_-t0w)/(t1w-t0w):.1f}" y="{y+h*g_/rows[i]:.1f}" width="1.5" height="{max(h/rows[i]-0.3,0.8):.1f}" fill="{col}"/>')
+        o.append(f'<rect x="{ax0+(ax1-ax0)*(tt_-t0w)/(t1w-t0w):.1f}" y="{y+h*g_/rows[i]:.1f}" width="3" height="{max(h/rows[i]-0.2,2.2):.1f}" rx="0.6" fill="{col}"/>')
     tx(ax0-6, y+h/2+4, pops[i], 10, col, "bold", "end")
     y += h
 ln(ax0, ry1, ax1, ry1); ln(ax0, ry0, ax0, ry1)
