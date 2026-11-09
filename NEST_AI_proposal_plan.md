@@ -232,6 +232,12 @@ The **infrastructure** part is a hosted, authenticated set of MCP servers (an MC
 
 1. The user asks in any MCP client. 2. `nestml-mcp` validates and compiles NESTML to a C++ module in the session workspace. 3. The module is installed into the session's NEST Server. 4. `nest-mcp` builds the network and starts the simulation. 5. Elephant analyses the activity. 6. Results come back with interactive NEST Desktop components (MCP Apps). 7. The same session is open in NEST Desktop; the work can be exported (FAIR).
 
+**MCP layer only: AI host, MCP clients and MCP servers** (backend servers left out: [SVG](figures/nest_ai_mcp_workflow.svg) · [PDF for LaTeX](figures/nest_ai_mcp_workflow.pdf) · [PNG](figures/nest_ai_mcp_workflow.png)):
+
+![NEST AI infrastructure – AI host, MCP clients and MCP servers](figures/nest_ai_mcp_workflow.svg)
+
+1. The user asks in any AI host. 2. The LLM chooses a tool. 3. The host's MCP client for that server calls the tool. 4. The MCP server returns the result and, where useful, a `ui://` resource. 5. The host renders the component in the chat (MCP Apps). 6. The LLM answers or calls the next tool.
+
 **Architecture overview, text version** (all servers follow the NEST AI interface specification, WP0):
 
 ```
