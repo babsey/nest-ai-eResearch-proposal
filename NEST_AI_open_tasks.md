@@ -1,6 +1,6 @@
 # What is missing: open tasks for the NEST AI proposal
 
-*State 2026-11-08 (commit `4731f1e`). Collects the gaps from the [plan](NEST_AI_proposal_plan.md) §7, the [guideline evaluation](NEST_AI_guideline_evaluation.md) and the [needs analysis](NEST_AI_needs_analysis.md) §5–6.*
+*State 2026-11-09 (commit `2e99654`). Collects the gaps from the [plan](NEST_AI_proposal_plan.md) §7, the [guideline evaluation](NEST_AI_guideline_evaluation.md) and the [needs analysis](NEST_AI_needs_analysis.md) §5–6.*
 
 Priority: **P1** blocks writing or funding · **P2** needed before submission · **P3** improves the proposal.
 
@@ -11,7 +11,8 @@ Priority: **P1** blocks writing or funding · **P2** needed before submission ·
 - [Needs analysis](NEST_AI_needs_analysis.md) v1 with the AI follow-up survey (n = 16) and requirements A1–A8
 - [Questionnaires](NEST_AI_questionnaires.md) Q1–Q4
 - [Guideline evaluation](NEST_AI_guideline_evaluation.md)
-- 9 figures in `figures/` (workflow, model builder, MCP client, Jupyter AI, HuMAM, DBS twin, robotics, structural plasticity, microcircuit), mostly with real NEST 3.10 / Elephant 1.2.1 data
+- 14 figures in `figures/`: architecture figure (AI host, MCP clients, MCP servers), model builder, MCP client, Jupyter AI, HuMAM, DBS twin, robotics, structural plasticity, microcircuit, Arbor/TVB, cross-simulator benchmark, Brunel 2000 reproduction, spatial activity (+ GIF), Senk notation; most with real NEST 3.10 / Elephant 1.2.1 data, the others labelled illustrative
+- Network diagrams in the Senk et al. 2022 notation defined as MCP tools (`render_network_diagram`, `describe_network`)
 
 ## 1 Decisions and agreements (co-applicants)
 

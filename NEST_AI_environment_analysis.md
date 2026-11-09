@@ -138,7 +138,7 @@ Critical external dependencies: MCP spec and SDKs (AAIF), FastMCP, the LLM servi
 - **Model repositories** (EBRAINS KG, ModelDB, Open Source Brain): sources for validated models.
 
 **Vertical** (local → international):
-- *Local*: courses at Trier and Freiburg; local installation with the MCP servers via pip or containers.
+- *Local*: courses at Freiburg; local installation with the MCP servers via pip or containers.
 - *Regional/national*: JSC and university computing centres as operators; German academic LLM services; DFG LIS infrastructure.
 - *European*: EBRAINS research infrastructure and its 2026–2036 roadmap; possible link to the Horizon Europe call above.
 - *International*: MCP as a Linux Foundation standard; NEST Initiative (international community); FAIR/FAIR4RS.
