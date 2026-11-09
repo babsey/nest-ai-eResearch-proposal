@@ -1,0 +1,185 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900" font-family="DejaVu Serif, Times New Roman, serif">
+<rect x="0.0" y="0.0" width="1400.0" height="900.0" rx="0" fill="#ffffff" stroke="none" stroke-width="1" />
+<text x="30.0" y="40.0" font-size="20" fill="#111" font-weight="bold" text-anchor="start" >Network diagrams in the graphical notation of Senk et al. (2022)</text>
+<text x="30.0" y="62.0" font-size="12.5" fill="#4b5563" font-weight="normal" text-anchor="start" >Connectivity concepts in neuronal network modeling, PLoS Comput Biol 18(9): e1010086 · parameters from the NEST scripts of this project</text>
+<rect x="30.0" y="90.0" width="330.0" height="780.0" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />
+<text x="46.0" y="116.0" font-size="14" fill="#111" font-weight="bold" text-anchor="start" >Quick reference</text>
+<text x="46.0" y="142.0" font-size="12" fill="#111" font-weight="bold" text-anchor="start" >Nodes</text>
+<polygon points="70.0,155.0 84.2,180.8 55.8,180.8" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="70.0,160.0 79.5,177.2 60.5,177.2" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="100.0" y="174.0" font-size="11.5" fill="#111" font-weight="normal" text-anchor="start" >excitatory population</text>
+<circle cx="70.0" cy="212.0" r="15.0" fill="#ffffff" stroke="#dc2626" stroke-width="1.6"/>
+<circle cx="70.0" cy="212.0" r="10.0" fill="#ffffff" stroke="#dc2626" stroke-width="1.6"/>
+<text x="100.0" y="216.0" font-size="11.5" fill="#111" font-weight="normal" text-anchor="start" >inhibitory population</text>
+<polygon points="70.0,239.0 84.2,264.8 55.8,264.8" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="100.0" y="258.0" font-size="11.5" fill="#111" font-weight="normal" text-anchor="start" >excitatory unit (single frame)</text>
+<polygon points="85.0,296.0 77.5,309.0 62.5,309.0 55.0,296.0 62.5,283.0 77.5,283.0" fill="#ffffff" stroke="#b45309" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="100.0" y="300.0" font-size="11.5" fill="#111" font-weight="normal" text-anchor="start" >stimulating device</text>
+<polygon points="53.5,347.0 61.0,329.0 86.5,329.0 79.0,347.0" fill="#ffffff" stroke="#374151" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="100.0" y="342.0" font-size="11.5" fill="#111" font-weight="normal" text-anchor="start" >recording device</text>
+<polygon points="58.8,368.8 81.2,368.8 81.2,391.2 58.8,391.2" fill="#ffffff" stroke="#374151" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="100.0" y="384.0" font-size="11.5" fill="#111" font-weight="normal" text-anchor="start" >generic node</text>
+<text x="46.0" y="435.0" font-size="12" fill="#111" font-weight="bold" text-anchor="start" >Edges</text>
+<path d="M50.0,460.0 Q84.0,460.0 107.0,460.0" fill="none" stroke="#1d4ed8" stroke-width="1.8" />
+<polygon points="118.0,460.0 107.0,466.0 107.0,454.0" fill="#1d4ed8"/>
+<text x="134.0" y="464.0" font-size="11.5" fill="#111" font-weight="normal" text-anchor="start" >excitatory, deterministic</text>
+<path d="M50.0,490.0 Q84.0,490.0 107.0,490.0" fill="none" stroke="#1d4ed8" stroke-width="1.8" stroke-dasharray="7 4"/>
+<polygon points="118.0,490.0 107.0,496.0 107.0,484.0" fill="#1d4ed8"/>
+<text x="134.0" y="494.0" font-size="11.5" fill="#111" font-weight="normal" text-anchor="start" >excitatory, probabilistic</text>
+<path d="M50.0,520.0 Q84.0,520.0 113.0,520.0" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="7 4"/>
+<circle cx="113.0" cy="520.0" r="5" fill="#dc2626"/>
+<text x="134.0" y="524.0" font-size="11.5" fill="#111" font-weight="normal" text-anchor="start" >inhibitory, probabilistic</text>
+<path d="M50.0,550.0 Q84.0,550.0 118.0,550.0" fill="none" stroke="#374151" stroke-width="1.8" />
+<path d="M107.0,556.0 L118.0,550.0 L107.0,544.0" fill="none" stroke="#374151" stroke-width="1.8"/>
+<text x="134.0" y="554.0" font-size="11.5" fill="#111" font-weight="normal" text-anchor="start" >generic, deterministic</text>
+<text x="46.0" y="600.0" font-size="12" fill="#111" font-weight="bold" text-anchor="start" >Rules and annotations</text>
+<text x="54.0" y="626.0" font-size="12" fill="#111" font-weight="bold" text-anchor="start" >Ω</text>
+<text x="140.0" y="626.0" font-size="11.5" fill="#374151" font-weight="normal" text-anchor="start" >all-to-all</text>
+<text x="54.0" y="647.0" font-size="12" fill="#111" font-weight="bold" text-anchor="start" >δ</text>
+<text x="140.0" y="647.0" font-size="11.5" fill="#374151" font-weight="normal" text-anchor="start" >one-to-one</text>
+<text x="54.0" y="668.0" font-size="12" fill="#111" font-weight="bold" text-anchor="start" >p</text>
+<text x="140.0" y="668.0" font-size="11.5" fill="#374151" font-weight="normal" text-anchor="start" >pairwise Bernoulli</text>
+<text x="54.0" y="689.0" font-size="12" fill="#111" font-weight="bold" text-anchor="start" >K<tspan baseline-shift="sub" font-size="75%">in</tspan></text>
+<text x="140.0" y="689.0" font-size="11.5" fill="#374151" font-weight="normal" text-anchor="start" >random, fixed in-degree</text>
+<text x="54.0" y="710.0" font-size="12" fill="#111" font-weight="bold" text-anchor="start" >K<tspan baseline-shift="sub" font-size="75%">out</tspan></text>
+<text x="140.0" y="710.0" font-size="11.5" fill="#374151" font-weight="normal" text-anchor="start" >random, fixed out-degree</text>
+<text x="54.0" y="731.0" font-size="12" fill="#111" font-weight="bold" text-anchor="start" >N<tspan baseline-shift="sub" font-size="75%">syn</tspan></text>
+<text x="140.0" y="731.0" font-size="11.5" fill="#374151" font-weight="normal" text-anchor="start" >random, fixed total number</text>
+<text x="54.0" y="752.0" font-size="12" fill="#111" font-weight="bold" text-anchor="start" >A, M</text>
+<text x="140.0" y="752.0" font-size="11.5" fill="#374151" font-weight="normal" text-anchor="start" >autapses, multapses allowed</text>
+<text x="54.0" y="773.0" font-size="12" fill="#111" font-weight="bold" text-anchor="start" ><tspan text-decoration="line-through">A</tspan></text>
+<text x="140.0" y="773.0" font-size="11.5" fill="#374151" font-weight="normal" text-anchor="start" >autapses prohibited</text>
+<text x="54.0" y="794.0" font-size="12" fill="#111" font-weight="bold" text-anchor="start" ><tspan text-decoration="overline">w</tspan></text>
+<text x="140.0" y="794.0" font-size="11.5" fill="#374151" font-weight="normal" text-anchor="start" >constant parameter</text>
+<text x="54.0" y="815.0" font-size="12" fill="#111" font-weight="bold" text-anchor="start" >p(<tspan font-style="italic">r</tspan>), d(<tspan font-style="italic">r</tspan>)</text>
+<text x="140.0" y="815.0" font-size="11.5" fill="#374151" font-weight="normal" text-anchor="start" >distance-dependent</text>
+<text x="54.0" y="836.0" font-size="12" fill="#111" font-weight="bold" text-anchor="start" >w ~ 𝒩</text>
+<text x="140.0" y="836.0" font-size="11.5" fill="#374151" font-weight="normal" text-anchor="start" >distributed parameter</text>
+<rect x="380.0" y="90.0" width="490.0" height="380.0" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+<text x="396.0" y="118.0" font-size="18" fill="#111" font-weight="bold" text-anchor="start" >A</text>
+<text x="420.0" y="118.0" font-size="14" fill="#111" font-weight="bold" text-anchor="start" >Balanced E/I network</text>
+<text x="420.0" y="136.0" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="start" >nest_ei_network.py · chat and Jupyter AI examples</text>
+<polygon points="647.0,180.0 636.0,199.1 614.0,199.1 603.0,180.0 614.0,160.9 636.0,160.9" fill="#ffffff" stroke="#b45309" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="625.0" y="184.0" font-size="11" fill="#b45309" font-weight="bold" text-anchor="middle" >PG</text>
+<text x="655.0" y="184.0" font-size="11" fill="#b45309" font-weight="normal" text-anchor="start" >ν<tspan baseline-shift="sub" font-size="75%">ext</tspan></text>
+<polygon points="515.0,266.0 556.8,341.7 473.2,341.7" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="515.0,271.0 552.0,338.1 477.9,338.1" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="515.0" y="322.3" font-size="11" fill="#1d4ed8" font-weight="bold" text-anchor="middle" >E</text>
+<text x="515.0" y="368.0" font-size="10.5" fill="#1d4ed8" font-weight="normal" text-anchor="middle" >N = 400</text>
+<circle cx="735.0" cy="310.0" r="34.0" fill="#ffffff" stroke="#dc2626" stroke-width="1.6"/>
+<circle cx="735.0" cy="310.0" r="29.0" fill="#ffffff" stroke="#dc2626" stroke-width="1.6"/>
+<text x="735.0" y="314.0" font-size="11" fill="#dc2626" font-weight="bold" text-anchor="middle" >I</text>
+<text x="735.0" y="360.0" font-size="10.5" fill="#dc2626" font-weight="normal" text-anchor="middle" >N = 100</text>
+<polygon points="607.4,434.6 615.4,415.4 642.6,415.4 634.6,434.6" fill="#ffffff" stroke="#374151" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="625.0" y="429.0" font-size="11" fill="#374151" font-weight="bold" text-anchor="middle" >SR</text>
+<path d="M610.8,196.8 Q576.5,237.4 549.2,269.5" fill="none" stroke="#b45309" stroke-width="1.8" />
+<polygon points="542.1,277.9 544.7,265.7 553.8,273.4" fill="#b45309"/>
+<text x="540.0" y="230.0" font-size="10" fill="#b45309" font-weight="normal" text-anchor="middle" >Ω, <tspan text-decoration="overline">w</tspan> = 0.8 mV</text>
+<path d="M639.2,196.8 Q674.8,238.9 703.3,272.6" fill="none" stroke="#b45309" stroke-width="1.8" />
+<polygon points="710.5,281.0 698.8,276.5 707.9,268.7" fill="#b45309"/>
+<text x="710.0" y="230.0" font-size="10" fill="#b45309" font-weight="normal" text-anchor="middle" >Ω, <tspan text-decoration="overline">w</tspan> = 0.8 mV</text>
+<path d="M561.0,310.0 Q629.0,276.0 687.2,305.1" fill="none" stroke="#1d4ed8" stroke-width="1.8" stroke-dasharray="7 4"/>
+<polygon points="697.0,310.0 684.5,310.4 689.8,299.7" fill="#1d4ed8"/>
+<text x="629.0" y="270.0" font-size="11" fill="#1d4ed8" font-weight="normal" text-anchor="middle" >K<tspan baseline-shift="sub" font-size="75%">in</tspan> = 40, A, M</text>
+<text x="629.0" y="286.0" font-size="10" fill="#1d4ed8" font-weight="normal" text-anchor="middle" ><tspan text-decoration="overline">w</tspan> = 0.8 mV, <tspan text-decoration="overline">d</tspan> = 1.5 ms</text>
+<path d="M699.0,310.0 Q631.0,344.0 567.5,312.2" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="7 4"/>
+<circle cx="567.5" cy="312.2" r="5" fill="#dc2626"/>
+<text x="631.0" y="358.0" font-size="11" fill="#dc2626" font-weight="normal" text-anchor="middle" >K<tspan baseline-shift="sub" font-size="75%">in</tspan> = 10, A, M</text>
+<text x="631.0" y="374.0" font-size="10" fill="#dc2626" font-weight="normal" text-anchor="middle" ><tspan text-decoration="overline">w</tspan> = −6.4 mV, <tspan text-decoration="overline">d</tspan> = 1.5 ms</text>
+<path d="M485.0,280.0 C420.0,230.0 405.0,320.0 470.0,322.0" fill="none" stroke="#1d4ed8" stroke-width="1.8" stroke-dasharray="7 4"/>
+<polygon points="475,322 463,315 464,329" fill="#1d4ed8"/>
+<text x="427.0" y="258.0" font-size="10" fill="#1d4ed8" font-weight="normal" text-anchor="middle" >K<tspan baseline-shift="sub" font-size="75%">in</tspan> = 40, A, M</text>
+<path d="M763.0,290.0 C830.0,240.0 840.0,330.0 775.0,324.0" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="7 4"/>
+<circle cx="774" cy="324" r="5" fill="#dc2626"/>
+<text x="820.0" y="260.0" font-size="10" fill="#dc2626" font-weight="normal" text-anchor="middle" >K<tspan baseline-shift="sub" font-size="75%">in</tspan> = 10, A, M</text>
+<path d="M545.4,341.8 Q578.3,376.2 611.2,410.5" fill="none" stroke="#374151" stroke-width="1.8" />
+<path d="M599.2,406.7 L611.2,410.5 L607.9,398.5" fill="none" stroke="#374151" stroke-width="1.8"/>
+<path d="M711.5,334.6 Q675.2,372.6 638.8,410.5" fill="none" stroke="#374151" stroke-width="1.8" />
+<path d="M642.1,398.5 L638.8,410.5 L650.8,406.7" fill="none" stroke="#374151" stroke-width="1.8"/>
+<text x="625.0" y="390.0" font-size="11" fill="#374151" font-weight="normal" text-anchor="middle" >Ω</text>
+<rect x="890.0" y="90.0" width="480.0" height="380.0" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+<text x="906.0" y="118.0" font-size="18" fill="#111" font-weight="bold" text-anchor="start" >B</text>
+<text x="930.0" y="118.0" font-size="14" fill="#111" font-weight="bold" text-anchor="start" >Spatial network (torus, 1 × 1)</text>
+<text x="930.0" y="136.0" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="start" >spatial_waves.py · spatial activity example</text>
+<polygon points="1032.0,190.0 1021.0,209.1 999.0,209.1 988.0,190.0 999.0,170.9 1021.0,170.9" fill="#ffffff" stroke="#b45309" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="1010.0" y="194.0" font-size="11" fill="#b45309" font-weight="bold" text-anchor="middle" >PG</text>
+<text x="982.0" y="186.0" font-size="10.5" fill="#b45309" font-weight="normal" text-anchor="end" >stimulus</text>
+<text x="982.0" y="200.0" font-size="10.5" fill="#b45309" font-weight="normal" text-anchor="end" >100–130 ms</text>
+<polygon points="1035.0,296.0 1076.8,371.7 993.2,371.7" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="1035.0,301.0 1072.0,368.1 998.0,368.1" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="1035.0" y="352.3" font-size="11" fill="#1d4ed8" font-weight="bold" text-anchor="middle" >E</text>
+<text x="1035.0" y="398.0" font-size="10.5" fill="#1d4ed8" font-weight="normal" text-anchor="middle" >60 × 60</text>
+<circle cx="1255.0" cy="340.0" r="34.0" fill="#ffffff" stroke="#dc2626" stroke-width="1.6"/>
+<circle cx="1255.0" cy="340.0" r="29.0" fill="#ffffff" stroke="#dc2626" stroke-width="1.6"/>
+<text x="1255.0" y="344.0" font-size="11" fill="#dc2626" font-weight="bold" text-anchor="middle" >I</text>
+<text x="1255.0" y="390.0" font-size="10.5" fill="#dc2626" font-weight="normal" text-anchor="middle" >30 × 30</text>
+<path d="M1013.6,211.7 Q1020.7,254.1 1026.0,285.7" fill="none" stroke="#b45309" stroke-width="1.8" />
+<polygon points="1027.8,296.6 1020.0,286.7 1031.9,284.8" fill="#b45309"/>
+<text x="1006.0" y="242.0" font-size="10" fill="#b45309" font-weight="normal" text-anchor="end" >Ω (44 central)</text>
+<path d="M1081.0,340.0 Q1149.0,304.0 1207.3,334.9" fill="none" stroke="#1d4ed8" stroke-width="1.8" stroke-dasharray="7 4"/>
+<polygon points="1217.0,340.0 1204.5,340.2 1210.1,329.6" fill="#1d4ed8"/>
+<text x="1149.0" y="298.0" font-size="11" fill="#1d4ed8" font-weight="normal" text-anchor="middle" >p(<tspan font-style="italic">r</tspan>), <tspan text-decoration="line-through">A</tspan></text>
+<text x="1149.0" y="314.0" font-size="10" fill="#1d4ed8" font-weight="normal" text-anchor="middle" ><tspan text-decoration="overline">w</tspan> = 1 mV, d(<tspan font-style="italic">r</tspan>)</text>
+<path d="M1219.0,340.0 Q1151.0,376.0 1087.4,342.3" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="7 4"/>
+<circle cx="1087.4" cy="342.3" r="5" fill="#dc2626"/>
+<text x="1151.0" y="390.0" font-size="11" fill="#dc2626" font-weight="normal" text-anchor="middle" >p(<tspan font-style="italic">r</tspan>), <tspan text-decoration="line-through">A</tspan></text>
+<text x="1151.0" y="406.0" font-size="10" fill="#dc2626" font-weight="normal" text-anchor="middle" ><tspan text-decoration="overline">w</tspan> = −4 mV, d(<tspan font-style="italic">r</tspan>)</text>
+<path d="M1005.0,310.0 C940.0,260.0 925.0,350.0 990.0,352.0" fill="none" stroke="#1d4ed8" stroke-width="1.8" stroke-dasharray="7 4"/>
+<polygon points="995,352 983,345 984,359" fill="#1d4ed8"/>
+<text x="965.0" y="278.0" font-size="10" fill="#1d4ed8" font-weight="normal" text-anchor="middle" >p(<tspan font-style="italic">r</tspan>), <tspan text-decoration="line-through">A</tspan>, <tspan text-decoration="overline">w</tspan> = 2.5 mV</text>
+<path d="M1283.0,320.0 C1350.0,270.0 1360.0,360.0 1295.0,354.0" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="7 4"/>
+<circle cx="1294" cy="354" r="5" fill="#dc2626"/>
+<text x="1325.0" y="288.0" font-size="10" fill="#dc2626" font-weight="normal" text-anchor="middle" >p(<tspan font-style="italic">r</tspan>), <tspan text-decoration="line-through">A</tspan></text>
+<text x="1112.0" y="182.0" font-size="10" fill="#111" font-weight="normal" text-anchor="start" >p(<tspan font-style="italic">r</tspan>) = p<tspan baseline-shift="sub" font-size="75%">0</tspan> exp(−r²/2σ²), r ≤ R</text>
+<text x="1112.0" y="200.0" font-size="10" fill="#1d4ed8" font-weight="normal" text-anchor="start" >E→E: p₀ = 0.5, σ = 0.05, R = 0.15</text>
+<text x="1112.0" y="216.0" font-size="10" fill="#1d4ed8" font-weight="normal" text-anchor="start" >E→I: p₀ = 0.5, σ = 0.06, R = 0.18</text>
+<text x="1112.0" y="232.0" font-size="10" fill="#dc2626" font-weight="normal" text-anchor="start" >I→E, I→I: p₀ = 0.5 / 0.3, σ = 0.12, R = 0.35</text>
+<text x="1112.0" y="250.0" font-size="10" fill="#111" font-weight="normal" text-anchor="start" >d(<tspan font-style="italic">r</tspan>) = 1 ms + 40 ms · r</text>
+<text x="1112.0" y="268.0" font-size="10" fill="#b45309" font-weight="normal" text-anchor="start" >background: Poisson → E, I (Ω, <tspan text-decoration="overline">w</tspan> = 0.1 mV)</text>
+<rect x="380.0" y="490.0" width="990.0" height="380.0" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+<text x="396.0" y="518.0" font-size="18" fill="#111" font-weight="bold" text-anchor="start" >C</text>
+<text x="420.0" y="518.0" font-size="14" fill="#111" font-weight="bold" text-anchor="start" >Basal ganglia loop for the DBS twin (STN–GPe)</text>
+<text x="420.0" y="536.0" font-size="11" fill="#6b7280" font-weight="normal" text-anchor="start" >stn_gpe_model.py · clinical digital twin example</text>
+<polygon points="544.0,610.0 532.0,630.8 508.0,630.8 496.0,610.0 508.0,589.2 532.0,589.2" fill="#ffffff" stroke="#b45309" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="520.0" y="614.0" font-size="11" fill="#b45309" font-weight="bold" text-anchor="middle" >Ctx</text>
+<text x="520.0" y="578.0" font-size="10.5" fill="#b45309" font-weight="normal" text-anchor="middle" >cortex, ν = 6.4 kHz</text>
+<polygon points="1024.0,610.0 1012.0,630.8 988.0,630.8 976.0,610.0 988.0,589.2 1012.0,589.2" fill="#ffffff" stroke="#b45309" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="1000.0" y="614.0" font-size="11" fill="#b45309" font-weight="bold" text-anchor="middle" >Str</text>
+<text x="1000.0" y="578.0" font-size="10.5" fill="#b45309" font-weight="normal" text-anchor="middle" >striatum, ν = 3 kHz (fitted)</text>
+<polygon points="544.0,780.0 532.0,800.8 508.0,800.8 496.0,780.0 508.0,759.2 532.0,759.2" fill="#ffffff" stroke="#b45309" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="520.0" y="784.0" font-size="11" fill="#b45309" font-weight="bold" text-anchor="middle" >DBS</text>
+<text x="520.0" y="820.0" font-size="10.5" fill="#b45309" font-weight="normal" text-anchor="middle" >pulse train, f × amplitude</text>
+<polygon points="710.0,666.0 751.8,741.7 668.2,741.7" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="710.0,671.0 747.0,738.1 673.0,738.1" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="710.0" y="722.3" font-size="11" fill="#1d4ed8" font-weight="bold" text-anchor="middle" >STN</text>
+<text x="710.0" y="768.0" font-size="10.5" fill="#1d4ed8" font-weight="normal" text-anchor="middle" >N = 200</text>
+<circle cx="1000.0" cy="760.0" r="38.0" fill="#ffffff" stroke="#dc2626" stroke-width="1.6"/>
+<circle cx="1000.0" cy="760.0" r="33.0" fill="#ffffff" stroke="#dc2626" stroke-width="1.6"/>
+<text x="1000.0" y="764.0" font-size="11" fill="#dc2626" font-weight="bold" text-anchor="middle" >GPe</text>
+<text x="1000.0" y="814.0" font-size="10.5" fill="#dc2626" font-weight="normal" text-anchor="middle" >N = 400</text>
+<path d="M541.2,621.2 Q606.2,655.3 661.3,684.4" fill="none" stroke="#b45309" stroke-width="1.8" />
+<polygon points="671.1,689.5 658.5,689.7 664.1,679.1" fill="#b45309"/>
+<text x="605.0" y="640.0" font-size="10" fill="#b45309" font-weight="normal" text-anchor="middle" >Ω, <tspan text-decoration="overline">w</tspan> = 0.2 mV</text>
+<path d="M1000.0,634.0 Q1000.0,677.0 1000.0,715.0" fill="none" stroke="#b45309" stroke-width="1.8" />
+<circle cx="1000.0" cy="715.0" r="5" fill="#b45309"/>
+<text x="1050.0" y="690.0" font-size="10" fill="#b45309" font-weight="normal" text-anchor="middle" >Ω, <tspan text-decoration="overline">w</tspan> = −0.2 mV</text>
+<path d="M542.5,771.7 Q605.6,748.5 658.4,729.0" fill="none" stroke="#b45309" stroke-width="1.8" />
+<polygon points="668.7,725.2 660.5,734.6 656.3,723.4" fill="#b45309"/>
+<text x="625.0" y="790.0" font-size="10" fill="#b45309" font-weight="normal" text-anchor="middle" >Ω, <tspan text-decoration="overline">w</tspan> = 5–30 mV</text>
+<path d="M755.3,717.8 Q864.8,696.1 951.1,747.6" fill="none" stroke="#1d4ed8" stroke-width="1.8" stroke-dasharray="7 4"/>
+<polygon points="960.6,753.2 948.1,752.7 954.2,742.4" fill="#1d4ed8"/>
+<text x="864.8" y="688.1" font-size="11" fill="#1d4ed8" font-weight="normal" text-anchor="middle" >K<tspan baseline-shift="sub" font-size="75%">in</tspan> = 30, A, M</text>
+<text x="864.8" y="704.1" font-size="10" fill="#1d4ed8" font-weight="normal" text-anchor="middle" ><tspan text-decoration="overline">w</tspan> = 1.2 mV, <tspan text-decoration="overline">d</tspan> = 6 ms</text>
+<path d="M962.6,753.5 Q853.1,775.3 761.6,720.7" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="7 4"/>
+<circle cx="761.6" cy="720.7" r="5" fill="#dc2626"/>
+<text x="853.1" y="791.3" font-size="11" fill="#dc2626" font-weight="normal" text-anchor="middle" >K<tspan baseline-shift="sub" font-size="75%">in</tspan> = 30, A, M</text>
+<text x="853.1" y="807.3" font-size="10" fill="#dc2626" font-weight="normal" text-anchor="middle" ><tspan text-decoration="overline">w</tspan> = −1.5 mV, <tspan text-decoration="overline">d</tspan> = 6 ms</text>
+<path d="M1030.0,738.0 C1110.0,680.0 1120.0,790.0 1042.0,776.0" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="7 4"/>
+<circle cx="1041" cy="776" r="5" fill="#dc2626"/>
+<text x="1160.0" y="720.0" font-size="11" fill="#dc2626" font-weight="normal" text-anchor="middle" >K<tspan baseline-shift="sub" font-size="75%">in</tspan> = 30, A, M</text>
+<text x="1160.0" y="736.0" font-size="10" fill="#dc2626" font-weight="normal" text-anchor="middle" ><tspan text-decoration="overline">w</tspan> = −0.6 mV, <tspan text-decoration="overline">d</tspan> = 3 ms</text>
+<text x="1140.0" y="790.0" font-size="10.5" fill="#374151" font-weight="normal" text-anchor="start" >All neurons: iaf_psc_delta, τ = 20 ms,</text>
+<text x="1140.0" y="806.0" font-size="10.5" fill="#374151" font-weight="normal" text-anchor="start" >θ = 20 mV, V_r = 10 mV, τ_ref = 2 ms</text>
+<text x="1140.0" y="822.0" font-size="10.5" fill="#374151" font-weight="normal" text-anchor="start" >Colours: excitatory blue, inhibitory red</text>
+<text x="1140.0" y="838.0" font-size="10.5" fill="#374151" font-weight="normal" text-anchor="start" >(“bank account” scheme)</text>
+</svg>
