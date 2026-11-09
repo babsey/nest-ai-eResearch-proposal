@@ -118,10 +118,6 @@
   <line x1="660" y1="266" x2="660" y2="212" stroke="#c2410c" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arb)"/>
   <text x="676" y="258" font-size="12" fill="#9a3412">results + ui:// components</text>
 
-  <!-- ===== Row 3: session ===== -->
-  <rect x="200" y="470" width="1000" height="330" rx="14" fill="#fafafa" stroke="#6b7280" stroke-width="1.8" stroke-dasharray="9 6"/>
-  <text x="220" y="496" font-size="16" font-weight="bold" fill="#111">Session</text>
-  <text x="220" y="791" font-size="12" fill="#374151">Session = one user or one AI conversation · same session id for all servers and NEST Desktop · cleaned up at the end</text>
 
   <rect x="230" y="530" width="210" height="100" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.6"/>
   <text x="335" y="560" font-size="15" font-weight="bold" text-anchor="middle" fill="#4c1d95">NESTML Server</text>
