@@ -212,7 +212,7 @@ r(cx+152, y+24, 60, 16, "#ffffff", "#9ca3af", 4); t(cx+182, y+36, "Reject", 10.5
 t(cx+404, y+36, "accepted ✓", 10.5, "#15803d", "bold", "end")
 y += 54
 y = tool(y, "◆", "compile_model", "NESTML → C++ → module, installed in session NEST Server", "#6d28d9", "#f5f3ff")
-y = tool(y, "▸", "simulate_network", "step 800 pA, 0.5 s · f–I sweep 0–1000 pA", "#1d4ed8", "#eff6ff")
+y = tool(y, "▸", "simulate", "step 800 pA, 0.5 s · f–I sweep 0–1000 pA", "#1d4ed8", "#eff6ff")
 y = bubble(y, [f"Firing adapts: the inter-spike interval grows", f"from {isis[0]} ms to {isis[-1]} ms. At 1000 pA the rate is",
                f"{fa[-1]:.0f} spikes/s instead of {fn[-1]:.0f} without adaptation.", "Use the model in your network?"])
 r(cx+14, y, 190, 28, "#ffffff", "#7c3aed", 6, 1.2); t(cx+109, y+18, "Add to network graph", 11.5, "#5b21b6", "bold", "middle")

@@ -53,8 +53,8 @@ tx(718, 96, "Build a balanced E/I network (400 excitatory, 100 inhibitory neuron
 tx(718, 114, "simulate 5 s and show the activity and the spike correlations.", 12.5, "#fff")
 
 # tool chips
-chips = [("nest-mcp.build_network", "4 nodes · 6 connections", "#c2410c", "#fff7ed"),
-         ("nest-mcp.simulate_network", "5000 ms · session NEST Server", "#c2410c", "#fff7ed"),
+chips = [("nest-mcp.create_network", "4 nodes · 6 connections", "#c2410c", "#fff7ed"),
+         ("nest-mcp.simulate", "5000 ms · session NEST Server", "#c2410c", "#fff7ed"),
          ("nest-mcp.get_activity", f"{len(sp)} spikes", "#c2410c", "#fff7ed"),
          ("elephant-mcp.correlation_coefficient", "binned 10 ms · 200 neurons", "#15803d", "#f0fdf4")]
 x = 40

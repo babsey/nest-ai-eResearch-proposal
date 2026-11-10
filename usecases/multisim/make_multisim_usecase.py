@@ -36,8 +36,8 @@ tx(52, 106, "tvb-mcp and arbor-mcp are proposed adapters following the NEST AI s
 rc(640, 66, 720, 54, "#374151", rx=12)
 tx(658, 88, "Simulate the whole brain with TVB, replace the primary visual cortex by a NEST", 12.5, "#fff")
 tx(658, 106, "spiking network, and model one pyramidal cell in detail with Arbor.", 12.5, "#fff")
-chips = [("tvb-mcp.simulate_network", "68 regions · neural mass · 2 s", TVB, "#f0fdfa"),
-         ("nest-mcp.simulate_network", "region V1 · 10 000 spiking neurons", NST, "#fff7ed"),
+chips = [("tvb-mcp.simulate", "68 regions · neural mass · 2 s", TVB, "#f0fdfa"),
+         ("nest-mcp.simulate", "region V1 · 10 000 spiking neurons", NST, "#fff7ed"),
          ("arbor-mcp.simulate_cell", "1 pyramidal cell · 312 compartments", ARB, "#fdf4ff"),
          ("…couple(tvb ↔ nest ↔ arbor)", "rates ↔ spikes ↔ synaptic input", "#374151", "#f9fafb")]
 x = 40
@@ -135,7 +135,7 @@ x3, w3 = 930, 430
 card(x3, cy, w3, ch, "ui://elephant/analysis-view", "One interface, many simulators", "#15803d")
 tx(x3+22, cy+58, "Tools from the NEST AI interface spec (WP0) — planned", 12, "#111", "bold")
 cols = [("NEST", NST, "nest-mcp"), ("Arbor", ARB, "arbor-mcp"), ("TVB", TVB, "tvb-mcp")]
-rows = [("server_info", "●●●"), ("list_models", "●●●"), ("get_defaults", "●●●"), ("simulate_network", "●●●"),
+rows = [("server_info", "●●●"), ("list_models", "●●●"), ("get_defaults", "●●●"), ("simulate", "●●●"),
         ("simulate_cell", "–●–"), ("get_activity", "●●●"), ("export_script", "●●●"), ("couple / run_closed_loop", "●●●"),
         ("submit_hpc_job", "●●○"), ("compile_model (NESTML)", "●○–")]
 tx0 = x3+210

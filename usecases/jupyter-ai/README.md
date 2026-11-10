@@ -8,7 +8,7 @@ Part of the NEST AI proposal; summary and consequences for the plan: [NEST_AI_pr
 
 This shows the step **from exploration to scripting**: the user moves from the NEST Desktop session into a notebook.
 - **Left:** file browser and the Jupyter AI MCP configuration (`.jupyter/mcp_settings.json`, one entry for the hosted NEST AI gateway with OAuth) and the four connected NEST AI servers.
-- **Right (Jupyter AI chat):** the user asks to take the network from the NEST Desktop session, lower g from 8 to 4 and compare activity and spike correlations, with the code in the notebook. Jupyter AI calls `nest-mcp.get_project`, `nest-mcp.simulate_network` (both g values), `elephant-mcp.correlation_coefficient` and `nest-mcp.export_script`, then explains the result.
+- **Right (Jupyter AI chat):** the user asks to take the network from the NEST Desktop session, lower g from 8 to 4 and compare activity and spike correlations, with the code in the notebook. Jupyter AI calls `nest-mcp.get_project`, `nest-mcp.simulate` (both g values), `elephant-mcp.correlation_coefficient` and `nest-mcp.export_script`, then explains the result.
 - **Centre (notebook):** cells inserted by Jupyter AI: the exported PyNEST script, the Elephant analysis, a summary table and the plots (rasters for g = 8 and g = 4, overlaid correlation histograms).
 
 Here the results appear as **normal notebook code and outputs**, not as MCP Apps components. This works even if Jupyter AI doesn't render `ui://` components, and the notebook stays reproducible without the AI.

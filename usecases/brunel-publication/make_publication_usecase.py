@@ -35,7 +35,7 @@ tx(658, 88, "Load the network model from Brunel (2000), J Comput Neurosci, run t
 tx(658, 106, "example states in NEST and check whether they match the paper.", 12.5, "#fff")
 chips = [("nest-mcp.find_model", "DOI → NEST example brunel_delta_nest.py", "#c2410c", "#fff7ed"),
          ("nest-mcp.load_project", "parameters from paper, user-confirmed", "#c2410c", "#fff7ed"),
-         ("nest-mcp.simulate_network", "4 states · 10 000 neurons · 1 s each", "#c2410c", "#fff7ed"),
+         ("nest-mcp.simulate", "4 states · 10 000 neurons · 1 s each", "#c2410c", "#fff7ed"),
          ("elephant-mcp.cv · fanofactor · psd", "regularity, synchrony, oscillation", "#15803d", "#f0fdf4")]
 x = 40
 for name, det, col, bg in chips:

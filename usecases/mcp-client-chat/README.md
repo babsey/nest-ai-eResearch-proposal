@@ -6,7 +6,7 @@ Part of the NEST AI proposal; summary and consequences for the plan: [NEST_AI_pr
 
 ![NEST AI in an MCP client – network graph, activity explorer and Elephant spike correlation](nest_ai_chat.svg)
 
-The user asks for a balanced E/I network (400 excitatory, 100 inhibitory neurons), a 5 s simulation, the activity and the spike correlations. The client calls four tools (`nest-mcp.build_network`, `nest-mcp.simulate_network`, `nest-mcp.get_activity`, `elephant-mcp.correlation_coefficient`) and shows three components inline:
+The user asks for a balanced E/I network (400 excitatory, 100 inhibitory neurons), a 5 s simulation, the activity and the spike correlations. The client calls four tools (`nest-mcp.create_network`, `nest-mcp.simulate`, `nest-mcp.get_activity`, `elephant-mcp.correlation_coefficient`) and shows three components inline:
 - **Network graph:** Poisson input, E and I populations with recurrent excitatory and inhibitory connections, spike recorder; parameter sliders (g, η, J); link to open the same session in NEST Desktop.
 - **Activity explorer:** raster plot of 80 E and 20 I neurons (first second) and the excitatory population rate; summary line with rates and CV.
 - **Spike correlation (Elephant):** correlation-coefficient matrix of 24 E and 8 I neurons and the distribution over all 19 900 E–E pairs (binned spike trains, 10 ms), with the Elephant function and the NEAO term named.

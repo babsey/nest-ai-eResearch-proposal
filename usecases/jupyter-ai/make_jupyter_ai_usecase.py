@@ -163,7 +163,7 @@ def tool(y, name, det, col, bg):
 y = 146
 y = bubble(y, ["Take the E/I network from my NEST Desktop", "session, lower g from 8 to 4 and compare", "activity and spike correlations. Put the code", "into the notebook."], user=True)
 y = tool(y, "nest-mcp.get_project", "session course-demo · E 400, I 100, Poisson input", "#c2410c", "#fff7ed")
-y = tool(y, "nest-mcp.simulate_network", "g = 8 and g = 4 · 5 s each · session NEST Server", "#c2410c", "#fff7ed")
+y = tool(y, "nest-mcp.simulate", "g = 8 and g = 4 · 5 s each · session NEST Server", "#c2410c", "#fff7ed")
 y = tool(y, "elephant-mcp.correlation_coefficient", "BinnedSpikeTrain, 10 ms · 200 E neurons · 2 runs", "#15803d", "#f0fdf4")
 y = tool(y, "nest-mcp.export_script", "→ ei_network_session.py (PyNEST)", "#c2410c", "#fff7ed")
 s8, s4 = st[8], st[4]

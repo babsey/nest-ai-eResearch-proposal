@@ -32,8 +32,8 @@ tx(52, 106, "Animated in the client (spatial_activity.gif); key frames shown her
 rc(640, 66, 720, 54, "#374151", rx=12)
 tx(658, 88, "Build a 2D sheet of neurons with local excitation and wider inhibition,", 12.5, "#fff")
 tx(658, 106, "stimulate the centre and show how the activity spreads in space.", 12.5, "#fff")
-chips = [("nest-mcp.build_network", "spatial layers 60×60 E, 30×30 I · torus", "#c2410c", "#fff7ed"),
-         ("nest-mcp.simulate_network", "stimulus at centre 100–130 ms · 400 ms", "#c2410c", "#fff7ed"),
+chips = [("nest-mcp.create_network", "spatial layers 60×60 E, 30×30 I · torus", "#c2410c", "#fff7ed"),
+         ("nest-mcp.simulate", "stimulus at centre 100–130 ms · 400 ms", "#c2410c", "#fff7ed"),
          ("nest-mcp.get_activity", f"{len(t)} spikes with positions", "#c2410c", "#fff7ed"),
          ("elephant-mcp.spatial_rate", "activity and distance from stimulus", "#15803d", "#f0fdf4")]
 xx = 40

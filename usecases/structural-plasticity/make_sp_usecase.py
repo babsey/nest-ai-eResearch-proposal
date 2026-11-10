@@ -41,8 +41,8 @@ tx(52, 106, "Simplified re-implementation of the Gallinaro & Rotter protocol", 1
 rc(640, 66, 720, 54, "#374151", rx=12)
 tx(658, 88, "Grow a network by homeostatic structural plasticity, stimulate 10 % of the", 12.5, "#fff")
 tx(658, 106, "excitatory neurons, and show whether a cell assembly (engram) forms.", 12.5, "#fff")
-chips = [("nest-mcp.build_network", "E 400 · I 100 · E–E synapses start at zero", "#c2410c", "#fff7ed"),
-         ("nest-mcp.simulate_network", f"grow {t1:.0f} s → stimulate {ph[1][1]:.0f} s → relax {ph[2][1]:.0f} s", "#c2410c", "#fff7ed"),
+chips = [("nest-mcp.create_network", "E 400 · I 100 · E–E synapses start at zero", "#c2410c", "#fff7ed"),
+         ("nest-mcp.simulate", f"grow {t1:.0f} s → stimulate {ph[1][1]:.0f} s → relax {ph[2][1]:.0f} s", "#c2410c", "#fff7ed"),
          ("nest-mcp.get_connectivity", "E–E connections every 1 s (rewiring)", "#c2410c", "#fff7ed"),
          ("elephant-mcp.mean_firing_rate", "stimulated vs. other neurons", "#15803d", "#f0fdf4")]
 x = 40

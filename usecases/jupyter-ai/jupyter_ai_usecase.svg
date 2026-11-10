@@ -1839,7 +1839,7 @@
 <text x="968.0" y="252.0" font-size="11" fill="#c2410c" font-weight="bold" text-anchor="start" font-family="DejaVu Sans Mono, Menlo, monospace">✓ nest-mcp.get_project</text>
 <text x="968.0" y="267.0" font-size="10.5" fill="#374151" font-weight="normal" text-anchor="start">session course-demo · E 400, I 100, Poisson input</text>
 <rect x="956.0" y="281.0" width="400.0" height="38.0" rx="6" fill="#fff7ed" stroke="#c2410c" stroke-width="1"/>
-<text x="968.0" y="297.0" font-size="11" fill="#c2410c" font-weight="bold" text-anchor="start" font-family="DejaVu Sans Mono, Menlo, monospace">✓ nest-mcp.simulate_network</text>
+<text x="968.0" y="297.0" font-size="11" fill="#c2410c" font-weight="bold" text-anchor="start" font-family="DejaVu Sans Mono, Menlo, monospace">✓ nest-mcp.simulate</text>
 <text x="968.0" y="312.0" font-size="10.5" fill="#374151" font-weight="normal" text-anchor="start">g = 8 and g = 4 · 5 s each · session NEST Server</text>
 <rect x="956.0" y="326.0" width="400.0" height="38.0" rx="6" fill="#f0fdf4" stroke="#15803d" stroke-width="1"/>
 <text x="968.0" y="342.0" font-size="11" fill="#15803d" font-weight="bold" text-anchor="start" font-family="DejaVu Sans Mono, Menlo, monospace">✓ elephant-mcp.correlation_coefficient</text>

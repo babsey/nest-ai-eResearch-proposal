@@ -16,10 +16,10 @@
 <text x="658.0" y="88.0" font-size="12.5" fill="#fff" font-weight="normal" text-anchor="start">Grow a network by homeostatic structural plasticity, stimulate 10 % of the</text>
 <text x="658.0" y="106.0" font-size="12.5" fill="#fff" font-weight="normal" text-anchor="start">excitatory neurons, and show whether a cell assembly (engram) forms.</text>
 <rect x="40.0" y="132.0" width="322.0" height="40.0" rx="6" fill="#fff7ed" stroke="#c2410c" stroke-width="1" />
-<text x="52.0" y="149.0" font-size="11" fill="#c2410c" font-weight="bold" text-anchor="start" font-family="DejaVu Sans Mono, Menlo, monospace">✓ nest-mcp.build_network</text>
+<text x="52.0" y="149.0" font-size="11" fill="#c2410c" font-weight="bold" text-anchor="start" font-family="DejaVu Sans Mono, Menlo, monospace">✓ nest-mcp.create_network</text>
 <text x="52.0" y="165.0" font-size="11" fill="#374151" font-weight="normal" text-anchor="start">E 400 · I 100 · E–E synapses start at zero</text>
 <rect x="370.0" y="132.0" width="322.0" height="40.0" rx="6" fill="#fff7ed" stroke="#c2410c" stroke-width="1" />
-<text x="382.0" y="149.0" font-size="11" fill="#c2410c" font-weight="bold" text-anchor="start" font-family="DejaVu Sans Mono, Menlo, monospace">✓ nest-mcp.simulate_network</text>
+<text x="382.0" y="149.0" font-size="11" fill="#c2410c" font-weight="bold" text-anchor="start" font-family="DejaVu Sans Mono, Menlo, monospace">✓ nest-mcp.simulate</text>
 <text x="382.0" y="165.0" font-size="11" fill="#374151" font-weight="normal" text-anchor="start">grow 400 s → stimulate 50 s → relax 400 s</text>
 <rect x="700.0" y="132.0" width="322.0" height="40.0" rx="6" fill="#fff7ed" stroke="#c2410c" stroke-width="1" />
 <text x="712.0" y="149.0" font-size="11" fill="#c2410c" font-weight="bold" text-anchor="start" font-family="DejaVu Sans Mono, Menlo, monospace">✓ nest-mcp.get_connectivity</text>

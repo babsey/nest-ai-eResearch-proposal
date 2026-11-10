@@ -45,7 +45,7 @@ tx(658, 88, "Build a digital twin for patient P-07 (pseudonymised) from the STN-
 tx(658, 106, "peak and compare DBS settings: frequency and amplitude.", 12.5, "#fff")
 chips = [("nest-mcp.load_project", "basal ganglia STN–GPe model (template)", "#c2410c", "#fff7ed"),
          ("elephant-mcp.welch_psd", "patient LFP vs. model spectra · 2 Hz", "#15803d", "#f0fdf4"),
-         ("nest-mcp.simulate_network", f"calibration {len(levels)} runs · DBS sweep {len(freqs)*len(amps)} runs", "#c2410c", "#fff7ed"),
+         ("nest-mcp.simulate", f"calibration {len(levels)} runs · DBS sweep {len(freqs)*len(amps)} runs", "#c2410c", "#fff7ed"),
          ("nest-mcp.export_report", "twin + provenance for clinical review", "#c2410c", "#fff7ed")]
 x = 40
 for name, det, col, bg in chips:

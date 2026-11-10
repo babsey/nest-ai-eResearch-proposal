@@ -15,10 +15,10 @@
 <text x="658.0" y="88.0" font-size="12.5" fill="#fff" font-weight="normal" text-anchor="start">Build a 2D sheet of neurons with local excitation and wider inhibition,</text>
 <text x="658.0" y="106.0" font-size="12.5" fill="#fff" font-weight="normal" text-anchor="start">stimulate the centre and show how the activity spreads in space.</text>
 <rect x="40.0" y="132.0" width="322.0" height="40.0" rx="6" fill="#fff7ed" stroke="#c2410c" stroke-width="1" />
-<text x="52.0" y="149.0" font-size="11" fill="#c2410c" font-weight="bold" text-anchor="start" font-family="DejaVu Sans Mono, Menlo, monospace">✓ nest-mcp.build_network</text>
+<text x="52.0" y="149.0" font-size="11" fill="#c2410c" font-weight="bold" text-anchor="start" font-family="DejaVu Sans Mono, Menlo, monospace">✓ nest-mcp.create_network</text>
 <text x="52.0" y="165.0" font-size="11" fill="#374151" font-weight="normal" text-anchor="start">spatial layers 60×60 E, 30×30 I · torus</text>
 <rect x="370.0" y="132.0" width="322.0" height="40.0" rx="6" fill="#fff7ed" stroke="#c2410c" stroke-width="1" />
-<text x="382.0" y="149.0" font-size="11" fill="#c2410c" font-weight="bold" text-anchor="start" font-family="DejaVu Sans Mono, Menlo, monospace">✓ nest-mcp.simulate_network</text>
+<text x="382.0" y="149.0" font-size="11" fill="#c2410c" font-weight="bold" text-anchor="start" font-family="DejaVu Sans Mono, Menlo, monospace">✓ nest-mcp.simulate</text>
 <text x="382.0" y="165.0" font-size="11" fill="#374151" font-weight="normal" text-anchor="start">stimulus at centre 100–130 ms · 400 ms</text>
 <rect x="700.0" y="132.0" width="322.0" height="40.0" rx="6" fill="#fff7ed" stroke="#c2410c" stroke-width="1" />
 <text x="712.0" y="149.0" font-size="11" fill="#c2410c" font-weight="bold" text-anchor="start" font-family="DejaVu Sans Mono, Menlo, monospace">✓ nest-mcp.get_activity</text>

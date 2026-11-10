@@ -37,7 +37,7 @@ rc(640, 66, 720, 54, "#374151", rx=12)
 tx(658, 88, "Load the Potjans & Diesmann cortical microcircuit, run it down-scaled and", 12.5, "#fff")
 tx(658, 106, "show the activity of all layers. Compare the rates with the full-scale model.", 12.5, "#fff")
 chips = [("nest-mcp.load_project", "microcircuit · 8 populations · model library", "#c2410c", "#fff7ed"),
-         ("nest-mcp.simulate_network", f"{int(D['N_sc']*100)} % neurons + indegree, DC comp. · {D['T']/1000:.1f} s · {D['t_sim']:.0f} s wall", "#c2410c", "#fff7ed"),
+         ("nest-mcp.simulate", f"{int(D['N_sc']*100)} % neurons + indegree, DC comp. · {D['T']/1000:.1f} s · {D['t_sim']:.0f} s wall", "#c2410c", "#fff7ed"),
          ("elephant-mcp.mean_firing_rate", "rates and CV(ISI) per population", "#15803d", "#f0fdf4"),
          ("nest-mcp.submit_hpc_job", "full scale · 77 k neurons · ~0.3 G synapses", "#c2410c", "#fff7ed")]
 x = 40

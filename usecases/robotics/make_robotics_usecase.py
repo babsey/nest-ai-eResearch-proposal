@@ -39,7 +39,7 @@ tx(52, 106, "Deployment targets (SpiNNaker, NRP, ROS 2) are illustrative / plann
 rc(640, 66, 720, 54, "#374151", rx=12)
 tx(658, 88, "Build a spiking controller that steers my robot towards a light, test it in", 12.5, "#fff")
 tx(658, 106, "closed loop, and prepare it for neuromorphic hardware.", 12.5, "#fff")
-chips = [("nest-mcp.build_network", "Braitenberg 2b · crossed excitation", "#c2410c", "#fff7ed"),
+chips = [("nest-mcp.create_network", "Braitenberg 2b · crossed excitation", "#c2410c", "#fff7ed"),
          ("nest-mcp.run_closed_loop", f"20 ms steps · sensors → NEST → motors · {steps}", "#c2410c", "#fff7ed"),
          ("nestml-mcp.generate_code", "targets: NEST · SpiNNaker (illustrative)", "#7c3aed", "#f5f3ff"),
          ("nest-mcp.export_script", "PyNEST controller + robot loop", "#c2410c", "#fff7ed")]

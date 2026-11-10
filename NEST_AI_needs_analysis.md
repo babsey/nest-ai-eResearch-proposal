@@ -70,7 +70,7 @@ One respondent added a wish to visualise the motor response in the time domain (
 
 | Capability | Count (share) | Question | Plan |
 |---|---|---|---|
-| Rapid parameter space exploration and screening | 10 (67 %) | G05Q44 | `simulate_network` sweeps, HPC jobs |
+| Rapid parameter space exploration and screening | 10 (67 %) | G05Q44 | `simulate` sweeps, HPC jobs |
 | Automated performance profiling and bottleneck detection | 9 (60 %) | G05Q44 | not in the plan, see §4 |
 | Direct simulation export and execution on HPC clusters | 7 (47 %) | G05Q44 | `submit_hpc_job` (HuMAM, microcircuit examples) |
 | Rapid prototype development for models and analysis | 6 (40 %) | G05Q44 | NESTML model builder, NEST Desktop |

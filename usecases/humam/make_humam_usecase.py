@@ -46,7 +46,7 @@ rc(640, 66, 720, 52, "#374151", rx=12)
 tx(658, 88, "Load the Human Multi-Area Model (HuMAM), run it down-scaled in my session", 12.5, "#fff")
 tx(658, 106, "and compare the base and best-fit versions. Also start the full-scale run.", 12.5, "#fff")
 chips = [("nest-mcp.load_project", "HuMAM v2.0.2 · 34 areas · layers 2/3–6 · E/I", "#c2410c", "#fff7ed"),
-         ("nest-mcp.simulate_network", f"scaling 0.004 · χ = 1.0 and 2.5 · 2 s · {D25['wall']:.0f} s wall", "#c2410c", "#fff7ed"),
+         ("nest-mcp.simulate", f"scaling 0.004 · χ = 1.0 and 2.5 · 2 s · {D25['wall']:.0f} s wall", "#c2410c", "#fff7ed"),
          ("elephant-mcp.correlation_coefficient", "synaptic-current FC vs. 7T fMRI (19 subj.)", "#15803d", "#f0fdf4"),
          ("nest-mcp.submit_hpc_job", "full scale · 3.47 M neurons · queued", "#c2410c", "#fff7ed")]
 x = 40
