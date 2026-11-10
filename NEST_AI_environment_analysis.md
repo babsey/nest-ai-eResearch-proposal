@@ -85,7 +85,7 @@ NEST AI infrastructure closes this gap by **reusing** existing components wherev
 | Neuronify | Educational, less scientific | None |
 | NeuroBlox | Commercial modelling (Julia) | **[verify]** |
 
-None of these lets an external AI host operate the visual model **with the user watching and in control**, which is the core idea of `nest-desktop-mcp`. None of them provides its views as components that an AI client can embed (e.g. via MCP Apps).
+None of these lets an external AI host operate the visual model **with the user watching and in control**, which is the core idea of `nest-mcp`. None of them provides its views as components that an AI client can embed (e.g. via MCP Apps).
 
 ---
 
@@ -96,7 +96,7 @@ None of these lets an external AI host operate the visual model **with the user 
 | Simulation backend | NEST, **NEST Server REST API as the execution backend of `nest-mcp`**. It already starts and runs simulations for NEST Desktop on EBRAINS, so the MCP server needs no simulation engine of its own | OpenAPI spec, mapping of MCP tools to NEST Server calls, sandboxing and quotas for AI-driven calls |
 | Model compilation | NESTML toolchain (`generate_nest_target`), NESTML Server prototype (NESTML → C++ → module), NEST `Install` via NEST Server `/api/Install` | **Session concept**: per-session workspace and NEST Server instance, module installed into the session's NEST Server and held for the session, compile cache by source hash, cleanup; structured, machine-readable validation feedback |
 | Analysis | Elephant, NEAO ontology; Elephant Server (if the NEST Desktop proposal is funded) | MCP tool descriptions mapped to NEAO terms; minimal server wrapper as a fallback |
-| Visual environment | NEST Desktop (Vue/TypeScript views); MCP Apps extension and SDK for embedding UIs in MCP clients | Project/state API, `nest-desktop-mcp`, live sync and undo, assistant panel; **NEST Desktop views factored out as standalone components and delivered as MCP Apps (`ui://`) to other MCP clients**, also as an npm/web-component package |
+| Visual environment | NEST Desktop (Vue/TypeScript views); MCP Apps extension and SDK for embedding UIs in MCP clients | Project/state API, `nest-mcp`, live sync and undo, assistant panel; **NEST Desktop views factored out as standalone components and delivered as MCP Apps (`ui://`) to other MCP clients**, also as an npm/web-component package |
 | MCP layer | Official MCP Python and TypeScript SDKs; **FastMCP** (generates MCP servers from OpenAPI 3.0/3.1 via `FastMCP.from_openapi()`) | Domain-specific tool design, prompts and resources (generated tools are refined by hand) |
 | Hosts | Claude Code, Claude Desktop, Codex, Jupyter AI, VS Code and other MCP clients | None (integration and testing only) |
 | LLM backend | **Helmholtz Blablador** (JSC; OpenAI-compatible API; access conditions **[verify]**); **GWDG/KISSKI Chat AI** (self-hosted open models such as Llama 3.3 70B, Qwen3 32B, Gemma 3 27B; OpenAI-compatible API at `chat-ai.academiccloud.de/v1`; API access on application) **[verify current models/terms]** | None. NEST AI does **not** train or host its own foundation model. |
@@ -115,7 +115,7 @@ AI hosts (Claude Code, Claude Desktop, Codex, Jupyter AI, VS Code, others)
 NEST AI MCP gateway ── nest-mcp ─────────► NEST Server (OpenAPI) ──► NEST
    (FastMCP / MCP SDK) ─ nestml-mcp ────► NESTML Server (OpenAPI) ─► NESTML toolchain ─► NEST modules
                      ─ elephant-mcp ───► Elephant Server (OpenAPI, NEAO) ─► Elephant, Neo
-                     ─ nest-desktop-mcp ► NEST Desktop project/state API ─► NEST Desktop (browser)
+                     ─ nest-mcp ► NEST Desktop project/state API ─► NEST Desktop (browser)
 NEST Desktop assistant panel ──► LLM backend (OpenAI-compatible: Blablador / KISSKI / local / commercial)
 ```
 

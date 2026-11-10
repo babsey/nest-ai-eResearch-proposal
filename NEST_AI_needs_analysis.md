@@ -44,7 +44,7 @@ All personal data are used only in aggregated form (consent was part of the ques
 | Role of the AI assistant | All 15 | Of the 12 who answered | NEST AI component |
 |---|---|---|---|
 | Code generation (NESTML equations, model dynamics, simulation scripts) | 9 (60 %) | 75 % | `nestml-mcp`, NESTML model builder client, `export_script` |
-| Suggest simulation setups and network parameters | 8 (53 %) | 67 % | `nest-mcp`, `nest-desktop-mcp` (network graph, parameter editor) |
+| Suggest simulation setups and network parameters | 8 (53 %) | 67 % | `nest-mcp`, `nest-mcp` (network graph, parameter editor) |
 | Recommend analysis pipelines | 7 (47 %) | 58 % | `elephant-mcp` with NEAO-described tools |
 | Automatic documentation and experiment logging (provenance) | 7 (47 %) | 58 % | session script and provenance in the interface spec (WP0) |
 | Syntax checking and error debugging | 6 (40 %) | 50 % | `validate_model` with structured errors |
@@ -105,7 +105,7 @@ Three observations that change emphasis in the plan:
 
 1. **Hosted access is not the main driver.** Only 1 of 15 values instant browser/cloud access, although 6 of 15 report installation problems. Present installation relief as a benefit of local-first MCP servers (pip, container), with the hosted gateway as a test service for courses (E4: > 650 students) and not as the headline.
 2. **Provenance is wanted as logging, not as a viewer.** 7 of 15 want automatic experiment logging by the AI; only 1 wants interactive provenance inspection and 1 names reproducibility as a pain point. The session script supports the logging need; justify it mainly by trust in AI output (A3) and by the data quality argument in §2.6, not by a stated reproducibility need.
-3. **Network building comes before model writing.** Connectivity changes (73 %), parameter exploration (67 %) and network visualisation (53 %) outrank NESTML work (40 %). `nest-mcp`, `nest-desktop-mcp` and the network graph and parameter components come first; the NESTML model builder client second.
+3. **Network building comes before model writing.** Connectivity changes (73 %), parameter exploration (67 %) and network visualisation (53 %) outrank NESTML work (40 %). `nest-mcp`, `nest-mcp` and the network graph and parameter components come first; the NESTML model builder client second.
 
 ### 2.6 The new risk created by AI (draft §1, E3)
 
@@ -117,14 +117,14 @@ Researchers, especially less experienced ones, increasingly generate simulation 
 
 | Target group | Size indicator | Main need | Usage scenario (figure) |
 |---|---|---|---|
-| Students and teachers | > 650 students in courses (E4) | no installation, guidance, learning NESTML | MCP client with network graph and activity explorer ([chat example](examples/mcp-client-chat/nest_ai_chat_example.svg)) |
-| Network modellers (largest group in E3) | 11 of 15 modify network architecture; 67 % want parameter exploration | build, vary and inspect networks | [network notation](examples/network-notation/notation_example.svg), [chat example](examples/mcp-client-chat/nest_ai_chat_example.svg) |
-| Model developers (theory) | E1; 6 of 15 modify neuron/synapse models | new neuron/synapse models, fast debug loop | [NESTML model builder](figures/nestml_model_builder.svg) |
-| Analysts / experimentalists | E1, E3 (73 % correlation analysis; 14 of 15 use own scripts; 47 % do not know Elephant) | validated analysis without scripting | Elephant via MCP, [Jupyter AI](examples/jupyter-ai/jupyter_ai_example.svg) |
-| Large-scale modellers | E1, E3 (8 of 15 plan > 50 000 neurons or co-simulation; 47 % HPC export) | HPC, multi-area models | [HuMAM](examples/humam/humam_example.svg), [microcircuit](examples/microcircuit/microcircuit_example.svg) |
-| Plasticity researchers (e.g. Rotter lab) | E3 (10 of 15 active in plasticity, 4 in structural plasticity) | mechanisms beyond built-in models | [structural plasticity](examples/structural-plasticity/sp_example.svg) |
-| Neuro-engineering, robotics | E1, E3 (co-simulation 20 %) | closed loop, neuromorphic targets | [robotics](examples/robotics/robotics_example.svg) |
-| Clinical and industrial users | E1 | validated models, devices | [DBS twin](examples/dbs-twin/dbs_twin_example.svg) (outlook) |
+| Students and teachers | > 650 students in courses (E4) | no installation, guidance, learning NESTML | MCP client with network graph and activity explorer ([chat example](usecases/mcp-client-chat/nest_ai_chat.svg)) |
+| Network modellers (largest group in E3) | 11 of 15 modify network architecture; 67 % want parameter exploration | build, vary and inspect networks | [network notation](usecases/network-notation/notation_usecase.svg), [chat example](usecases/mcp-client-chat/nest_ai_chat.svg) |
+| Model developers (theory) | E1; 6 of 15 modify neuron/synapse models | new neuron/synapse models, fast debug loop | [NESTML model builder](ai-apps/nestml-model-builder/nestml_model_builder.svg) |
+| Analysts / experimentalists | E1, E3 (73 % correlation analysis; 14 of 15 use own scripts; 47 % do not know Elephant) | validated analysis without scripting | Elephant via MCP, [Jupyter AI](usecases/jupyter-ai/jupyter_ai_usecase.svg) |
+| Large-scale modellers | E1, E3 (8 of 15 plan > 50 000 neurons or co-simulation; 47 % HPC export) | HPC, multi-area models | [HuMAM](usecases/humam/humam_usecase.svg), [microcircuit](usecases/microcircuit/microcircuit_usecase.svg) |
+| Plasticity researchers (e.g. Rotter lab) | E3 (10 of 15 active in plasticity, 4 in structural plasticity) | mechanisms beyond built-in models | [structural plasticity](usecases/structural-plasticity/sp_usecase.svg) |
+| Neuro-engineering, robotics | E1, E3 (co-simulation 20 %) | closed loop, neuromorphic targets | [robotics](usecases/robotics/robotics_usecase.svg) |
+| Clinical and industrial users | E1 | validated models, devices | [DBS twin](usecases/dbs-twin/dbs_twin_usecase.svg) (outlook) |
 | Infrastructure operators (EBRAINS, JSC) | — | standard interfaces, sessions, AAI | hosted gateway (WP5) |
 
 ---

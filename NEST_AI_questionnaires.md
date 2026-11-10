@@ -168,7 +168,7 @@ Codes: `SC` single choice · `MC` multiple choice · `L5`/`L7` Likert scale (5 o
 
 1. **Warm-up (3 min).** Your role and the simulations you work with.
 2. **Current practice (5 min).** Do you or your students use AI for modelling? Show me a recent example. What went well, what went wrong?
-3. **Verification (7 min).** How do you know an AI-generated model is correct? What would you need to see? *Show the [chat example](examples/mcp-client-chat/nest_ai_chat_example.svg) and the [NESTML model builder](figures/nestml_model_builder.svg) mockups:* would this help you check the result? What is missing?
+3. **Verification (7 min).** How do you know an AI-generated model is correct? What would you need to see? *Show the [chat example](usecases/mcp-client-chat/nest_ai_chat.svg) and the [NESTML model builder](ai-apps/nestml-model-builder/nestml_model_builder.svg) mockups:* would this help you check the result? What is missing?
 4. **Autonomy and responsibility (5 min).** How much should the AI do on its own? Who is responsible for an error in an AI-built model in a publication?
 5. **Data and privacy (4 min).** What may leave your computer or institute? Which AI services are allowed for you? Would you accept an academic open model?
 6. **Teaching (if relevant, 3 min).** Should students use AI when they learn modelling? How should a tool support learning rather than replace it?

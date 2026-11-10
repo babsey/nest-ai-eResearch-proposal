@@ -1,6 +1,6 @@
 # Evaluation: NEST AI plan against the DFG e-Research Technologies guidelines
 
-*2026-11-08 · evaluates [NEST_AI_proposal_plan.md](NEST_AI_proposal_plan.md) (state of commit `4741ee4`) against [DFG form 12.19](DFG_12-19_eResearch_guidelines.md) and the [call FAQ](DFG_e-Research-Technologien_Call.md).*
+*2026-11-10 (first version 2026-11-08, commit `4741ee4`) · evaluates [NEST_AI_proposal_plan.md](NEST_AI_proposal_plan.md) v3.4 (commit `b55a0b0`) against [DFG form 12.19](DFG_12-19_eResearch_guidelines.md) and the [call FAQ](DFG_e-Research-Technologien_Call.md). The needs analysis, environment analysis, questionnaires and example READMEs were not re-read for this update; their ratings follow the plan and the open-tasks list.*
 
 Rating: ✅ covered · ◐ partly covered / planned but not done · ✗ missing or at risk
 
@@ -12,8 +12,25 @@ The proposal is **not yet fundable as planned**. Four points carry most of the r
 
 1. **Needs analysis is thin** (✗/◐). The DFG calls it *the key element of the rationale*. The only AI-specific evidence is one survey statement.
 2. **Programme fit and demarcation are not argued** (✗). Reviewers may assign the project to the DFG programme "Research Software Infrastructures" or see double funding with the NEST Desktop proposal (D1 is still open).
-3. **Scope vs. Phase 1, budget and page limit** (◐). The plan has grown to 9 work packages, 10+ new tools, a hosted gateway, HPC jobs, closed loop, a clinical twin and 8 use-case figures, for about 3.5–4 FTE over 3 years and 15 + 10 pages.
+3. **Scope vs. Phase 1, budget and page limit** (◐). The plan has grown to 9 work packages, 10+ new tools, a hosted gateway, HPC jobs, closed loop, a clinical twin and 12 examples, for about 3.5–4 FTE over 3 years and 15 + 10 pages.
 4. **No commitments yet** (◐). No letters from EBRAINS, JSC or the NEST Initiative; decisions D1–D9 are open; own contribution is not quantified.
+
+## Changes since 2026-11-08 (update 2026-11-10)
+
+Since the first version the plan gained OAuth-only backend access (v3.3), the session script with replay validation (v3.4), 12 use cases with READMEs, the Senk-notation tools, a needs analysis v2 (survey N = 15, A1–A9) and questionnaires Q1–Q4. The technical concept is stronger. **The four blockers above are unchanged**, and the proof of concept, the pilot, the legal questions and all commitments are still open.
+
+New findings:
+
+1. **Scope creep against Phase 1 (✗).** Token exchange per session (RFC 8693), JWT validation in NEST Server and NESTML Server, a private-network gateway and a session-script writer with replay validation in every server read as an operated service (Phase 2). WP2 now holds three MCP servers, closed loop, HPC jobs and the script writer. Keep a core (WP0, WP1, `nest-mcp` and `nestml-mcp`, NEST Desktop components, WP6); make OAuth token exchange, HPC, closed loop and the script replay proofs of concept.
+2. **Milestones overloaded (◐).** MS3 (month 18) combines `nest-mcp`, components, assistant panel, `elephant-mcp`, step-wise interface, `run_closed_loop` and benchmark v1. The gateway "open for courses" (MS4) and the full-scale HuMAM run (MS5) look like Phase 2.
+3. **Budget does not match staff (◐).** §6 lists 2 postdocs, 3 doctoral researchers at 65 % and 0.5 RSE (about 4.4 FTE); D6 says 3–4. WP5 is led by JSC, but JSC's share is "0.5 RSE, or own contribution". The staff is smaller than the work list.
+4. **Two success criteria are too strong (◐).** "100 % of sessions replay within tolerance" conflicts with NEST's thread and version dependence: state the measured share and a target below 100 %. "0 unsandboxed code executions" cannot be demonstrated: rephrase as "no free code execution path, verified by conformance tests".
+5. **Beta base (◐).** `nest-server` is 3.0.0rc1; say whether 3.0 final is expected before submission.
+6. **Overlap with the NEST Desktop proposal (✗).** The NESTML editor components and the model builder client (WP3d) are most exposed; D1 must be decided and worded identically in both proposals.
+7. **Use cases can read as research aims (◐).** Engram, DBS twin and HuMAM FC stay demonstrations, not objectives; the DBS twin stays an outlook unless the MDR and legal questions are settled.
+8. **Plan file length (◐).** `NEST_AI_proposal_plan.md` has 528 lines, above the 400-line rule in the user settings. Split §0 (NEST Server, NESTML Server, model builder) into its own file when the plan is next changed.
+
+Counts corrected: 12 use cases (not 8 figures), 19 risks (not 17).
 
 ## Requirement by requirement
 
@@ -33,7 +50,7 @@ The proposal is **not yet fundable as planned**. Four points carry most of the r
 
 | Requirement | Rating | Evidence in the plan | Gap / action |
 |---|---|---|---|
-| **Needs analysis** (key element) | ◐ (updated: [needs analysis v1](NEST_AI_needs_analysis.md) with AI survey n = 16) | survey wish for an AI assistant; interviews on NESTML debugging, error messages, Elephant usability; 650+ students in courses | **Highest priority.** Run the AI-specific survey or workshop (plan step 2): which tasks, which AI hosts, acceptance, concerns about AI in research and teaching. Add use frequencies, user numbers and 3–6 letters of support. Use the proof-of-concept pilot (generic LLM vs. LLM + MCP on 5 tasks) as quantitative evidence. |
+| **Needs analysis** (key element) | ◐ (updated 2026-11-10: [needs analysis v2](NEST_AI_needs_analysis.md), survey N = 15; the sample is small and NEST-friendly, and the data weaken the case for hosted access and a provenance viewer) | survey wish for an AI assistant; interviews on NESTML debugging, error messages, Elephant usability; 650+ students in courses | **Highest priority.** Run the AI-specific survey or workshop (plan step 2): which tasks, which AI hosts, acceptance, concerns about AI in research and teaching. Add use frequencies, user numbers and 3–6 letters of support. Use the proof-of-concept pilot (generic LLM vs. LLM + MCP on 5 tasks) as quantitative evidence. |
 | Environment analysis, reuse first, dependencies, why existing solutions don't suffice | ◐ | [NEST_AI_environment_analysis.md](NEST_AI_environment_analysis.md); clear gap (no MCP/AI interface for NEST tools) | 25 [verify] items open; search MCP registries and NEST/CNS abstracts; add demarcation to EBRAINS AI plans (Horizon call HORIZON-INFRA-2026-SERV-01-01) and to NFDI |
 | Reuse before new development | ✅ | nest-server 3.0, NESTML Server, FastMCP, MCP SDKs, EBRAINS IAM, academic LLM services | — |
 | Acceptance by a research community; joint submission of infrastructure and community | ◐ | D5: researchers + infrastructure partner; Rotter lab use case | Decide D5; secure letters from user groups (courses, labs, NRP, HuMAM team) |
@@ -57,7 +74,7 @@ The proposal is **not yet fundable as planned**. Four points carry most of the r
 
 | Requirement | Rating | Evidence | Gap / action |
 |---|---|---|---|
-| Form 53.35, max. 15 + 10 pages | ◐ | structure in §3 | **No page budget yet.** The 8 use-case figures and detailed tool tables cannot all fit. Plan pages per section and pick 2–3 figures (see below). |
+| Form 53.35, max. 15 + 10 pages | ◐ | structure in §3 | **No page budget applied yet.** The 12 use cases and detailed tool tables cannot all fit. Plan pages per section and pick 2–3 figures (see below). |
 | §4.1 ethics (09/26 form: ethics vote yes/no) | ◐ | listed | Decide yes/no per site for user studies; add AI-specific points (data sent to LLMs, transparency) |
 | §4.3 measures for reliability and sustainability | ◐ | sustainability row | Write it out (operation, maintenance, end-of-life) |
 | §4.4 formal assurances (two sentences verbatim) | ✅ | in guidelines MD | Copy at writing time |
@@ -65,7 +82,7 @@ The proposal is **not yet fundable as planned**. Four points carry most of the r
 | Duration ≤ 3 years | ✅ | 36 months | — |
 | Modules: basic module + project-specific workshops | ✅ | mentioned | Budget the workshops |
 | Attachments (needs analysis, environment analysis, safeguarding concept, letters) | ◐ | environment analysis draft | Needs analysis report, letters, safeguarding concept still missing |
-| Risk analysis (FAQ) | ✅ | 17 risks with mitigations | — |
+| Risk analysis (FAQ) | ✅ | 19 risks with mitigations | — |
 | Prototype success criteria (FAQ) | ◐ | listed in WP6 | Replace X and Y with numbers after the pilot |
 | No "research questions" in infrastructure proposals (FAQ) | ◐ | stated in §2 | **Watch the use cases:** engram formation, DBS twin and HuMAM comparisons can read as research. Present them as *demonstrations of what the infrastructure enables*, not as project aims. Otherwise reviewers may suggest a bridge project. |
 | Investment over €10 000, external services: two quotes; IT allowance (FAQ) | ◐ | noted | Decide whether GPU inference is bought, used via KISSKI/Blablador or own contribution |

@@ -16,11 +16,10 @@ IDEA: NEST AI infrastructure provides openAPIs that contains mcp servers and mcp
 - `NEST_AI_proposal_plan.md` - main plan (architecture, WP0–WP8, milestones, risks); keep it consistent when adding ideas
 - `NEST_AI_environment_analysis.md` - environment analysis (proposal §1.2); facts marked **[verify]** are unchecked
 - `NEST_AI_needs_analysis.md` (§1.1, requirements A1–A8) · `NEST_AI_questionnaires.md` (Q1–Q4) · `NEST_AI_guideline_evaluation.md` · `NEST_AI_open_tasks.md` (prioritised checklist; update when tasks are done)
-- `examples/<name>/` - one folder per example: `README.md` (description, data, provenance, reproduction), data scripts (`*.py` → `.npz`), drawing scripts (`make_*.py` → `.svg`), figure; index in `examples/README.md`; summary table in the plan (§0 Examples)
-- `figures/` - architecture figure and NESTML model builder figure; `template/` - LaTeX proposal template
+- `usecases/<name>/` - one folder per use case: `README.md` (description, data, provenance, reproduction), data scripts (`*.py` → `.npz`), drawing scripts (`make_*.py` → `.svg`), figure; index in `usecases/README.md`; summary table in the plan (§0 Use cases)
+- `figures/` - architecture figure; `ai-apps/<name>/` - AI apps, MCP clients (`nestml-model-builder/`); same layout as use cases; `template/` - LaTeX proposal template
 - `survey/` - survey 932288: `materials/raw/` (personal raw answers `.csv`/`.xlsx`, gitignored) + `materials/results-survey932288_counts.csv` (aggregates, tracked), `scripts/` (`make_survey_*.py`), `figures/` (charts, final PDF), `old/` (LimeSurvey export PDFs, n = 15 results md, old report)
   - regenerate from the repo root: `.venv-nest/bin/python survey/scripts/make_survey_pdf_counts.py survey/materials/results-survey932288_counts.csv survey/figures survey/materials/raw/results-survey932288.csv` → `survey/figures/results-survey932288.pdf` (named like the raw CSV); `make_survey_counts.py RAW_CSV MD OUT_CSV` rebuilds the counts; the scripts import each other, so keep them in one folder
-  - `make_survey_categories.py`, `make_survey_pdf.py`, `make_survey_results.py` take the n = 15 results md (now `survey/old/Survey_932288_NEST.md`) as an argument
 
 ## Conventions
 - Proposal in English, DFG form 53.35 (09/26: §4.1 adds ethics-vote yes/no); Phase 1; write "objectives", never "research questions"
@@ -31,8 +30,8 @@ IDEA: NEST AI infrastructure provides openAPIs that contains mcp servers and mcp
 
 ## Environment
 - `uv venv .venv-nest --python 3.12 && uv pip install --python .venv-nest/bin/python nest-simulator==3.10.0 elephant==1.2.1 matplotlib` - NEST/Elephant env (gitignored)
-- `.venv-nest/bin/python -m py_compile figures/*.py examples/*/*.py` - smoke check before commits (no test suite exists)
-- New example: create `examples/<name>/` with README and add a row to the plan's Examples table; scripts take paths as arguments, run them inside the folder
+- `.venv-nest/bin/python -m py_compile ai-apps/*/*.py usecases/*/*.py` - smoke check before commits (no test suite exists)
+- New use case: create `usecases/<name>/` with README and add a row to the plan's Use cases table; scripts take paths as arguments, run them inside the folder
 - Regenerate a figure into `$(mktemp -d)` with its `make_*.py` and `cmp` against the committed SVG to check reproducibility
 - `soffice --headless --convert-to png|pdf file.svg` - render figures; LibreOffice uses only the first font-family (put `DejaVu Sans Mono` first) and collapses leading spaces (use U+00A0)
 - `images/`, `slides/`, `.claude/` are intentionally untracked unless asked; check `materials/*.pdf` for personal survey content before committing
@@ -44,8 +43,8 @@ IDEA: NEST AI infrastructure provides openAPIs that contains mcp servers and mcp
 - STN–GPe DBS toy model: measure beta in GPe, not STN (DBS pulses entrain STN and distort its spectrum)
 - HuMAM v2.0.2 (INM-6) runs with NEST 3.10 only with `pandas==2.2.3`; it executes external repo code, so ask the user before running it
 - GateGuard hooks block the first Bash/Edit of a session until you state facts (files touched, what the change does); a `find … -exec rm -rf` is blocked as destructive (`__pycache__` is gitignored, so skip deleting it); any `git checkout --`/`restore` counts as destructive too: state files, rollback and the user's verbatim instruction in the message right before the call, and if it still blocks, skip the cleanup
-- Use absolute paths or `( cd dir && … )` subshells: a bare `cd examples` leaks into later Bash calls
-- Some examples reuse another example's data (`jupyter-*` and `benchmark` use `../mcp-client-chat/nest_ei_network.py`); keep those relative links when moving or renaming folders
+- Use absolute paths or `( cd dir && … )` subshells: a bare `cd usecases` leaks into later Bash calls
+- Some use cases reuse another use case's data (`jupyter-*` and `benchmark` use `../mcp-client-chat/nest_ei_network.py`); keep those relative links when moving or renaming folders
 - Simulation scripts (NEST runs) are not re-run by the smoke check; only `py_compile` and figure `cmp` are
 - Survey n differs: the LimeSurvey export (`survey/old/Survey_932288_NEST.pdf`, used by the needs analysis) has 15 records, the raw CSV has 16 and its counts differ (e.g. "3-5 years" 6 vs 5); the CSV has no respondent id, so the extra row cannot be identified. Keep reports on n = 15 until the user decides; `results-survey932288_counts.csv` uses n = 16
 - `GXX` is the question-ID prefix, not the topic: G02Q01 is NESTML experience, G03Q01 is Elephant experience, G04Q20 is the AI-framework interest rating; `GROUP_OF` in `make_survey_categories.py` regroups G03Q01 under G04 (Elephant: analysis), G01Q01/Q19/Q37 under G02 (NEST) and G04Q20 under G05 (AI), so use `group_of(qid)`, never `qid[:3]`
