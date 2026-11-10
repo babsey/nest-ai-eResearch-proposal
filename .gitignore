@@ -5,4 +5,4 @@ __pycache__/
 .ruff_cache/
 
 # Raw survey answers (personal data, report only aggregates)
-materials/results-survey*.xlsx
+survey/materials/raw/

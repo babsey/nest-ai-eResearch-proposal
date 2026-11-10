@@ -1,0 +1,196 @@
+question_id,question_type,question_text,item,answer,count,percent_of_respondents,n_respondents
+G01Q00,consent,Consent to data use,,I do consent,16,100.0,16
+G01Q005,single choice,How long have you been working as a researcher in neuroscience?,,Less than 1 year.,1,6.25,16
+G01Q005,single choice,How long have you been working as a researcher in neuroscience?,,1-3 years.,2,12.5,16
+G01Q005,single choice,How long have you been working as a researcher in neuroscience?,,3-5 years.,6,37.5,16
+G01Q005,single choice,How long have you been working as a researcher in neuroscience?,,More than 5 years.,7,43.75,16
+G01Q01,single choice,Do you have experience using NEST?,,I have not heared of the tool.,0,0.0,16
+G01Q01,single choice,Do you have experience using NEST?,,I have heard of the tool but not used it.,2,12.5,16
+G01Q01,single choice,Do you have experience using NEST?,,I have used it occasionally.,2,12.5,16
+G01Q01,single choice,Do you have experience using NEST?,,I use it regularly,12,75.0,16
+G01Q19,free text,What sizes of models and networks would you see as your major focus for the next three years?,Other (free text),non-empty response,0,0.0,16
+G01Q19,single choice,What sizes of models and networks would you see as your major focus for the next three years?,,"Small prototype networks (< 1,000 neurons)",4,25.0,16
+G01Q19,single choice,What sizes of models and networks would you see as your major focus for the next three years?,,"Medium meso-circuits (1,000 – 50,000 neurons)",3,18.75,16
+G01Q19,single choice,What sizes of models and networks would you see as your major focus for the next three years?,,"Large-scale networks (> 50,000 neurons)",6,37.5,16
+G01Q19,single choice,What sizes of models and networks would you see as your major focus for the next three years?,,Multi-scale co-simulations,3,18.75,16
+G01Q19,single choice,What sizes of models and networks would you see as your major focus for the next three years?,,Other,0,0.0,16
+G02Q36,matrix,What is your research focus across the following modeling domains?,Point neuron models,Active focus,14,87.5,16
+G02Q36,matrix,What is your research focus across the following modeling domains?,Point neuron models,Planned for future,1,6.25,16
+G02Q36,matrix,What is your research focus across the following modeling domains?,Point neuron models,Not relevant,1,6.25,16
+G02Q36,matrix,What is your research focus across the following modeling domains?,Multi-compartment neuron models,Active focus,2,12.5,16
+G02Q36,matrix,What is your research focus across the following modeling domains?,Multi-compartment neuron models,Planned for future,7,43.75,16
+G02Q36,matrix,What is your research focus across the following modeling domains?,Multi-compartment neuron models,Not relevant,7,43.75,16
+G02Q36,matrix,What is your research focus across the following modeling domains?,Connectome- / data-driven network architectures,Active focus,3,18.75,16
+G02Q36,matrix,What is your research focus across the following modeling domains?,Connectome- / data-driven network architectures,Planned for future,8,50.0,16
+G02Q36,matrix,What is your research focus across the following modeling domains?,Connectome- / data-driven network architectures,Not relevant,5,31.25,16
+G02Q36,matrix,What is your research focus across the following modeling domains?,Theory-driven / canonical network architectures,Active focus,6,37.5,16
+G02Q36,matrix,What is your research focus across the following modeling domains?,Theory-driven / canonical network architectures,Planned for future,5,31.25,16
+G02Q36,matrix,What is your research focus across the following modeling domains?,Theory-driven / canonical network architectures,Not relevant,5,31.25,16
+G02Q36,matrix,What is your research focus across the following modeling domains?,"Structural plasticity (rewiring, spine turnover)",Active focus,5,31.25,16
+G02Q36,matrix,What is your research focus across the following modeling domains?,"Structural plasticity (rewiring, spine turnover)",Planned for future,5,31.25,16
+G02Q36,matrix,What is your research focus across the following modeling domains?,"Structural plasticity (rewiring, spine turnover)",Not relevant,6,37.5,16
+G02Q36,matrix,What is your research focus across the following modeling domains?,Detailed biophysical mechanisms / Astrocytes,Active focus,3,18.75,16
+G02Q36,matrix,What is your research focus across the following modeling domains?,Detailed biophysical mechanisms / Astrocytes,Planned for future,8,50.0,16
+G02Q36,matrix,What is your research focus across the following modeling domains?,Detailed biophysical mechanisms / Astrocytes,Not relevant,5,31.25,16
+G02Q36,matrix,What is your research focus across the following modeling domains?,"Spatial networks (2D, 3D)",Active focus,6,37.5,16
+G02Q36,matrix,What is your research focus across the following modeling domains?,"Spatial networks (2D, 3D)",Planned for future,4,25.0,16
+G02Q36,matrix,What is your research focus across the following modeling domains?,"Spatial networks (2D, 3D)",Not relevant,6,37.5,16
+G02Q36,matrix,What is your research focus across the following modeling domains?,"Plasticity (STDP, short-term, ...)",Active focus,11,68.75,16
+G02Q36,matrix,What is your research focus across the following modeling domains?,"Plasticity (STDP, short-term, ...)",Planned for future,4,25.0,16
+G02Q36,matrix,What is your research focus across the following modeling domains?,"Plasticity (STDP, short-term, ...)",Not relevant,1,6.25,16
+G01Q37,single choice,What is the role of learning and synaptic plasticity in your work?,,Central focus,8,50.0,16
+G01Q37,single choice,What is the role of learning and synaptic plasticity in your work?,,Applied component,2,12.5,16
+G01Q37,single choice,What is the role of learning and synaptic plasticity in your work?,,Planned future interest,5,31.25,16
+G01Q37,single choice,What is the role of learning and synaptic plasticity in your work?,,Not relevant to my current work,1,6.25,16
+G05Q43,free text,"Considering your scientific workflows, what are the major pain points you currently experience?",Other (free text),non-empty response,1,6.25,16
+G05Q43,multiple choice,"Considering your scientific workflows, what are the major pain points you currently experience?",Cumbersome edit–compile–test debugging loops,Yes,8,50.0,16
+G05Q43,multiple choice,"Considering your scientific workflows, what are the major pain points you currently experience?",Cumbersome edit–compile–test debugging loops,No,8,50.0,16
+G05Q43,multiple choice,"Considering your scientific workflows, what are the major pain points you currently experience?","Software installation, dependency management, and version incompatibilities",Yes,7,43.75,16
+G05Q43,multiple choice,"Considering your scientific workflows, what are the major pain points you currently experience?","Software installation, dependency management, and version incompatibilities",No,9,56.25,16
+G05Q43,multiple choice,"Considering your scientific workflows, what are the major pain points you currently experience?","Disconnected workflows (switching between separate simulation, scripting, and plotting tools)",Yes,3,18.75,16
+G05Q43,multiple choice,"Considering your scientific workflows, what are the major pain points you currently experience?","Disconnected workflows (switching between separate simulation, scripting, and plotting tools)",No,13,81.25,16
+G05Q43,multiple choice,"Considering your scientific workflows, what are the major pain points you currently experience?",Uninformative or cryptic compiler/runtime error messages,Yes,4,25.0,16
+G05Q43,multiple choice,"Considering your scientific workflows, what are the major pain points you currently experience?",Uninformative or cryptic compiler/runtime error messages,No,12,75.0,16
+G05Q43,multiple choice,"Considering your scientific workflows, what are the major pain points you currently experience?",Difficulties in exporting raw data or publication-ready figures,Yes,3,18.75,16
+G05Q43,multiple choice,"Considering your scientific workflows, what are the major pain points you currently experience?",Difficulties in exporting raw data or publication-ready figures,No,13,81.25,16
+G05Q43,multiple choice,"Considering your scientific workflows, what are the major pain points you currently experience?",Steep onboarding barrier for students and experimental collaborators,Yes,4,25.0,16
+G05Q43,multiple choice,"Considering your scientific workflows, what are the major pain points you currently experience?",Steep onboarding barrier for students and experimental collaborators,No,12,75.0,16
+G05Q43,multiple choice,"Considering your scientific workflows, what are the major pain points you currently experience?",Reproducibility and collaborative sharing of workflows,Yes,2,12.5,16
+G05Q43,multiple choice,"Considering your scientific workflows, what are the major pain points you currently experience?",Reproducibility and collaborative sharing of workflows,No,14,87.5,16
+G05Q43,multiple choice,"Considering your scientific workflows, what are the major pain points you currently experience?",Difficulties validating my model,Yes,6,37.5,16
+G05Q43,multiple choice,"Considering your scientific workflows, what are the major pain points you currently experience?",Difficulties validating my model,No,10,62.5,16
+G05Q44,free text,What features would you value most in an integrated modeling and analysis tool?,Other (free text),non-empty response,1,6.25,16
+G05Q44,multiple choice,What features would you value most in an integrated modeling and analysis tool?,Rapid parameter space exploration and screening,Yes,11,68.75,16
+G05Q44,multiple choice,What features would you value most in an integrated modeling and analysis tool?,Rapid parameter space exploration and screening,No,5,31.25,16
+G05Q44,multiple choice,What features would you value most in an integrated modeling and analysis tool?,Direct simulation export / execution on HPC clusters,Yes,8,50.0,16
+G05Q44,multiple choice,What features would you value most in an integrated modeling and analysis tool?,Direct simulation export / execution on HPC clusters,No,8,50.0,16
+G05Q44,multiple choice,What features would you value most in an integrated modeling and analysis tool?,Ability to import external experimental data directly for model comparison,Yes,4,25.0,16
+G05Q44,multiple choice,What features would you value most in an integrated modeling and analysis tool?,Ability to import external experimental data directly for model comparison,No,12,75.0,16
+G05Q44,multiple choice,What features would you value most in an integrated modeling and analysis tool?,Instant browser/cloud access without local software installation,Yes,2,12.5,16
+G05Q44,multiple choice,What features would you value most in an integrated modeling and analysis tool?,Instant browser/cloud access without local software installation,No,14,87.5,16
+G05Q44,multiple choice,What features would you value most in an integrated modeling and analysis tool?,Automated performance profiling / bottleneck detection,Yes,9,56.25,16
+G05Q44,multiple choice,What features would you value most in an integrated modeling and analysis tool?,Automated performance profiling / bottleneck detection,No,7,43.75,16
+G05Q44,multiple choice,What features would you value most in an integrated modeling and analysis tool?,Ability to carry out rapid prototype development for model development and analysis workflows,Yes,6,37.5,16
+G05Q44,multiple choice,What features would you value most in an integrated modeling and analysis tool?,Ability to carry out rapid prototype development for model development and analysis workflows,No,10,62.5,16
+G05Q45,free text,What types of graphical interfaces and visualization features would assist you most?,Other (free text),non-empty response,0,0.0,16
+G05Q45,multiple choice,What types of graphical interfaces and visualization features would assist you most?,Interactive data inspection,Yes,10,62.5,16
+G05Q45,multiple choice,What types of graphical interfaces and visualization features would assist you most?,Interactive data inspection,No,6,37.5,16
+G05Q45,multiple choice,What types of graphical interfaces and visualization features would assist you most?,Interactive plot inspection,Yes,8,50.0,16
+G05Q45,multiple choice,What types of graphical interfaces and visualization features would assist you most?,Interactive plot inspection,No,8,50.0,16
+G05Q45,multiple choice,What types of graphical interfaces and visualization features would assist you most?,Interactive provenance inspection,Yes,2,12.5,16
+G05Q45,multiple choice,What types of graphical interfaces and visualization features would assist you most?,Interactive provenance inspection,No,14,87.5,16
+G05Q45,multiple choice,What types of graphical interfaces and visualization features would assist you most?,Visualization of network model from my simulation scripts,Yes,9,56.25,16
+G05Q45,multiple choice,What types of graphical interfaces and visualization features would assist you most?,Visualization of network model from my simulation scripts,No,7,43.75,16
+G05Q45,multiple choice,What types of graphical interfaces and visualization features would assist you most?,Visual node-graph/pipeline editor for analysis steps,Yes,4,25.0,16
+G05Q45,multiple choice,What types of graphical interfaces and visualization features would assist you most?,Visual node-graph/pipeline editor for analysis steps,No,12,75.0,16
+G05Q45,multiple choice,What types of graphical interfaces and visualization features would assist you most?,Flexible raw data export,Yes,3,18.75,16
+G05Q45,multiple choice,What types of graphical interfaces and visualization features would assist you most?,Flexible raw data export,No,13,81.25,16
+G05Q45,multiple choice,What types of graphical interfaces and visualization features would assist you most?,"Customizable, publication-ready vector figure export",Yes,5,31.25,16
+G05Q45,multiple choice,What types of graphical interfaces and visualization features would assist you most?,"Customizable, publication-ready vector figure export",No,11,68.75,16
+G05Q45,multiple choice,What types of graphical interfaces and visualization features would assist you most?,Ability to toggle between simplified and advanced views,Yes,3,18.75,16
+G05Q45,multiple choice,What types of graphical interfaces and visualization features would assist you most?,Ability to toggle between simplified and advanced views,No,13,81.25,16
+G05Q46,single choice,"Do you currently use Large Language Models (e.g., ChatGPT, Claude) to assist in your scientific workflow (code development, simulation, analysis)?",,"Yes, regularly",6,37.5,16
+G05Q46,single choice,"Do you currently use Large Language Models (e.g., ChatGPT, Claude) to assist in your scientific workflow (code development, simulation, analysis)?",,"Yes, occasionally",7,43.75,16
+G05Q46,single choice,"Do you currently use Large Language Models (e.g., ChatGPT, Claude) to assist in your scientific workflow (code development, simulation, analysis)?",,"No, but I am interested in exploring this",0,0.0,16
+G05Q46,single choice,"Do you currently use Large Language Models (e.g., ChatGPT, Claude) to assist in your scientific workflow (code development, simulation, analysis)?",,"No, and I have no interest in doing so",3,18.75,16
+G05Q47,free text,What roles would you like to see for integrated AI assistance in the proposed research platform?,Other (free text),non-empty response,0,0.0,16
+G05Q47,multiple choice,What roles would you like to see for integrated AI assistance in the proposed research platform?,Code generation,Yes,9,56.25,16
+G05Q47,multiple choice,What roles would you like to see for integrated AI assistance in the proposed research platform?,Code generation,No,4,25.0,16
+G05Q47,multiple choice,What roles would you like to see for integrated AI assistance in the proposed research platform?,Code generation,N/A,3,18.75,16
+G05Q47,multiple choice,What roles would you like to see for integrated AI assistance in the proposed research platform?,Suggesting simulation setups and network parameters,Yes,8,50.0,16
+G05Q47,multiple choice,What roles would you like to see for integrated AI assistance in the proposed research platform?,Suggesting simulation setups and network parameters,No,5,31.25,16
+G05Q47,multiple choice,What roles would you like to see for integrated AI assistance in the proposed research platform?,Suggesting simulation setups and network parameters,N/A,3,18.75,16
+G05Q47,multiple choice,What roles would you like to see for integrated AI assistance in the proposed research platform?,Suggesting relevant analysis pipelines for generated data,Yes,8,50.0,16
+G05Q47,multiple choice,What roles would you like to see for integrated AI assistance in the proposed research platform?,Suggesting relevant analysis pipelines for generated data,No,5,31.25,16
+G05Q47,multiple choice,What roles would you like to see for integrated AI assistance in the proposed research platform?,Suggesting relevant analysis pipelines for generated data,N/A,3,18.75,16
+G05Q47,multiple choice,What roles would you like to see for integrated AI assistance in the proposed research platform?,Syntax checking and error debugging,Yes,7,43.75,16
+G05Q47,multiple choice,What roles would you like to see for integrated AI assistance in the proposed research platform?,Syntax checking and error debugging,No,6,37.5,16
+G05Q47,multiple choice,What roles would you like to see for integrated AI assistance in the proposed research platform?,Syntax checking and error debugging,N/A,3,18.75,16
+G05Q47,multiple choice,What roles would you like to see for integrated AI assistance in the proposed research platform?,Automatic documentation and experiment logging,Yes,8,50.0,16
+G05Q47,multiple choice,What roles would you like to see for integrated AI assistance in the proposed research platform?,Automatic documentation and experiment logging,No,5,31.25,16
+G05Q47,multiple choice,What roles would you like to see for integrated AI assistance in the proposed research platform?,Automatic documentation and experiment logging,N/A,3,18.75,16
+G05Q47,multiple choice,What roles would you like to see for integrated AI assistance in the proposed research platform?,General interactive help / user manual assistance,Yes,7,43.75,16
+G05Q47,multiple choice,What roles would you like to see for integrated AI assistance in the proposed research platform?,General interactive help / user manual assistance,No,6,37.5,16
+G05Q47,multiple choice,What roles would you like to see for integrated AI assistance in the proposed research platform?,General interactive help / user manual assistance,N/A,3,18.75,16
+G04Q20,single choice,"Overall, how interested are you in an AI-assisted research tool that provides a single framework for prototyping, executing, visualizing, analyzing, inspecting, and validating neural network simulations?",,7 - Extremely interested,4,25.0,16
+G04Q20,single choice,"Overall, how interested are you in an AI-assisted research tool that provides a single framework for prototyping, executing, visualizing, analyzing, inspecting, and validating neural network simulations?",,6,5,31.25,16
+G04Q20,single choice,"Overall, how interested are you in an AI-assisted research tool that provides a single framework for prototyping, executing, visualizing, analyzing, inspecting, and validating neural network simulations?",,5,3,18.75,16
+G04Q20,single choice,"Overall, how interested are you in an AI-assisted research tool that provides a single framework for prototyping, executing, visualizing, analyzing, inspecting, and validating neural network simulations?",,4 - Neutral,1,6.25,16
+G04Q20,single choice,"Overall, how interested are you in an AI-assisted research tool that provides a single framework for prototyping, executing, visualizing, analyzing, inspecting, and validating neural network simulations?",,3,1,6.25,16
+G04Q20,single choice,"Overall, how interested are you in an AI-assisted research tool that provides a single framework for prototyping, executing, visualizing, analyzing, inspecting, and validating neural network simulations?",,2,1,6.25,16
+G04Q20,single choice,"Overall, how interested are you in an AI-assisted research tool that provides a single framework for prototyping, executing, visualizing, analyzing, inspecting, and validating neural network simulations?",,1 - Not at all interested,1,6.25,16
+G03Q38,single choice,Are you more likely to modify neuron/synapse models or network architectures from their standard implementations?,,Primarily modify network connectivity/architecture,9,56.25,16
+G03Q38,single choice,Are you more likely to modify neuron/synapse models or network architectures from their standard implementations?,,Primarily develop/modify custom neuron or synapse models,3,18.75,16
+G03Q38,single choice,Are you more likely to modify neuron/synapse models or network architectures from their standard implementations?,,Both equally,3,18.75,16
+G03Q38,single choice,Are you more likely to modify neuron/synapse models or network architectures from their standard implementations?,,Neither,1,6.25,16
+G02Q01,single choice,Do you have experience using NESTML?,,I have not heared of the tool.,2,12.5,16
+G02Q01,single choice,Do you have experience using NESTML?,,I have heard of the tool but not used it.,6,37.5,16
+G02Q01,single choice,Do you have experience using NESTML?,,I have used it occasionally.,4,25.0,16
+G02Q01,single choice,Do you have experience using NESTML?,,I use it regularly,4,25.0,16
+G03Q39,free text,What specific features or requirements are most important to you when describing custom models?,Other (free text),non-empty response,0,0.0,16
+G03Q39,multiple choice,What specific features or requirements are most important to you when describing custom models?,Straightforward specification of differential equations.,Yes,11,68.75,16
+G03Q39,multiple choice,What specific features or requirements are most important to you when describing custom models?,Straightforward specification of differential equations.,No,3,18.75,16
+G03Q39,multiple choice,What specific features or requirements are most important to you when describing custom models?,Straightforward specification of differential equations.,N/A,2,12.5,16
+G03Q39,multiple choice,What specific features or requirements are most important to you when describing custom models?,Complex synapse state variables.,Yes,6,37.5,16
+G03Q39,multiple choice,What specific features or requirements are most important to you when describing custom models?,Complex synapse state variables.,No,8,50.0,16
+G03Q39,multiple choice,What specific features or requirements are most important to you when describing custom models?,Complex synapse state variables.,N/A,2,12.5,16
+G03Q39,multiple choice,What specific features or requirements are most important to you when describing custom models?,Fast compilation and iterative testing without restarting the environment.,Yes,4,25.0,16
+G03Q39,multiple choice,What specific features or requirements are most important to you when describing custom models?,Fast compilation and iterative testing without restarting the environment.,No,10,62.5,16
+G03Q39,multiple choice,What specific features or requirements are most important to you when describing custom models?,Fast compilation and iterative testing without restarting the environment.,N/A,2,12.5,16
+G03Q39,multiple choice,What specific features or requirements are most important to you when describing custom models?,Clear syntax error reporting and debugging aids.,Yes,8,50.0,16
+G03Q39,multiple choice,What specific features or requirements are most important to you when describing custom models?,Clear syntax error reporting and debugging aids.,No,6,37.5,16
+G03Q39,multiple choice,What specific features or requirements are most important to you when describing custom models?,Clear syntax error reporting and debugging aids.,N/A,2,12.5,16
+G03Q39,multiple choice,What specific features or requirements are most important to you when describing custom models?,Ready-to-use community model templates.,Yes,8,50.0,16
+G03Q39,multiple choice,What specific features or requirements are most important to you when describing custom models?,Ready-to-use community model templates.,No,6,37.5,16
+G03Q39,multiple choice,What specific features or requirements are most important to you when describing custom models?,Ready-to-use community model templates.,N/A,2,12.5,16
+G03Q40,single choice,Would it be of interest to you to create and apply custom neuron/synapse models in NEST Desktop via NESTML?,,Yes,8,50.0,16
+G03Q40,single choice,Would it be of interest to you to create and apply custom neuron/synapse models in NEST Desktop via NESTML?,,No,0,0.0,16
+G03Q40,single choice,Would it be of interest to you to create and apply custom neuron/synapse models in NEST Desktop via NESTML?,,I don't know,6,37.5,16
+G03Q40,single choice,Would it be of interest to you to create and apply custom neuron/synapse models in NEST Desktop via NESTML?,,(no answer / not displayed),2,12.5,16
+G03Q01,single choice,Do you have experience using the Elephant analysis toolbox?,,I have not heared of the tool.,8,50.0,16
+G03Q01,single choice,Do you have experience using the Elephant analysis toolbox?,,I have heard of the tool but not used it.,5,31.25,16
+G03Q01,single choice,Do you have experience using the Elephant analysis toolbox?,,I have used it occasionally.,3,18.75,16
+G03Q01,single choice,Do you have experience using the Elephant analysis toolbox?,,I use it regularly,0,0.0,16
+G04Q41,free text,Which other neural data analysis tools or environments do you regularly use?,Other (free text),non-empty response,0,0.0,16
+G04Q41,multiple choice,Which other neural data analysis tools or environments do you regularly use?,"Custom Python scripts (NumPy, SciPy, Matplotlib)",Yes,15,93.75,16
+G04Q41,multiple choice,Which other neural data analysis tools or environments do you regularly use?,"Custom Python scripts (NumPy, SciPy, Matplotlib)",No,1,6.25,16
+G04Q41,multiple choice,Which other neural data analysis tools or environments do you regularly use?,Custom MATLAB scripts,Yes,3,18.75,16
+G04Q41,multiple choice,Which other neural data analysis tools or environments do you regularly use?,Custom MATLAB scripts,No,13,81.25,16
+G04Q41,multiple choice,Which other neural data analysis tools or environments do you regularly use?,Custom R scripts,Yes,4,25.0,16
+G04Q41,multiple choice,Which other neural data analysis tools or environments do you regularly use?,Custom R scripts,No,12,75.0,16
+G04Q41,multiple choice,Which other neural data analysis tools or environments do you regularly use?,Custom graphical user interfaces,Yes,2,12.5,16
+G04Q41,multiple choice,Which other neural data analysis tools or environments do you regularly use?,Custom graphical user interfaces,No,14,87.5,16
+G04Q41,multiple choice,Which other neural data analysis tools or environments do you regularly use?,"FieldTrip / spectral toolkits (e.g., FOOOF, chronux)",Yes,0,0.0,16
+G04Q41,multiple choice,Which other neural data analysis tools or environments do you regularly use?,"FieldTrip / spectral toolkits (e.g., FOOOF, chronux)",No,16,100.0,16
+G04Q41,multiple choice,Which other neural data analysis tools or environments do you regularly use?,Pynapple,Yes,0,0.0,16
+G04Q41,multiple choice,Which other neural data analysis tools or environments do you regularly use?,Pynapple,No,16,100.0,16
+G04Q41,multiple choice,Which other neural data analysis tools or environments do you regularly use?,MNE,Yes,1,6.25,16
+G04Q41,multiple choice,Which other neural data analysis tools or environments do you regularly use?,MNE,No,15,93.75,16
+G04Q41,multiple choice,Which other neural data analysis tools or environments do you regularly use?,Software provided from the manufacturer of the recording device.,Yes,0,0.0,16
+G04Q41,multiple choice,Which other neural data analysis tools or environments do you regularly use?,Software provided from the manufacturer of the recording device.,No,16,100.0,16
+G04Q41,multiple choice,Which other neural data analysis tools or environments do you regularly use?,Commercial proprietary software packages,Yes,0,0.0,16
+G04Q41,multiple choice,Which other neural data analysis tools or environments do you regularly use?,Commercial proprietary software packages,No,16,100.0,16
+G04Q42,free text,Which analysis methods do you currently use or would like to integrate into your workflow?,Other (free text),non-empty response,1,6.25,16
+G04Q42,multiple choice,Which analysis methods do you currently use or would like to integrate into your workflow?,Basic spike statistics,Yes,11,68.75,16
+G04Q42,multiple choice,Which analysis methods do you currently use or would like to integrate into your workflow?,Basic spike statistics,No,5,31.25,16
+G04Q42,multiple choice,Which analysis methods do you currently use or would like to integrate into your workflow?,Tuning curves,Yes,5,31.25,16
+G04Q42,multiple choice,Which analysis methods do you currently use or would like to integrate into your workflow?,Tuning curves,No,11,68.75,16
+G04Q42,multiple choice,Which analysis methods do you currently use or would like to integrate into your workflow?,Characterization of time-resolved activity,Yes,8,50.0,16
+G04Q42,multiple choice,Which analysis methods do you currently use or would like to integrate into your workflow?,Characterization of time-resolved activity,No,8,50.0,16
+G04Q42,multiple choice,Which analysis methods do you currently use or would like to integrate into your workflow?,Correlation and synchrony,Yes,12,75.0,16
+G04Q42,multiple choice,Which analysis methods do you currently use or would like to integrate into your workflow?,Correlation and synchrony,No,4,25.0,16
+G04Q42,multiple choice,Which analysis methods do you currently use or would like to integrate into your workflow?,Higher-order correlation,Yes,7,43.75,16
+G04Q42,multiple choice,Which analysis methods do you currently use or would like to integrate into your workflow?,Higher-order correlation,No,9,56.25,16
+G04Q42,multiple choice,Which analysis methods do you currently use or would like to integrate into your workflow?,Decoding,Yes,3,18.75,16
+G04Q42,multiple choice,Which analysis methods do you currently use or would like to integrate into your workflow?,Decoding,No,13,81.25,16
+G04Q42,multiple choice,Which analysis methods do you currently use or would like to integrate into your workflow?,Dimensionality reduction and manifolds,Yes,6,37.5,16
+G04Q42,multiple choice,Which analysis methods do you currently use or would like to integrate into your workflow?,Dimensionality reduction and manifolds,No,10,62.5,16
+G04Q42,multiple choice,Which analysis methods do you currently use or would like to integrate into your workflow?,Spectral analysis,Yes,6,37.5,16
+G04Q42,multiple choice,Which analysis methods do you currently use or would like to integrate into your workflow?,Spectral analysis,No,10,62.5,16
+G04Q42,multiple choice,Which analysis methods do you currently use or would like to integrate into your workflow?,Causality analysis,Yes,3,18.75,16
+G04Q42,multiple choice,Which analysis methods do you currently use or would like to integrate into your workflow?,Causality analysis,No,13,81.25,16
+G04Q42,multiple choice,Which analysis methods do you currently use or would like to integrate into your workflow?,Functional connectivity,Yes,5,31.25,16
+G04Q42,multiple choice,Which analysis methods do you currently use or would like to integrate into your workflow?,Functional connectivity,No,11,68.75,16
+G04Q42,multiple choice,Which analysis methods do you currently use or would like to integrate into your workflow?,Spike sorting,Yes,2,12.5,16
+G04Q42,multiple choice,Which analysis methods do you currently use or would like to integrate into your workflow?,Spike sorting,No,14,87.5,16
+G04Q21,free text,Closing comment,,non-empty response,3,18.75,16
