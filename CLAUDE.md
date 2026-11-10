@@ -27,7 +27,7 @@ IDEA: NEST AI infrastructure provides openAPIs that contains mcp servers and mcp
 - Names: "NESTML model builder" (not neuron builder); AI hosts = Claude Code, Claude Desktop, Codex, Jupyter AI, VS Code, others; NEST Desktop assistant panel and model builder appear only as graphics in figures
 - `survey/materials/raw/` holds the raw personal survey answers (`results-survey*.xlsx`/`.csv`): gitignored, report only aggregates, ask before reading them
 - Figures: label every plot as real (name NEST/Elephant version) or illustrative/synthetic; never present invented numbers as results
-- Survey charts: one page per question, group colour by `GXX` prefix (G01 blue, G02 orange, G03 green, G04 violet, G05 magenta), answers sorted by score, table under the chart in the same order, bold only answers > 35 % of respondents (none on the vertical G04Q20, y-max 5), multiple-choice questions say so on the x-axis
+- Survey charts: one page per question, group colour by `group_of(qid)` (G01 blue, G02 orange, G03 green, G04 violet, G05 magenta), answers sorted by score, table under the chart in the same order, bold only answers > 35 % of respondents (none on the vertical G04Q20, y-max 5), multiple-choice questions say so on the x-axis; rating scales in `RATING_SORTED` (G04Q20) are ordered 1–7 by scale value, not by count
 
 ## Environment
 - `uv venv .venv-nest --python 3.12 && uv pip install --python .venv-nest/bin/python nest-simulator==3.10.0 elephant==1.2.1 matplotlib` - NEST/Elephant env (gitignored)
@@ -43,12 +43,12 @@ IDEA: NEST AI infrastructure provides openAPIs that contains mcp servers and mcp
 - Structural plasticity engram only forms if the network is at homeostatic equilibrium before stimulation (slow growth, long grow phase)
 - STN–GPe DBS toy model: measure beta in GPe, not STN (DBS pulses entrain STN and distort its spectrum)
 - HuMAM v2.0.2 (INM-6) runs with NEST 3.10 only with `pandas==2.2.3`; it executes external repo code, so ask the user before running it
-- GateGuard hooks block the first Bash/Edit of a session until you state facts (files touched, what the change does); a `find … -exec rm -rf` is blocked as destructive (`__pycache__` is gitignored, so skip deleting it)
+- GateGuard hooks block the first Bash/Edit of a session until you state facts (files touched, what the change does); a `find … -exec rm -rf` is blocked as destructive (`__pycache__` is gitignored, so skip deleting it); any `git checkout --`/`restore` counts as destructive too: state files, rollback and the user's verbatim instruction in the message right before the call, and if it still blocks, skip the cleanup
 - Use absolute paths or `( cd dir && … )` subshells: a bare `cd examples` leaks into later Bash calls
 - Some examples reuse another example's data (`jupyter-*` and `benchmark` use `../mcp-client-chat/nest_ei_network.py`); keep those relative links when moving or renaming folders
 - Simulation scripts (NEST runs) are not re-run by the smoke check; only `py_compile` and figure `cmp` are
 - Survey n differs: the LimeSurvey export (`survey/old/Survey_932288_NEST.pdf`, used by the needs analysis) has 15 records, the raw CSV has 16 and its counts differ (e.g. "3-5 years" 6 vs 5); the CSV has no respondent id, so the extra row cannot be identified. Keep reports on n = 15 until the user decides; `results-survey932288_counts.csv` uses n = 16
-- `GXX` is the question-ID prefix, not the topic: G02Q01 is NESTML experience, G03Q01 is Elephant experience, G04Q20 is the AI-framework interest rating
+- `GXX` is the question-ID prefix, not the topic: G02Q01 is NESTML experience, G03Q01 is Elephant experience, G04Q20 is the AI-framework interest rating; `GROUP_OF` in `make_survey_categories.py` regroups G03Q01 under G04 (Elephant: analysis), G01Q01/Q19/Q37 under G02 (NEST) and G04Q20 under G05 (AI), so use `group_of(qid)`, never `qid[:3]`
 - GateGuard: a new file's Write needs a Glob/Grep/`find` search in an earlier turn (not the same batch) plus stated facts; even `rm -rf` of a temp dir is blocked, so use `mkdir -p` and overwrite
 - `.~lock.<file>#` next to a data file means LibreOffice has it open
-
+- Regenerating survey figures rewrites every SVG/PNG with byte noise (content identical): commit only the figures whose question changed. `.gitignore` currently has no `survey/materials/raw/` rule, so raw answers show as untracked: stage by name, never `git add -A` or `git add survey`

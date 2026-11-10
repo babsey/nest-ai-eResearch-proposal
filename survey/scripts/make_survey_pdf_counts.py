@@ -48,6 +48,8 @@ def build_question(qid, rows):
         q["kind"] = "single"
         answers = [(r["answer"], int(r["count"]), r["percent_of_respondents"]) for r in body]
         chart = sorted([a for a in answers if a[0] != NO_ANSWER], key=lambda a: -a[1])
+        if qid in sc.RATING_SORTED:  # rating scale: by scale value, 1 ... 7
+            chart.sort(key=lambda a: sc.rating(a[0]))
         rest = [a for a in answers if a[0] == NO_ANSWER]
         q["rows"] = [(a, c) for a, c, _ in chart]
         q["header"] = ["Answer", "Count", "%"]
@@ -145,7 +147,7 @@ def free_text_page(entries, page, total):
              "not linked to respondents.", fontsize=8, color=sc.INK2, va="top")
     y = 1.3
     for qid, label, question, answers in entries:
-        color = sc.GROUPS[qid[:3]][1]
+        color = sc.GROUPS[sc.group_of(qid)][1]
         fig.patches.append(plt.Rectangle((M / W, pdfm.fy(y + 0.2)), 0.012, 0.2 / H,
                                          transform=fig.transFigure, color=color))
         title = textwrap.wrap(f"{qid}  {question}", 80)
@@ -173,7 +175,7 @@ def main(csv_path, out_dir, raw_path=None):
     n, questions = load_counts(csv_path)
     sc.N = n  # axis maximum and 35 % bold rule use the respondents in this CSV
     sc.MULTIPLE_CHOICE = {q["id"] for q in questions if q["multi"]}
-    questions.sort(key=lambda q: q["id"][:3])  # stable: survey order within a group
+    questions.sort(key=lambda q: sc.group_of(q["id"]))  # stable: survey order within a group
     free = load_free_text(raw_path) if raw_path else []
     total = len(questions) + 1 + (1 if free else 0)
     plt.rcParams.update({"pdf.fonttype": 42, "font.family": "DejaVu Sans"})

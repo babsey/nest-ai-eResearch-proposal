@@ -1,7 +1,8 @@
 """Survey 932288 (NEST user survey, n=15): one figure per question group G01-G05.
 
 Real data, parsed from survey/materials/Survey_932288_NEST.md (LimeSurvey export).
-Answers are sorted by score, highest first (ties keep questionnaire order).
+Answers are sorted by score, highest first (ties keep questionnaire order); rating
+scales (RATING_SORTED, G04Q20) are ordered by scale value 1 ... 7.
 Groups follow the question-ID prefix; each group has its own colour.
 
 Usage: make_survey_categories.py SURVEY.md OUT_DIR
@@ -32,6 +33,30 @@ GROUPS = {
     "G04": ("Elephant: analysis", "#6250d6"),
     "G05": ("AI assistance and workflow", "#e87ba4"),
 }
+# questions whose topic differs from their GXX prefix: G03Q01 asks about Elephant experience,
+# G01Q01/Q19/Q37 are NEST questions, G04Q20 is the AI-framework interest rating
+GROUP_OF = {"G03Q01": "G04", "G01Q01": "G02", "G01Q19": "G02", "G01Q37": "G02",
+            "G04Q20": "G05"}
+
+
+RATING_SORTED = {"G04Q20"}  # rating scales: ordered by the scale value (1 ... 7), not by count
+
+
+def rating(label):
+    """Scale value of an answer such as "7 - Extremely interested"."""
+    m = re.match(r"\s*(\d+)", label)
+    return int(m.group(1)) if m else 0
+
+
+def order_text(qid):
+    return "ordered by rating, 1 to 7" if qid in RATING_SORTED else "sorted by score"
+
+
+def group_of(qid):
+    """Group key (G01..G05) used for colour, label and sorting of a question id."""
+    return GROUP_OF.get(qid, qid[:3])
+
+
 SKIP = {"No answer", "Not displayed", "Not completed or Not displayed"}
 
 plt.rcParams.update({
@@ -137,7 +162,7 @@ def draw_matrix(ax, q, color):
 
 
 def draw_vertical(ax, q, color):
-    """Vertical bars for the 1-7 rating scale (rows already sorted by score)."""
+    """Vertical bars for the 1-7 rating scale (rows ordered by scale value 1 ... 7)."""
     rows = q["rows"]
     vals = [r[1] for r in rows]
     xs = range(len(vals))
@@ -188,17 +213,17 @@ def draw_question(ax, q, color):
 
 def figure_single(q, out):
     """One figure for a single question, coloured by its group."""
-    name, color = GROUPS[q["id"][:3]]
+    name, color = GROUPS[group_of(q["id"])]
     h = max(len(q["rows"]), 3) * 0.36 + 2.6
     if q["id"] == "G04Q20":
         h = 5.6
     fig, ax = plt.subplots(figsize=(10, h))
     draw_question(ax, q, color)
-    fig.text(0.02, 1 - 0.2 / h, f'{q["id"][:3]}: {name}', ha="left", va="top",
+    fig.text(0.02, 1 - 0.2 / h, f'{group_of(q["id"])}: {name}', ha="left", va="top",
              fontsize=11, fontweight="bold", color=color)
     note = "" if q["id"] == "G04Q20" else "; bold = score > 35 %"
     fig.text(0.02, 1 - 0.5 / h, f"Real data: LimeSurvey 932288, n = {N}. Respondents per "
-             f"answer; sorted by score{note}.", ha="left", va="top",
+             f"answer; {order_text(q['id'])}{note}.", ha="left", va="top",
              fontsize=8.5, color=INK2)
     fig.tight_layout(rect=(0, 0, 1, 1 - 0.8 / h))
     pos = ax.get_position()
@@ -237,6 +262,8 @@ def load(md_path):
     for q in questions:  # stable sort: ties keep questionnaire order
         key = (lambda r: -r[1][0]) if q["kind"] == "matrix" else (lambda r: -r[1])
         q["rows"].sort(key=key)
+        if q["id"] in RATING_SORTED:
+            q["rows"].sort(key=lambda r: rating(r[0]))
         # raw table rows: same order as the chart, "No answer"/"Not displayed" last
         pos = {r[0]: i for i, r in enumerate(q["rows"])}
         q["raw"].sort(key=lambda c: pos.get(re.sub(r"\s*\((?:AO|SQ)\d+\)$", "", c[0]),
@@ -253,7 +280,7 @@ def main(md_path, out_dir):
     for q in questions:
         figure_single(q, per_q)
     for group in GROUPS:
-        qs = [q for q in questions if q["id"].startswith(group)]
+        qs = [q for q in questions if group_of(q["id"]) == group]
         if qs:
             figure_for(group, qs, out)
             print(group, [q["id"] for q in qs])

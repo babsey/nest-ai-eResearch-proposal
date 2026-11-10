@@ -86,13 +86,13 @@ def table_height(q):
 
 
 def question_page(q, page, total):
-    group = q["id"][:3]
+    group = sc.group_of(q["id"])
     name, color = sc.GROUPS[group]
     fig = plt.figure(figsize=(W, H), facecolor=sc.SURFACE)
     fig.text(MARGIN / W, fy(0.45), f"{group}: {name}", fontsize=12, fontweight="bold",
              color=color, va="top")
     fig.text(MARGIN / W, fy(0.75), f"Real data: LimeSurvey 932288, n = {sc.N}. Chart: "
-             "respondents per answer, sorted by score. Table: raw data, same order as the chart.",
+             f"respondents per answer, {sc.order_text(q['id'])}. Table: raw data, same order as the chart.",
              fontsize=7.5, color=sc.INK2, va="top")
     title = textwrap.wrap(f'{q["id"]}  {q["text"]}', 78)
     fig.text(MARGIN / W, fy(1.1), "\n".join(title), fontsize=10.5, fontweight="bold",
@@ -128,7 +128,7 @@ def cover_page(questions, total):
              color=sc.INK2, va="top")
     y = 3.0
     for group, (name, color) in sc.GROUPS.items():
-        ids = [q["id"] for q in questions if q["id"].startswith(group)]
+        ids = [q["id"] for q in questions if sc.group_of(q["id"]) == group]
         fig.patches.append(plt.Rectangle((MARGIN / W, fy(y + 0.2)), 0.02, 0.2 / H * 1.0,
                                          transform=fig.transFigure, color=color))
         fig.text((MARGIN + 0.35) / W, fy(y), f"{group}  {name}", fontsize=11,
@@ -144,7 +144,7 @@ def main(md_path, out_dir):
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
     # group G01..G05; within a group keep questionnaire order
-    questions = sorted(sc.load(md_path), key=lambda q: q["id"][:3])
+    questions = sorted(sc.load(md_path), key=lambda q: sc.group_of(q["id"]))
     total = len(questions) + 1
     plt.rcParams.update({"pdf.fonttype": 42, "font.family": "DejaVu Sans"})
     with PdfPages(out / "survey_report.pdf",
