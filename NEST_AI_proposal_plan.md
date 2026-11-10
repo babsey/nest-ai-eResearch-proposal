@@ -1,8 +1,8 @@
 # Plan: DFG e-Research-Technologien proposal "NEST AI infrastructure"
 
-*Draft plan v3.3, 2026-11-09.*
+*Draft plan v3.4, 2026-11-10.*
 
-*Changes: v2 working title "NEST AI infrastructure", NEST Desktop as MCP server and client · v2.1 NEST Server API as backend of `nest-mcp` (checked against the source) · v2.2 NESTML Server with per-session compiled models · v2.3 standard AI/MCP interface concept (WP0) · v3.1 NEST Desktop provides UI components for MCP clients (MCP Apps) · **v3 consistency pass**: architecture overview, D1/D3 updated, new D8/D9, objectives and milestones, risks and open questions updated · **v3.2** more examples (Arbor/TVB, cross-simulator benchmark, Brunel 2000 reproduction, spatial activity), network diagrams in the Senk et al. 2022 notation as an MCP function (`render_network_diagram`, `describe_network`), workflow figure without the session box, new MCP-layer figure (AI host, MCP clients, MCP servers) · **v3.3** NEST Server (and the other backend servers) reachable only through the MCP server, with OAuth 2.1, scopes and per-session tokens; the full workflow figure is dropped, the MCP-layer figure is the architecture figure.*
+*Changes: v2 working title "NEST AI infrastructure", NEST Desktop as MCP server and client · v2.1 NEST Server API as backend of `nest-mcp` (checked against the source) · v2.2 NESTML Server with per-session compiled models · v2.3 standard AI/MCP interface concept (WP0) · v3.1 NEST Desktop provides UI components for MCP clients (MCP Apps) · **v3 consistency pass**: architecture overview, D1/D3 updated, new D8/D9, objectives and milestones, risks and open questions updated · **v3.2** more examples (Arbor/TVB, cross-simulator benchmark, Brunel 2000 reproduction, spatial activity), network diagrams in the Senk et al. 2022 notation as an MCP function (`render_network_diagram`, `describe_network`), workflow figure without the session box, new MCP-layer figure (AI host, MCP clients, MCP servers) · **v3.3** NEST Server (and the other backend servers) reachable only through the MCP server, with OAuth 2.1, scopes and per-session tokens; the full workflow figure is dropped, the MCP-layer figure is the architecture figure · **v3.4** session script for transparency and reproducibility (human-on-the-loop); examples moved to `examples/<name>/` with READMEs, the plan keeps a summary table.*
 
 *Open tasks (what is missing): [NEST_AI_open_tasks.md](NEST_AI_open_tasks.md).*
 
@@ -39,176 +39,6 @@ NEST Desktop packages its main views as **standalone UI components**. MCP server
 | `analysis-view` | `elephant-mcp.*` | Plots of analysis results (CV, correlations, spectra) |
 | `nestml-editor` | `nestml-mcp.validate_model`, `compile_model` | NESTML code with errors marked at the right line; edit and recompile |
 | `open-in-nest-desktop` | all | Link that opens the same session in the full NEST Desktop app |
-
-**Example in an MCP client** (mockup for the proposal: [SVG](figures/nest_ai_chat_example.svg) · [PDF for LaTeX](figures/nest_ai_chat_example.pdf) · [PNG](figures/nest_ai_chat_example.png); data from [nest_ei_network.py](figures/nest_ei_network.py) (NEST + Elephant), drawn by [make_nest_ai_chat_example.py](figures/make_nest_ai_chat_example.py)):
-
-![NEST AI in an MCP client – network graph, activity explorer and Elephant spike correlation](figures/nest_ai_chat_example.svg)
-
-The user asks for a balanced E/I network (400 excitatory, 100 inhibitory neurons), a 5 s simulation, the activity and the spike correlations. The client calls four tools (`nest-desktop-mcp.build_network`, `nest-mcp.simulate_network`, `nest-mcp.get_activity`, `elephant-mcp.correlation_coefficient`) and shows three components inline:
-- **Network graph:** Poisson input, E and I populations with recurrent excitatory and inhibitory connections, spike recorder; parameter sliders (g, η, J); link to open the same session in NEST Desktop.
-- **Activity explorer:** raster plot of 80 E and 20 I neurons (first second) and the excitatory population rate; summary line with rates and CV.
-- **Spike correlation (Elephant):** correlation-coefficient matrix of 24 E and 8 I neurons and the distribution over all 19 900 E–E pairs (binned spike trains, 10 ms), with the Elephant function and the NEAO term named.
-
-The AI answer interprets the result (asynchronous irregular state, weak correlations) and offers the next step. Buttons open the simulation script and export data with provenance.
-
-*Data:* simulated with **NEST 3.10.0** and analysed with **Elephant 1.2.1** (Neo 0.14.6). Network: `iaf_psc_delta`, 400 E and 100 I neurons, `fixed_indegree` connectivity (10 %), J = 0.8 mV, g = 8, η = 1.1, delay 1.5 ms, resolution 0.1 ms, 5 s, seed 1. Analysis over 0.2–5 s: `elephant.statistics.cv(isi(…))`, `elephant.spike_train_correlation.correlation_coefficient` on `BinnedSpikeTrain` (10 ms). Results: rates 17.3 (E) and 17.2 (I) spikes/s, CV 1.03, mean pairwise E–E correlation 0.035 ± 0.060 (19 900 pairs). To reproduce: in the `.venv-nest` environment run `python figures/nest_ei_network.py figures/nest_ei_network.npz`, then `python figures/make_nest_ai_chat_example.py figures/nest_ai_chat_example.svg figures/nest_ei_network.npz`.
-
-**Example in Jupyter AI (e.g. EBRAINS Lab)** (mockup: [SVG](figures/jupyter_ai_example.svg) · [PDF for LaTeX](figures/jupyter_ai_example.pdf) · [PNG](figures/jupyter_ai_example.png); data from [nest_ei_network.py](figures/nest_ei_network.py) for g = 8 and g = 4, drawn by [make_jupyter_ai_example.py](figures/make_jupyter_ai_example.py)):
-
-![NEST AI in JupyterLab with Jupyter AI – comparing g = 8 and g = 4](figures/jupyter_ai_example.svg)
-
-This shows the step **from exploration to scripting**: the user moves from the NEST Desktop session into a notebook.
-- **Left:** file browser and the Jupyter AI MCP configuration (`.jupyter/mcp_settings.json`, one entry for the hosted NEST AI gateway with OAuth) and the four connected NEST AI servers.
-- **Right (Jupyter AI chat):** the user asks to take the network from the NEST Desktop session, lower g from 8 to 4 and compare activity and spike correlations, with the code in the notebook. Jupyter AI calls `nest-desktop-mcp.get_project`, `nest-mcp.simulate_network` (both g values), `elephant-mcp.correlation_coefficient` and `nest-desktop-mcp.export_script`, then explains the result.
-- **Centre (notebook):** cells inserted by Jupyter AI: the exported PyNEST script, the Elephant analysis, a summary table and the plots (rasters for g = 8 and g = 4, overlaid correlation histograms).
-
-Here the results appear as **normal notebook code and outputs**, not as MCP Apps components. This works even if Jupyter AI doesn't render `ui://` components, and the notebook stays reproducible without the AI.
-
-*Data* (NEST 3.10.0, Elephant 1.2.1, same network and analysis as above, seed 1):
-
-| g | rate E (1/s) | rate I (1/s) | CV(ISI) | mean E–E correlation |
-|---|---|---|---|---|
-| 8 | 17.3 | 17.2 | 1.03 | 0.035 ± 0.060 |
-| 4 | 45.1 | 46.0 | 0.66 | 0.093 ± 0.056 |
-
-*Illustrative parts:* the config format follows the Jupyter AI v3 release candidate **[verify]**; the endpoint `nest-ai.ebrains.eu` and the helper names `simulate_ei_network`, `summary`, `plot_comparison` are placeholders for the proposal.
-
-**Example with a large-scale model: Human Multi-Area Model (HuMAM)** (mockup: [SVG](figures/humam_example.svg) · [PDF for LaTeX](figures/humam_example.pdf) · [PNG](figures/humam_example.png); drawn by [make_humam_example.py](figures/make_humam_example.py)):
-
-![NEST AI with the Human Multi-Area Model – down-scaled HuMAM simulated with NEST](figures/humam_example.svg)
-
-HuMAM ([Pronold et al. 2024, *Cerebral Cortex*](https://doi.org/10.1093/cercor/bhae409); code: [INM-6/human-multi-area-model](https://github.com/INM-6/human-multi-area-model), v2.x uses NEST 3.8) models one hemisphere of human cortex: 34 areas of the Desikan-Killiany parcellation, each a 1 mm² column with layers 2/3, 4, 5, 6 and E/I populations; 3.47 million neurons and 42.8 billion synapses at full scale. A down-scaled version runs in EBRAINS Lab (tutorial notebook, scaling 0.004).
-
-The example shows that NEST AI also works for **published large-scale models**, not only small teaching networks:
-- **Tools:** `nest-desktop-mcp.load_project` (HuMAM as a session project), `nest-mcp.simulate_network` (down-scaled, base χ = 1.0 and best fit χ = 2.5), `elephant-mcp.correlation_coefficient` (functional connectivity), and a new **`nest-mcp.submit_hpc_job`** for the full-scale run on HPC, with results returning to the session.
-- **Network graph:** the 34 areas coloured by resting-state network with the strongest inter-area connections, and the layered E/I column of each area.
-- **Activity explorer:** rasters of three areas (caudal anterior cingulate, pericalcarine, fusiform) with a base/best-fit switch.
-- **Functional connectivity:** simulated vs. resting-state fMRI matrices and their similarity for both versions, plus the status of the HPC job.
-
-*Data:* **real simulation of the down-scaled HuMAM** (v2.0.2, scaling 0.004 as in the official tutorial: 34 areas, 13 874 neurons, 684 405 synapses within and between areas in the down-scaled network; 2 s; seed 2903; 4 threads, about 40 s per run) with **NEST 3.10.0**, for base (χ = 1.0) and best fit (χ = 2.5), via [humam_run.py](figures/humam_run.py). Functional connectivity was computed with HuMAM's own method (area-averaged synaptic input currents, `Analysis.synapticInputCurrent`) and compared with the resting-state fMRI data in the HuMAM repository (7 T, Desikan-Killiany, 19 subjects) via [humam_fc.py](figures/humam_fc.py). Results: similarity to fMRI FC **r = 0.06 (base) → r = 0.33 (best fit)**, the same trend as in the paper. Mean area rates are high (67 and 103 spikes/s), because the down-scaled model behaves differently from the full-scale model (as the HuMAM README warns), so the numbers are a preview, not paper results. Area graph: strongest 8 % of inter-area synapse numbers, areas ordered and coloured by resting-state network (HuMAM's `left_ordering`). Only the HPC job status is illustrative. Setup notes: HuMAM v2 targets NEST 3.8; it runs with NEST 3.10 when pandas is pinned to 2.2.3 (pandas 3 makes `.values` read-only and breaks `connectivity.py`). To reproduce: clone the repository at tag v2.0.2, then in `.venv-nest` run `humam_run.py <out.npz> 1.0` and `… 2.5` inside the repository, then `humam_fc.py humam_fc.npz`, then `make_humam_example.py humam_example.svg humam_data_cc1.0.npz humam_data_cc2.5.npz humam_fc.npz`.
-
-**HPC jobs as MCP tools** (`submit_hpc_job`, `get_job_status`, `get_job_results`; results back into the session) are part of the plan: tool table in §0, interface concept (WP0, "Long-running jobs"), WP2, WP5, MS4/MS5 and the risk table.
-
-**Example with a clinical approach: digital twin for deep brain stimulation (DBS)** (mockup: [SVG](figures/dbs_twin_example.svg) · [PDF for LaTeX](figures/dbs_twin_example.pdf) · [PNG](figures/dbs_twin_example.png); data from [dbs_twin.py](figures/dbs_twin.py) with [stn_gpe_model.py](figures/stn_gpe_model.py), drawn by [make_dbs_twin_example.py](figures/make_dbs_twin_example.py)):
-
-![NEST AI clinical digital twin – Parkinson's disease and DBS (research illustration)](figures/dbs_twin_example.svg)
-
-This takes up the clinical and industrial perspective from the needs analysis (validated models for devices such as cochlear implants or TMS) and shows how NEST AI could support **patient-specific models** in clinical research:
-- **Twin model:** a basal ganglia loop (cortex → STN ⇄ GPe ← striatum) in which increased striatal inhibition of GPe produces Parkinsonian beta oscillations, the mechanism studied with NEST by Kumar et al. (2011); a DBS pulse train acts on STN.
-- **Calibration:** the disease parameter (striatal input) is fitted so that the model's beta peak matches the patient's STN-LFP spectrum (`elephant-mcp.welch_psd`).
-- **DBS settings in silico:** a sweep of frequency × amplitude shows where beta is suppressed and where the network is over-activated (side-effect proxy). The AI marks a candidate setting and prepares a report with provenance **for review by the treating clinician**.
-
-*Data:* real **NEST 3.10.0** simulations (toy model: 200 STN and 400 GPe `iaf_psc_delta` neurons, fixed in-degree 30, delays 6/3 ms, Poisson inputs; 4 calibration runs and 30 DBS runs) with **Elephant 1.2.1** `welch_psd` on the population rate. Results: calibration selects striatal input 3000/s (beta peak 18 Hz, beta fraction 0.41 without DBS); 130 Hz suppresses beta from 20 mV pulse amplitude on (beta 0.04, GPe 65/s); 180 Hz or 90 Hz suppress beta at lower amplitude but drive GPe to 90–180/s. **The patient spectrum is synthetic** (1/f background plus an 18 Hz peak), the model is a deliberately simple toy (beta suppression here works by entrainment and is not a validated DBS mechanism), and the patient ID is invented.
-
-*Regulatory and ethical points for the proposal* (sections 4.1 and 2.4): the twin is **research software, not a medical device**; software that supports diagnosis or therapy decisions can fall under the EU Medical Device Regulation (MDR), so NEST AI states its intended use as research and teaching only. Patient data stay pseudonymised and under GDPR, ideally processed in a secure environment (e.g. EBRAINS Health Data Cloud) **[verify name/status]**; clinical use would need an ethics vote and a separate validation study. The AI is instructed never to give treatment recommendations, only model predictions for clinicians.
-
-**Example with robotics and neuromorphic computing** (mockup: [SVG](figures/robotics_example.svg) · [PDF for LaTeX](figures/robotics_example.pdf) · [PNG](figures/robotics_example.png); data from [braitenberg_nest.py](figures/braitenberg_nest.py), drawn by [make_robotics_example.py](figures/make_robotics_example.py)):
-
-![NEST AI for neurorobotics and neuromorphic deployment](figures/robotics_example.svg)
-
-This takes up the interview wish for integration with the Neurorobotics Platform (NRP) and for neuromorphic and HPC targets:
-- **Spiking controller:** a Braitenberg-type vehicle (type 2b): two light sensors drive Poisson inputs, each to the opposite motor population (20 `iaf_psc_alpha` neurons each), plus a bias; wheel speed ∝ motor rate.
-- **Closed loop:** a new tool **`nest-mcp.run_closed_loop`** exchanges data with the robot every 20 ms (sensor values in, motor spikes out). The component shows the trajectory, the motor rates and the sensor signals.
-- **From simulation to hardware:** the same NESTML model description for several targets: NEST (done), NEST on HPC, SpiNNaker code generation, EBRAINS Neurorobotics Platform, a physical robot via ROS 2.
-
-*Data:* the closed loop is a **real NEST 3.10.0 simulation** (302 steps of 20 ms): the robot starts facing away from the light (−75°), turns and reaches it after 6.0 s; mean motor rates 225 (right) vs. 196 (left) spikes/s steer it to the left. The robot kinematics and light sensors are a simple Python model. **Illustrative:** the deployment states (HPC, SpiNNaker, NRP, ROS 2) and the `generate_target(…, target_platform="SPINNAKER")` call; NESTML has been extended to target SpiNNaker (Linssen et al. 2025), but the exact target name and workflow are **[verify]**.
-
-*Finding for WP1/WP2 (now in the plan: tool table in §0, WP0 "Closed loop and streaming", WP1, WP2, MS3, risks):* changing a `poisson_generator` rate between `nest.Run()` calls inside one `Prepare()/Cleanup()` block had no effect in this test, so each step used `nest.Simulate()` (slower). A closed-loop tool therefore needs a proper **step-wise interface in NEST Server** (set inputs → run Δt → read outputs, without re-preparing) **[verify whether this is a usage issue or a NEST limitation]**; for large set-ups, coupling via the NRP or MUSIC is the alternative.
-
-**Example with structural plasticity (Rotter lab, Freiburg)** (mockup: [SVG](figures/sp_example.svg) · [PDF for LaTeX](figures/sp_example.pdf) · [PNG](figures/sp_example.png); data from [sp_engram.py](figures/sp_engram.py), drawn by [make_sp_example.py](figures/make_sp_example.py)):
-
-![NEST AI with homeostatic structural plasticity – engram formation](figures/sp_example.svg)
-
-This brings in the research line of the Rotter lab: **homeostatic structural plasticity** forms memory engrams (Gallinaro & Rotter 2018, *Sci Rep*; Gallinaro, Gašparović & Rotter 2022, *PLoS Comput Biol* **[verify citations]**). Each excitatory neuron grows or retracts synaptic elements to keep its firing rate at a target; new E–E synapses form where free elements meet. Stimulating a group pushes its rate above target, so it loses its synapses; when the stimulus ends, the group is below target at the same time and its neurons reconnect mainly with each other.
-- **Network graph:** stimulated E group (40), other E (360), I (100, static synapses); dashed E–E connections rewire.
-- **Rates and rewiring over time:** grow → stimulate → relax, with the target rate and the E–E connection probability within and between groups.
-- **E–E connectivity at the end:** connection matrix (stimulated block vs. a sample of other neurons) and connection probabilities after growth, after stimulation and at the end.
-- **New tool:** `nest-mcp.get_connectivity` (connections at regular intervals while the network rewires).
-
-*Data:* real **NEST 3.10.0** simulation with NEST's structural plasticity (MSP, Butz & van Ooyen 2013): 400 E + 100 I `iaf_psc_delta`, linear growth curves on calcium (target 8 spikes/s), E–E weight 1.5 mV, update every 1 s; grow 400 s → stimulate 50 s → relax 400 s (about 6 min wall time). Within-group connection probability: **0.039 → 0.000 → 0.064**, other neurons **0.028 → 0.029 → 0.029**, so the stimulated neurons end **2.2×** more connected among themselves. This is a simplified re-implementation of the protocol, not the lab's original code; the first attempt (faster growth, network not at equilibrium before stimulation) showed no engram, so parameters matter and should be checked with the Rotter lab.
-
-**Example with a cortical microcircuit** (mockup: [SVG](figures/microcircuit_example.svg) · [PDF for LaTeX](figures/microcircuit_example.pdf) · [PNG](figures/microcircuit_example.png); data from [microcircuit_nest.py](figures/microcircuit_nest.py), drawn by [make_microcircuit_example.py](figures/make_microcircuit_example.py)):
-
-![NEST AI with the Potjans & Diesmann cortical microcircuit](figures/microcircuit_example.svg)
-
-The Potjans & Diesmann (2014) microcircuit is a standard reference model for NEST: 1 mm² of cortex with 4 layers (L2/3, L4, L5, L6) and 8 populations, about 77 000 neurons and 0.3 billion synapses at full scale. It is a natural building block for teaching, for benchmarks and for larger models such as HuMAM.
-- **Network graph:** the 8 populations arranged by layer, circle area ∝ neuron number, arrows for connection probabilities ≥ 0.05.
-- **Activity explorer:** rasters of all populations, neurons sampled in proportion to population size.
-- **Firing rates:** rate per population (down-scaled run) against the full-scale reference rates, plus CV(ISI).
-- **Tools:** `load_project` from a model library, `simulate_network` (down-scaled in the session), `submit_hpc_job` for the full-scale run.
-
-*Data:* real **NEST 3.10.0** simulation of my own re-implementation from the published parameters (connection probabilities, K_ext, 8 Hz background, PSP 0.15 mV, g = −4, doubled L4E→L2/3E weight, `iaf_psc_exp`), down-scaled to 10 % of neurons and in-degrees with DC compensation as in the NEST example: 7 717 neurons, 3.0 M synapses, 1.5 s in 5.6 s wall time (4 threads). Rates (spikes/s): L2/3E 0.4, L2/3I 1.9, L4E 3.9, L4I 4.9, L5E 6.2, L5I 7.7, L6E 0.8, L6I 6.9; CV 0.56–0.66. The layer pattern matches the full-scale model, but rates are 10–57 % below the reference rates, which are approximate values from the NEST example **[verify]**; the original NEST example code should replace this re-implementation in the final figure. The HPC job status is illustrative.
-
-**Example with other simulators: Arbor and TVB** (mockup: [SVG](figures/multisim_example.svg) · [PDF for LaTeX](figures/multisim_example.pdf) · [PNG](figures/multisim_example.png); drawn by [make_multisim_example.py](figures/make_multisim_example.py)):
-
-![NEST AI interface applied to Arbor and TVB – multi-scale study (illustrative)](figures/multisim_example.svg)
-
-The interface specification (WP0) is not tied to NEST. Other EBRAINS simulators can join by implementing the same tools, schemas, sessions, error format and provenance:
-- **TVB** (The Virtual Brain): whole-brain neural mass models (here 68 regions) via a proposed `tvb-mcp`.
-- **NEST**: one region (V1) as a spiking E/I network via `nest-mcp`.
-- **Arbor**: a morphologically detailed pyramidal cell receiving NEST spikes via a proposed `arbor-mcp`.
-- A **coupling tool** (generalising `run_closed_loop`) synchronises the time steps; the AI host uses the same tool names for all three.
-
-Components: the multi-scale model graph, activity at three scales on one time axis, and a table of which spec tools each adapter would provide.
-
-*Data:* **all plots are illustrative** (synthetic, seeded); `tvb-mcp` and `arbor-mcp` do not exist yet. The scenario builds on existing EBRAINS multi-scale co-simulation work (TVB–NEST, Arbor–NEST) **[verify references and current status]**. In the proposal this belongs to **WP0 governance (D9) and dissemination**: the spec is offered to other simulator communities; implementing `tvb-mcp` or `arbor-mcp` is out of scope for Phase 1 unless a partner joins.
-
-**Example: benchmark across simulators (Brian 2, NEURON, Nengo)** (mockup: [SVG](figures/benchmark_example.svg) · [PDF for LaTeX](figures/benchmark_example.pdf) · [PNG](figures/benchmark_example.png); drawn by [make_benchmark_example.py](figures/make_benchmark_example.py)):
-
-![Cross-simulator benchmark for AI-assisted modelling (illustrative)](figures/benchmark_example.svg)
-
-Extends the WP6 benchmark: the **same JSON task specifications** run on several simulators through an AI host, once as a generic assistant (G) and once with an adapter following the NEST AI spec (A); a validator compares the output with a reference solution using Elephant.
-- **Benchmark harness:** task spec → AI host → `nest-mcp` / `brian-mcp` / `neuron-mcp` / `nengo-mcp` → validator → score (valid, time, prompts, errors); six tasks from building an E/I network to exporting a runnable script.
-- **Valid outputs per task:** heatmap of the share of valid outputs per task, simulator and condition (20 repetitions per cell); tasks that need custom spiking dynamics are marked n/a for Nengo.
-- **Reference network:** build and simulation time of the same Brunel network, and cross-simulator agreement of rate, CV and correlation.
-
-*Data:* **all values are illustrative**, except the NEST row of the agreement table (rate 17.3, CV 1.03, correlation 0.035 from [nest_ei_network.py](figures/nest_ei_network.py)). The runtime bars carry no numbers on purpose: an invented performance ranking of real simulators must not appear as a result. `brian-mcp`, `neuron-mcp` and `nengo-mcp` are hypothetical. For the proposal: the benchmark design (task specs, validator, conditions) is a WP6 deliverable; other simulators are an **offer to their communities** (D9) and a strong argument for the interface standard, not Phase 1 work.
-
-**Example: load a model from a publication and test it (Brunel 2000)** (mockup: [SVG](figures/publication_example.svg) · [PDF for LaTeX](figures/publication_example.pdf) · [PNG](figures/publication_example.png); data from [brunel_states.py](figures/brunel_states.py), drawn by [make_publication_example.py](figures/make_publication_example.py)):
-
-![NEST AI reproduces the four states of Brunel (2000)](figures/publication_example.svg)
-
-Reproducibility as a use case: the user gives a paper; the AI finds an existing implementation, extracts the parameters with their source in the paper, lets the user confirm them, runs the published parameter sets and compares the activity with the paper's description.
-- **From publication to model:** paper card, a new tool **`nest-mcp.find_model`** (DOI → NEST example `brunel_delta_nest.py`; later EBRAINS KG, ModelDB, Open Source Brain), a parameter table with source and confirmation, and a flagged deviation (down-scaling).
-- **Four states, simulated:** the paper's state diagram (g vs. ν_ext/ν_thr) with the four example points and rasters of each state.
-- **Paper vs. simulation:** expected behaviour from the paper vs. measured rate, CV, synchrony (Fano factor of the population count) and population spectrum peak; ✓/~ per state; reproduction report with provenance.
-
-*Data:* **real NEST 3.10.0 simulations** of the four example states (A: g = 3, η = 2; B: g = 5, η = 2; C: g = 6, η = 4; D: g = 4.5, η = 0.9), down-scaled to 8 000 E + 2 000 I neurons with C_E = 800 (paper: 10 000 + 2 500, C_E = 1 000), J = 0.1 mV, D = 1.5 ms, 1 s each. Results: A regular and synchronous (CV 0.05, 321/s), C irregular with a fast population oscillation (189 Hz), D low rate with a slow oscillation (23 Hz), B asynchronous but less irregular than in the paper (CV 0.36) — 3 of 4 qualitative matches. **Illustrative:** the publication lookup, the parameter extraction, the state-diagram boundaries and the DOI **[verify]**. The state parameters are from memory of the paper's Fig. 8 **[verify against the paper and the NEST example]**.
-
-New idea from this example: **reproduction reports** (parameters with source, versions, measured vs. expected) as a standard export of the interface spec, and `find_model` connecting NEST AI to model repositories — candidates for WP0 and WP4.
-
-**Example: spatial network with animated spike activity** (mockup: [SVG](figures/spatial_example.svg) · [PDF for LaTeX](figures/spatial_example.pdf) · [PNG](figures/spatial_example.png) · **animation: [GIF](figures/spatial_activity.gif)**; data from [spatial_waves.py](figures/spatial_waves.py), animation by [make_spatial_gif.py](figures/make_spatial_gif.py), key frames by [make_spatial_frames.py](figures/make_spatial_frames.py), mockup by [make_spatial_example.py](figures/make_spatial_example.py)):
-
-![NEST AI spatial network with animated spike activity](figures/spatial_example.svg)
-
-A new NEST Desktop component **`ui://nest-desktop/spatial-activity`** plays spike activity on the neuron positions (play, scrub, export as GIF/MP4), in NEST Desktop and inside MCP clients.
-- **Spatial network:** 2D sheet on a torus, E and I layers, Gaussian distance-dependent connectivity (local excitation, wider inhibition), distance-dependent delays, central stimulus.
-- **Spatial spike activity:** animation in the client; six key frames in the static figure.
-- **Activity in space and time:** spikes per 5 ms and a distance-from-stimulus vs. time density, computed from spikes with positions.
-
-*Data:* real **NEST 3.10.0** simulation with the spatial module: 3 600 E (60×60) + 900 I (30×30) `iaf_psc_delta` on a torus, connection probability 0.5 × Gaussian (E σ = 0.05, I σ = 0.12), E–E weight 2.5 mV, delay 1 ms + 40 ms × distance, Poisson stimulus to 44 central neurons 100–130 ms, 400 ms simulated. Result: the stimulus starts a **self-sustained activity bump** at the centre; later a **second bump** forms and moves through the sheet (mean distance of active neurons 0.10 → 0.29). Not a ring wave, as first expected: weaker excitation (2.0 mV) does not propagate, stronger (≥ 2.8 mV) makes the whole sheet active. The AI's follow-up suggestion (asymmetric connectivity → directed moving bumps, i.e. spatiotemporal sequences) links to the applicants' own work on spatiotemporal sequences in spatial networks **[cite]**.
-
-**Network graphs in the standard graphical notation (Senk et al. 2022)** (figure: [SVG](figures/notation_example.svg) · [PDF for LaTeX](figures/notation_example.pdf) · [PNG](figures/notation_example.png); drawn by [make_notation_example.py](figures/make_notation_example.py)):
-
-![Network diagrams in the graphical notation of Senk et al. (2022)](figures/notation_example.svg)
-
-The `network-graph` component (NEST Desktop and MCP Apps) and the AI-generated network descriptions follow the notation of Senk J, Kriener B, Djurfeldt M, et al. (2022), *Connectivity concepts in neuronal network modeling*, PLoS Comput Biol 18(9): e1010086, https://doi.org/10.1371/journal.pcbi.1010086:
-- **Nodes:** shape = type (triangle excitatory, circle inhibitory, hexagon stimulating device, parallelogram recording device, square generic); **double frame = population**, single frame = unit.
-- **Edges:** **solid = deterministic, dashed = probabilistic**; ending = type (triangle excitatory, filled circle inhibitory, arrow generic).
-- **Labels:** connectivity rule (Ω all-to-all, δ one-to-one, p pairwise Bernoulli, K_in / K_out fixed in-/out-degree, N_syn fixed total), **A / M** for allowed autapses / multapses (struck through = prohibited), **overline = constant parameter**, tilde = distributed, p(r), d(r) = distance-dependent, w(t) = plastic.
-- **Colours:** optional; "bank account" scheme (excitatory blue, inhibitory red), as in all figures of this plan.
-
-The figure shows three networks of this plan with the exact parameters of their NEST scripts: **A** the balanced E/I network (fixed in-degree, A and M allowed as in NEST's default), **B** the spatial network (pairwise Bernoulli with Gaussian p(r), autapses prohibited, d(r) = 1 ms + 40 ms · r) and **C** the STN–GPe loop of the DBS twin. For the proposal: WP3 renders the network graph in this notation, and WP0 uses the same concepts (rule, constraints, parameter types) in the JSON schema for network descriptions, so the AI, the graph and the exported script describe connectivity identically.
-
-**The notation as an MCP function.** The diagram is not drawn by each client but produced by the MCP layer, so every AI host shows the same, correct notation:
-
-| Tool | Input | Output |
-|---|---|---|
-| `nest-desktop-mcp.render_network_diagram` | `session_id` (current network) **or** a network description in the WP0 JSON schema: populations (type E/I/generic, size, unit or population), devices (stimulating/recording), projections (rule δ/Ω/p/K_in/K_out/N_syn, autapses, multapses, weight and delay as constant, distribution or function of distance/time); options: layout, colour scheme, language of labels | SVG in Senk notation (for chats, papers, reports), the `ui://nest-desktop/network-graph` component (interactive, MCP Apps), and a text/LaTeX table of the same connectivity |
-| `nest-desktop-mcp.describe_network` | `session_id` | the network description in the WP0 JSON schema (the input of the tool above), so the AI can read, check and edit connectivity as data |
-
-Benefits: the AI never invents its own diagram style; the diagram is generated from the same data that builds the simulation (no mismatch between figure and model); it can be embedded in provenance and reproduction reports and in publications; non-NEST adapters (Brian, NEURON, Arbor, TVB) can reuse the renderer through the shared schema. Reference implementation: [make_notation_example.py](figures/make_notation_example.py) already contains the node, edge and label drawing functions and can be turned into the renderer.
-
 
 Why this matters:
 - **Reuse:** the components come from the existing NEST Desktop code (Vue/TypeScript); they are factored out, not rebuilt.
@@ -251,6 +81,40 @@ The **infrastructure** part is a hosted, authenticated set of MCP servers (an MC
  NEST Desktop assistant ──► LLM backend (Blablador / KISSKI / local / commercial)
 ```
 
+### Examples
+
+Each example lives in its own folder under [`examples/`](examples/) with a README (what it shows, tools used, data and provenance, how to reproduce), the data script, the drawing script and the figure (SVG, PDF for LaTeX, PNG). **Status** says whether the plots come from real NEST 3.10.0 / Elephant 1.2.1 runs or are illustrative; no invented numbers are presented as results. Environment: `.venv-nest` (see `CLAUDE.md`).
+
+| Example (folder) | What it shows | Tools, new ideas and consequences for the plan | Status |
+|---|---|---|---|
+| [MCP client chat](examples/mcp-client-chat/README.md) | Balanced E/I network in a chat: network graph, activity explorer and Elephant spike correlation as inline components (400 E + 100 I, 5 s) | Four tools (`build_network`, `simulate_network`, `get_activity`, `correlation_coefficient`); three `ui://` components; script and provenance buttons ([figure](examples/mcp-client-chat/nest_ai_chat_example.svg)) | Real NEST + Elephant (rate 17.3/s, CV 1.03, E–E correlation 0.035) |
+| [Jupyter AI](examples/jupyter-ai/README.md) | From NEST Desktop session to notebook: compare g = 8 and g = 4 with the exported script | Works without MCP Apps; notebook reproducible without the AI ([figure](examples/jupyter-ai/jupyter_ai_example.svg)) | Real data; endpoint and config format illustrative |
+| [HuMAM](examples/humam/README.md) | Published large-scale model (34 areas): down-scaled run, functional connectivity vs. fMRI, full-scale run on HPC | **`submit_hpc_job`**, `get_job_status`, `get_job_results` (tool table in §0, WP0 "Long-running jobs", WP2, WP5, MS4/MS5, risks) ([figure](examples/humam/humam_example.svg)) | Real down-scaled run (FC similarity r = 0.06 → 0.33); HPC status illustrative |
+| [DBS digital twin](examples/dbs-twin/README.md) | Clinical perspective: STN–GPe twin calibrated to a patient spectrum, DBS sweep, report for the clinician | Research software, not a medical device (MDR); ethics and GDPR points in §2 (4.1, 2.4); no treatment recommendations by the AI ([figure](examples/dbs-twin/dbs_twin_example.svg)) | Real toy model; patient spectrum synthetic |
+| [Robotics](examples/robotics/README.md) | Braitenberg vehicle as spiking controller, closed loop every 20 ms, deployment targets | **`run_closed_loop`**; finding: changing `poisson_generator` rates between `nest.Run()` calls had no effect → step-wise interface in NEST Server (WP0 "Closed loop and streaming", WP1, WP2, MS3, risks) ([figure](examples/robotics/robotics_example.svg)) | Real closed loop; deployment states illustrative |
+| [Structural plasticity](examples/structural-plasticity/README.md) | Rotter-lab line: homeostatic structural plasticity forms an engram (within-group connectivity 0.039 → 0.064) | New tool `get_connectivity`; parameters need checking with the Rotter lab ([figure](examples/structural-plasticity/sp_example.svg)) | Real, simplified re-implementation |
+| [Cortical microcircuit](examples/microcircuit/README.md) | Potjans & Diesmann (2014), 8 populations, down-scaled to 10 % | `load_project` from a model library, `submit_hpc_job` for full scale; replace the re-implementation by the NEST example code ([figure](examples/microcircuit/microcircuit_example.svg)) | Real, own re-implementation |
+| [Arbor and TVB](examples/multisim/README.md) | Interface spec applied to other simulators (multi-scale TVB–NEST–Arbor) | `tvb-mcp`, `arbor-mcp` proposed; WP0 governance (D9) and dissemination, not Phase 1 work ([figure](examples/multisim/multisim_example.svg)) | All plots illustrative |
+| [Cross-simulator benchmark](examples/benchmark/README.md) | Same task specs on NEST, Brian 2, NEURON, Nengo; generic assistant vs. adapter | WP6 benchmark design (task specs, validator, conditions); other simulators an offer to their communities ([figure](examples/benchmark/benchmark_example.svg)) | Illustrative, except the NEST reference row |
+| [Brunel 2000 from a publication](examples/brunel-publication/README.md) | Paper → implementation → parameters with source → four states → paper vs. simulation | New tool **`find_model`**; **reproduction reports** as a standard export of the interface spec (candidates for WP0, WP4) ([figure](examples/brunel-publication/publication_example.svg)) | Real runs (3 of 4 states match); lookup illustrative; parameters **[verify]** |
+| [Spatial activity](examples/spatial-activity/README.md) | Spatial E/I sheet with an animated activity bump | New component `ui://nest-desktop/spatial-activity` (play, scrub, export GIF/MP4); links to the applicants' work on spatiotemporal sequences **[cite]** ([figure](examples/spatial-activity/spatial_example.svg), [GIF](examples/spatial-activity/spatial_activity.gif)) | Real NEST |
+| [Senk notation](examples/network-notation/README.md) | Network diagrams in the graphical notation of Senk et al. (2022) for three networks of this plan | Basis of `render_network_diagram` and `describe_network` (below) ([figure](examples/network-notation/notation_example.svg)) | Real parameters from the scripts |
+
+The architecture figure and the NESTML model builder figure are not examples and stay in [`figures/`](figures/).
+
+### Network diagrams in the standard notation as an MCP function
+
+The `network-graph` component (NEST Desktop and MCP Apps) and the AI-generated network descriptions follow the notation of Senk et al. (2022), *Connectivity concepts in neuronal network modeling*, PLoS Comput Biol 18(9): e1010086 (nodes by type and population/unit, edges solid = deterministic and dashed = probabilistic, connectivity rule and parameter-type labels; details and figure in [examples/network-notation](examples/network-notation/README.md)). WP3 renders the network graph in this notation, and WP0 uses the same concepts (rule, constraints, parameter types) in the JSON schema for network descriptions, so the AI, the graph and the exported script describe connectivity identically.
+
+The diagram is not drawn by each client but produced by the MCP layer, so every AI host shows the same, correct notation:
+
+| Tool | Input | Output |
+|---|---|---|
+| `nest-desktop-mcp.render_network_diagram` | `session_id` (current network) **or** a network description in the WP0 JSON schema: populations (type E/I/generic, size, unit or population), devices (stimulating/recording), projections (rule δ/Ω/p/K_in/K_out/N_syn, autapses, multapses, weight and delay as constant, distribution or function of distance/time); options: layout, colour scheme, language of labels | SVG in Senk notation (for chats, papers, reports), the `ui://nest-desktop/network-graph` component (interactive, MCP Apps), and a text/LaTeX table of the same connectivity |
+| `nest-desktop-mcp.describe_network` | `session_id` | the network description in the WP0 JSON schema (the input of the tool above), so the AI can read, check and edit connectivity as data |
+
+Benefits: the AI never invents its own diagram style; the diagram is generated from the same data that builds the simulation (no mismatch between figure and model); it can be embedded in provenance and reproduction reports and in publications; non-NEST adapters (Brian, NEURON, Arbor, TVB) can reuse the renderer through the shared schema. Reference implementation: [make_notation_example.py](examples/network-notation/make_notation_example.py) already contains the node, edge and label drawing functions and can be turned into the renderer.
+
 ### How this fits the call
 
 | Call wording | NEST AI |
@@ -278,7 +142,7 @@ What the concept must define:
 | **Prompts** | Reusable prompt templates (e.g. "build a balanced E/I network", "write an STDP synapse in NESTML", "explain this raster plot") |
 | **Sessions and state** | One session id across all servers; lifetime, ownership, what is held per session (NEST kernel, NESTML modules, NEST Desktop project), export before cleanup |
 | **Errors and feedback** | Structured error format (type, location in NESTML source, message, hint), so the AI can correct itself |
-| **Provenance and reproducibility** | Every AI action recorded (tool, arguments, versions, model hash); export as script, NESTML files and project (RO-Crate) |
+| **Provenance and reproducibility** | Every AI action recorded (tool, arguments, versions, model hash); **session script** written to a file during the session as hard-coded, replayable validation under human-on-the-loop control (see below); export as script, NESTML files and project (RO-Crate) |
 | **Security and limits** | Authentication (OAuth 2.1 via EBRAINS IAM, as in the MCP authorization spec), scopes per tool, backend servers reachable only through their MCP server (token exchange to short-lived per-session tokens, no token passthrough), size and time limits, no free code execution |
 | **Closed loop and streaming** | How inputs are fed in and outputs read out step by step (step size, data formats for sensor and motor signals, latency limits); when the AI may change the loop and when it must ask; how coupling to the Neurorobotics Platform, ROS 2 or MUSIC is described |
 | **Long-running jobs (HPC)** | How a tool starts an asynchronous job and reports status and results (job id, polling or notifications); which compute budget a user may spend; user confirmation before an HPC job is submitted |
@@ -297,6 +161,21 @@ How this fits the call:
 - It's a **standardisation** task (FAQ examples: "Standardisierung").
 - It provides **open interfaces** and interoperability (12.19 §2.2.1).
 - It produces a **generic, reusable structure** beyond the applicants' institutions.
+
+### Transparency and reproducibility: the session script (human-on-the-loop)
+
+**Guarantee:** every result an AI produces through NEST AI can be reproduced **without the AI**. During the session the MCP servers write the Python code of everything they execute to a file in the session workspace (`/sessions/S/script/session.py`, plus `.nestml` files for models). The AI cannot change this file; the servers write it, not the model.
+
+How it works:
+1. **Written during the session, not afterwards.** Each state-changing or computing tool call (build network, set parameters, compile model, simulate, analyse) appends the equivalent PyNEST / NESTML / Elephant statements to the script before it returns. The script grows in step with the session and the user can open it at any time (NEST Desktop component `simulation-script`, or the file in the editor of Claude Code, VS Code or Jupyter).
+2. **Hard-coded.** Only literal values: parameters, seeds, resolution, thread count, model and file hashes, library versions in a header (NEST, NESTML, Elephant, Neo, Python, interface spec). No hidden defaults, no prompts, no LLM calls, no network access; the script runs with plain `python session.py` in a clean environment.
+3. **Validation by replay.** At checkpoints the script is replayed in a fresh NEST kernel and the results are compared with those of the live session (spike-count and rate checks, hashes of recorded data, analysis values within stated tolerances). A mismatch is reported as a failed validation and shown next to the result. Where bitwise equality is not possible (different thread counts or versions), the tolerance and the reason are stated.
+4. **Human-on-the-loop.** The human is not asked to confirm every step; they see the script and the validation status live, can pause, edit, reject or roll back to any checkpoint, and must confirm only the risky steps (HPC job submission, overwriting a model, large resource use). Reviewed and approved checkpoints are marked in the script (comment block with time, user, status). Edits by the human are written into the same script, so the script is always the single record of what was done.
+5. **Export.** The script, the NESTML files, the validation report and the environment description are exported together as one RO-Crate, the basis of the reproduction reports (e.g. Brunel 2000 example) and for citing in a publication.
+
+Why this matters: LLM output is not deterministic and hard to audit; the script is deterministic and reviewable by any researcher. It turns the AI into an author of ordinary, inspectable code and builds trust (risk "mistrust of AI in research"). It is also the safeguard that makes "no free code execution" acceptable: the AI calls validated tools, the tools produce the code.
+
+Open points: how to log closed-loop sessions (sensor input is recorded as data file, then replayed); handling of interactive actions in NEST Desktop (the code engine already generates the PyNEST script); size of recorded data in the crate (references and hashes instead of raw arrays).
 
 ### NEST Server API as backend of the NEST MCP server
 
@@ -539,7 +418,7 @@ Boundary with the NEST Desktop proposal: the NESTML editor and Single Neuron Wor
 | O1 | **Standard:** a community-reviewed, open specification of the AI/MCP interface for the NEST ecosystem | WP0 |
 | O2 | **Machine-readable services:** OpenAPI descriptions of NEST Server, NESTML Server, Elephant Server and NEST Desktop, with a shared session concept | WP1 |
 | O3 | **AI access to simulation, model development and analysis:** MCP servers for NEST, NESTML (compiled models held per session) and Elephant | WP2, WP4 |
-| O4 | **Human control in every client:** NEST Desktop as MCP server (AI actions visible and undoable in the GUI), as **provider of interactive UI components for any MCP client** (MCP Apps), and as MCP client (assistant panel) | WP3 |
+| O4 | **Human control, transparency and reproducibility in every client:** every AI session leaves a hard-coded, replayable Python script as validation (human-on-the-loop); NEST Desktop as MCP server (AI actions visible and undoable in the GUI), as **provider of interactive UI components for any MCP client** (MCP Apps), and as MCP client (assistant panel) | WP3 |
 | O5 | **Hosted, installation-free service:** MCP gateway with sessions and AAI on EBRAINS/JSC, connected to academic LLM services; also runnable locally | WP5 |
 | O6 | **Evidence and uptake:** benchmark and user studies to judge the prototype; training material and workshops | WP6, WP7 |
 
@@ -558,9 +437,9 @@ Boundary with the NEST Desktop proposal: the NESTML editor and Single Neuron Wor
 
 | WP | Title | Content | Lead (proposal) |
 |---|---|---|---|
-| WP0 | **Concept and specification of the standard AI/MCP interface** | Requirements from needs analysis and benchmark; review of existing MCP patterns; layering (OpenAPI vs. MCP), tool design rules, shared JSON schemas, resources, prompts, sessions, error format, provenance, security, versioning, governance (see §0). Deliverables: spec v0.1 (M6), community review workshop, spec v1.0 (M12), updates until M36 | Trier + FZJ (all partners review) |
+| WP0 | **Concept and specification of the standard AI/MCP interface** | Requirements from needs analysis and benchmark; review of existing MCP patterns; layering (OpenAPI vs. MCP), tool design rules, shared JSON schemas, resources, prompts, sessions, error format, provenance and **session-script format with replay validation (human-on-the-loop)**, security, versioning, governance (see §0). Deliverables: spec v0.1 (M6), community review workshop, spec v1.0 (M12), updates until M36 | Trier + FZJ (all partners review) |
 | WP1 | **OpenAPI layer and sessions** | Harmonised, versioned OpenAPI specs for NEST Server, NESTML Server (validate / compile NESTML → C++ → module / install), Elephant (NEAO-described analyses) and a new NEST Desktop project/state API; **session concept shared by all servers** (per-session NEST Server instance and NESTML workspace, module installed into the session's NEST Server, compile cache, cleanup); auth: **JWT/OAuth token validation in NEST Server and NESTML Server** (audience and session check) as an alternative to the static token; sandboxing; **step-wise simulation interface in NEST Server** (keep the kernel prepared, update stimulus parameters such as generator rates, run Δt, return recorder data), needed for closed-loop use; first check whether changing inputs between `nest.Run()` calls works with current NEST or needs a kernel change | FZJ + Trier |
-| WP2 | **MCP servers for NEST, NESTML, Elephant** | `nest-mcp` **with NEST Server API as backend** (tools to build networks, start simulations and fetch activity; see §0), `nestml-mcp` (tools `validate_model`, `compile_model`, `list_session_models`, `get_model_source`; NESTML Server as backend; compiled models held for the session), `elephant-mcp` (tools, resources such as docs and model library, prompts); **closed-loop tool `run_closed_loop` in `nest-mcp`** (step-wise coupling to robots and other simulators; adapters for the Neurorobotics Platform and ROS 2 as proofs of concept), **HPC job tools in `nest-mcp`** (`submit_hpc_job`, `get_job_status`, `get_job_results`) for large and full-scale models such as HuMAM, with user confirmation before submission; generated from or aligned with OpenAPI; safe execution limits (validated calls instead of free scripts, time and size limits, quotas) | FZJ / NEST Initiative |
+| WP2 | **MCP servers for NEST, NESTML, Elephant** | `nest-mcp` **with NEST Server API as backend** (tools to build networks, start simulations and fetch activity; see §0), `nestml-mcp` (tools `validate_model`, `compile_model`, `list_session_models`, `get_model_source`; NESTML Server as backend; compiled models held for the session), `elephant-mcp` (tools, resources such as docs and model library, prompts); **closed-loop tool `run_closed_loop` in `nest-mcp`** (step-wise coupling to robots and other simulators; adapters for the Neurorobotics Platform and ROS 2 as proofs of concept), **HPC job tools in `nest-mcp`** (`submit_hpc_job`, `get_job_status`, `get_job_results`) for large and full-scale models such as HuMAM, with user confirmation before submission; **session script writer in all MCP servers** (hard-coded Python/NESTML written to a file during the session, checkpoint replay and comparison); generated from or aligned with OpenAPI; safe execution limits (validated calls instead of free scripts, time and size limits, quotas) | FZJ / NEST Initiative |
 | WP3 | **NEST Desktop as MCP server and client** | (a) `nest-desktop-mcp`: tools for the network graph (add/remove/connect nodes, layout), **`render_network_diagram` and `describe_network` (network diagram in the Senk et al. 2022 notation as an MCP function: SVG, `ui://` component, connectivity table)**, parameter editor (read/set, ranges, units), activity explorer (select recordings, plots, explain activity), project load/save/export; live sync so AI changes appear in the open GUI and can be undone. (b) **UI components for MCP clients**: factor out network graph, parameter editor, activity explorer, simulation script view, analysis view and NESTML editor as standalone components; deliver them as MCP Apps (`ui://` resources) with the tool results of all NEST AI servers; also publish as an npm/web-component package; test in several clients. (c) Assistant panel (MCP client) connecting to all NEST AI servers and external ones; human-in-the-loop confirmation. (d) **MCP client for the NESTML model builder**: side panel in the NESTML editor; build loop describe → draft (diff) → validate → confirm → compile → test (single-neuron protocols) → compare → use/export; grounding in NESTML docs and model library | Trier + NESTML team |
 | WP4 | **Knowledge and grounding** | Curated knowledge base (docs, model catalogue, validated example models, tutorials) as MCP resources; provenance and citations in answers | Freiburg / NESTML team |
 | WP5 | **Hosting, MCP gateway and LLM backend** | Hosted MCP gateway (single authenticated endpoint for all four servers) on EBRAINS/JSC; session manager that starts and stops NEST Server instances and NESTML workspaces per session (containers, timeouts, disk quotas); connection to academic LLM services; **HPC connection**: submit NEST jobs (`nest-server-mpi` or PyNEST) to the JSC/EBRAINS HPC systems on behalf of the user, track them and copy results back into the session (compute budget per user, e.g. via EBRAINS or JSC project allocations); AAI: OAuth 2.1 authorization for the gateway (EBRAINS IAM client registration, scopes, token exchange to per-session tokens); **private network for backend servers** (no public route to NEST Server, NESTML Server, Elephant Server); logging without personal data; cost model | JSC (infrastructure partner) |
@@ -568,7 +447,7 @@ Boundary with the NEST Desktop proposal: the NESTML editor and Single Neuron Wor
 | WP7 | **Training and community** | Tutorials, course material, workshops (module 52.06), docs, NEST Conference sessions | all |
 | WP8 | **Coordination** | Releases, reporting, interim evaluation for the Phase 2 proposal | Trier |
 
-**Prototype success criteria (WP6):** for example interface spec v1.0 published and implemented by all four MCP servers; ≥ X % of benchmark tasks solved with valid, compilable or executable output; time to first working custom model reduced by Y % compared with no assistant; SUS usability ≥ 70 in courses; all four MCP servers usable from ≥ 3 different hosts (e.g. Claude Code, Claude Desktop, Codex); every AI change in NEST Desktop is visible and undoable in the GUI; NEST Desktop components render in ≥ 2 MCP clients besides NEST Desktop; 0 unsandboxed code executions. *Set X and Y after the pilot test.*
+**Prototype success criteria (WP6):** for example interface spec v1.0 published and implemented by all four MCP servers; ≥ X % of benchmark tasks solved with valid, compilable or executable output; time to first working custom model reduced by Y % compared with no assistant; SUS usability ≥ 70 in courses; all four MCP servers usable from ≥ 3 different hosts (e.g. Claude Code, Claude Desktop, Codex); every AI change in NEST Desktop is visible and undoable in the GUI; 100 % of benchmark sessions yield a session script that replays without the AI and reproduces the results within the stated tolerance; NEST Desktop components render in ≥ 2 MCP clients besides NEST Desktop; 0 unsandboxed code executions. *Set X and Y after the pilot test.*
 
 ---
 
@@ -593,7 +472,8 @@ Boundary with the NEST Desktop proposal: the NESTML editor and Single Neuron Wor
 | Security: AI agents trigger arbitrary code or compute | Sandboxed containers, quotas, allow-listed tools; NEST Server reachable only through `nest-mcp` with OAuth scopes and per-session tokens; `/exec` disabled |
 | Large results (spike data) are slow through the MCP layer once direct NEST Server access is closed | Return summaries and references (resource URIs, download links with short-lived tokens) instead of raw arrays; streaming for closed loops; measure in the benchmark |
 | Staff hiring (AI plus neuroscience) | Early job postings; link to the existing NEST and Elephant teams |
-| Low acceptance or mistrust of AI in research and teaching | Transparency, opt-in, evaluation with users, teaching material on critical use |
+| Session script and live results diverge (threads, versions, non-deterministic parts) | Header with versions and seeds; replay validation with stated tolerances; mismatch shown to the user, never hidden; document known non-reproducible cases |
+| Low acceptance or mistrust of AI in research and teaching | Transparency (session script), opt-in, evaluation with users, teaching material on critical use |
 
 ---
 

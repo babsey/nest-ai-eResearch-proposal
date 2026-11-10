@@ -16,7 +16,8 @@ IDEA: NEST AI infrastructure provides openAPIs that contains mcp servers and mcp
 - `NEST_AI_proposal_plan.md` - main plan (architecture, WP0–WP8, milestones, risks); keep it consistent when adding ideas
 - `NEST_AI_environment_analysis.md` - environment analysis (proposal §1.2); facts marked **[verify]** are unchecked
 - `NEST_AI_needs_analysis.md` (§1.1, requirements A1–A8) · `NEST_AI_questionnaires.md` (Q1–Q4) · `NEST_AI_guideline_evaluation.md` · `NEST_AI_open_tasks.md` (prioritised checklist; update when tasks are done)
-- `figures/` - data scripts (`*.py` → `.npz`) + drawing scripts (`make_*.py` → `.svg`); `template/` - LaTeX proposal template
+- `examples/<name>/` - one folder per example: `README.md` (description, data, provenance, reproduction), data scripts (`*.py` → `.npz`), drawing scripts (`make_*.py` → `.svg`), figure; index in `examples/README.md`; summary table in the plan (§0 Examples)
+- `figures/` - architecture figure and NESTML model builder figure; `template/` - LaTeX proposal template
 
 ## Conventions
 - Proposal in English, DFG form 53.35 (09/26: §4.1 adds ethics-vote yes/no); Phase 1; write "objectives", never "research questions"
@@ -26,7 +27,8 @@ IDEA: NEST AI infrastructure provides openAPIs that contains mcp servers and mcp
 
 ## Environment
 - `uv venv .venv-nest --python 3.12 && uv pip install --python .venv-nest/bin/python nest-simulator==3.10.0 elephant==1.2.1 matplotlib` - NEST/Elephant env (gitignored)
-- `.venv-nest/bin/python -m py_compile figures/*.py` - smoke check before commits (no test suite exists)
+- `.venv-nest/bin/python -m py_compile figures/*.py examples/*/*.py` - smoke check before commits (no test suite exists)
+- New example: create `examples/<name>/` with README and add a row to the plan's Examples table; scripts take paths as arguments, run them inside the folder
 - Regenerate a figure into `$(mktemp -d)` with its `make_*.py` and `cmp` against the committed SVG to check reproducibility
 - `soffice --headless --convert-to png|pdf file.svg` - render figures; LibreOffice uses only the first font-family (put `DejaVu Sans Mono` first) and collapses leading spaces (use U+00A0)
 

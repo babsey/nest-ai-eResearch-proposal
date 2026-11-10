@@ -82,13 +82,13 @@ Researchers, especially less experienced ones, increasingly generate simulation 
 
 | Target group | Size indicator | Main need | Usage scenario (figure) |
 |---|---|---|---|
-| Students and teachers | > 650 students in courses (E4) | no installation, guidance, learning NESTML | MCP client with network graph and activity explorer ([chat example](figures/nest_ai_chat_example.svg)) |
+| Students and teachers | > 650 students in courses (E4) | no installation, guidance, learning NESTML | MCP client with network graph and activity explorer ([chat example](examples/mcp-client-chat/nest_ai_chat_example.svg)) |
 | Model developers (theory) | E1, E3 | new neuron/synapse models, fast debug loop | [NESTML model builder](figures/nestml_model_builder.svg) |
-| Analysts / experimentalists | E1, E2, E3 (75 % want correlation analysis) | validated analysis without scripting | Elephant via MCP, [Jupyter AI](figures/jupyter_ai_example.svg) |
-| Large-scale modellers | E2, E3 (50 % HPC export) | HPC, multi-area models | [HuMAM](figures/humam_example.svg), [microcircuit](figures/microcircuit_example.svg) |
-| Plasticity researchers (e.g. Rotter lab) | E2 (structural plasticity, STDP) | mechanisms beyond built-in models | [structural plasticity](figures/sp_example.svg) |
-| Neuro-engineering, robotics | E1, E3 (co-simulation) | closed loop, neuromorphic targets | [robotics](figures/robotics_example.svg) |
-| Clinical and industrial users | E1 | validated models, devices | [DBS twin](figures/dbs_twin_example.svg) (outlook) |
+| Analysts / experimentalists | E1, E2, E3 (75 % want correlation analysis) | validated analysis without scripting | Elephant via MCP, [Jupyter AI](examples/jupyter-ai/jupyter_ai_example.svg) |
+| Large-scale modellers | E2, E3 (50 % HPC export) | HPC, multi-area models | [HuMAM](examples/humam/humam_example.svg), [microcircuit](examples/microcircuit/microcircuit_example.svg) |
+| Plasticity researchers (e.g. Rotter lab) | E2 (structural plasticity, STDP) | mechanisms beyond built-in models | [structural plasticity](examples/structural-plasticity/sp_example.svg) |
+| Neuro-engineering, robotics | E1, E3 (co-simulation) | closed loop, neuromorphic targets | [robotics](examples/robotics/robotics_example.svg) |
+| Clinical and industrial users | E1 | validated models, devices | [DBS twin](examples/dbs-twin/dbs_twin_example.svg) (outlook) |
 | Infrastructure operators (EBRAINS, JSC) | — | standard interfaces, sessions, AAI | hosted gateway (WP5) |
 
 ---
