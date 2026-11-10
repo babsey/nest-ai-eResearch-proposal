@@ -59,8 +59,11 @@ Priority: **P1** blocks writing or funding · **P2** needed before submission ·
 | ☐ | Reconcile staff and budget: §6 sums to about 4.4 FTE, D6 says 3–4; JSC leads WP5 but offers only 0.5 RSE or own contribution | P1 | all applicants | plan §6, D6 |
 | ☐ | Reword success criteria: replay share with a target below 100 % and stated tolerance; "no free code execution path, verified by conformance tests" instead of "0 unsandboxed executions" | P2 | SSp | plan WP6 |
 | ☐ | Clarify whether `nest-server` 3.0 final comes before submission (now 3.0.0rc1) | P2 | SSp | plan §7 |
-| ☐ | Split `NEST_AI_proposal_plan.md` (528 lines, limit 400): move §0 server and model-builder subsections to their own file | P3 | SSp | plan |
+| ☐ | Split `NEST_AI_proposal_plan.md` (543 lines, limit 400): move §0 server and model-builder subsections to their own file | P3 | SSp | plan |
 | ☐ | Replace the microcircuit re-implementation by the original NEST example code; rerun | P3 | SSp | figures |
+| ☐ | Redraw `figures/nest_ai_mcp_workflow` (no generator script): it still shows two `nest-mcp` boxes and may show the NEST Desktop state API; NEST Desktop's tools are now in `nest-mcp`, so three MCP servers and three backends | P2 | SSp | figures, plan §0 |
+| ☐ | NEST Desktop app figure: E → I row shows indegree 200 while the run, code editor and model tree use 800 (README); decide relabel to 800 or change the model and re-run (200 gave a bursting state, E 173/s) | P2 | SSp | `ai-apps/nest-desktop-app` |
+| ☐ | Confirm proposed component names `activity-stats`, `code-editor`, and which server computes the activity statistics in the NEST-only student environment; decide D10 (chat or no chat in courses) | P3 | lead | plan §0, D10 |
 
 ## 4 Writing (form 53.35 in `template/`)
 
