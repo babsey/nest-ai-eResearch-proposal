@@ -4,5 +4,3 @@ __pycache__/
 *.pyc
 .ruff_cache/
 
-# Raw survey answers (personal data, report only aggregates)
-survey/materials/raw/
