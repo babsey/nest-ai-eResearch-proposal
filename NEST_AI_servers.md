@@ -1,0 +1,179 @@
+# NEST AI infrastructure: backend servers and the NESTML model builder client
+
+*Part of the [proposal plan](NEST_AI_proposal_plan.md) (§0), split out to keep the plan under 400 lines. Covers the NEST Server API behind `nest-mcp`, the NESTML Server and the MCP client for the NESTML model builder. Plan version 3.6, 2026-11-11.*
+
+### NEST Server API as backend of the NEST MCP server
+
+`nest-mcp` does **not** run NEST itself. It is a thin MCP layer that translates AI tool calls into requests to the existing **NEST Server REST API**, which starts and runs the simulation. NEST Desktop uses the same API today.
+
+```
+AI host ──MCP (+ OAuth)──► nest-mcp (──HTTP/REST + session token──► NEST Server ──► NEST kernel ──► results (JSON))
+                            ▲                                   (private network, no public route)
+NEST Desktop (GUI) ─────────┘   MCP + OAuth (hosted mode: NEST Desktop is an MCP client of the gateway)
+```
+
+**NEST Server facts (checked 2026-11-08 against the source of [github.com/nest/nest-server](https://github.com/nest/nest-server), `main`):**
+- NEST Server is now a **separate package**: `pip install nest-server`, version **3.0.0rc1** (Beta), Python ≥ 3.11, requires `nest-simulator>=3.10`, Flask + gunicorn, GPL-2.0-or-later. Commands: `nest-server start` (default `127.0.0.1:52425`) and `nest-server-mpi start -n N`. Docker: `nest/nest-simulator` image with `NEST_CONTAINER_MODE="nest-server"`. Maintained by S. Spreizer (authors Spreizer, Eppler, Terhorst). **This counts as preliminary work of the applicants.**
+- **Routes:**
+
+| Route | Method | Function |
+|---|---|---|
+| `/` | GET | NEST version and MPI flag, e.g. `{"mpi":false,"nest":"3.10.0"}` |
+| `/api` | GET | List of all callable PyNEST functions |
+| `/api/<call>` | GET, POST | Run a PyNEST function; arguments as JSON (args/kwargs); JSON response. `?inspect=getdoc` / `?inspect=getsource` return docs and source |
+| `/exec` | GET, POST | Run a Python script, `{"source": "<script>", "return": "<var>"}`. **Off by default** (HTTP 403) |
+
+- **Security settings** (environment variables):
+
+| Variable | Default | Effect |
+|---|---|---|
+| `NEST_SERVER_ACCESS_TOKEN` | random token printed at start | Fixed access token |
+| `NEST_SERVER_DISABLE_AUTH` | auth **on** | Every request needs the header `NESTServerAuth: <token>`, otherwise 403 |
+| `NEST_SERVER_CORS_ORIGINS` | localhost only | Allowed browser origins |
+| `NEST_SERVER_ENABLE_EXEC_CALL` | **off** | Enables `/exec` |
+| `NEST_SERVER_DISABLE_RESTRICTION` | RestrictedPython **on** | `/exec` code runs in RestrictedPython |
+| `NEST_SERVER_MODULES` | `import nest` | Modules `/exec` scripts may import |
+| `NEST_SERVER_LOGGER_LEVEL` | `INFO` | Log level |
+
+- **Not available yet:** no OpenAPI/Swagger description, and no sessions or per-user isolation (one NEST kernel per server instance; state persists between requests).
+
+Draft tool set (simulation tools go through `/api/<call>`, so `/exec` can stay disabled; the HPC job tools use the job scheduler instead):
+
+| MCP tool | NEST Server call(s) | Purpose |
+|---|---|---|
+| `list_functions` | `GET /api` | Which PyNEST calls this server allows |
+| `list_models` | `/api/Models` | Neuron, synapse and device models available |
+| `get_defaults` | `POST /api/GetDefaults` `{"model": …}` | Parameters and units of a model |
+| `create_network` | `/api/ResetKernel` → `/api/Create` → `/api/Connect` (recorders attached with `/api/Create` + `/api/Connect`) | Build the network from one specification (populations, connections, inputs, recorders); a draft is implemented by the proof-of-concept server `proof-of-concept/nest-mcp-server` with the finer tools `create_population`, `connect`, `record_spikes` |
+| `simulate` | `/api/Simulate` → `/api/GetStatus` | **Start the simulation** for a duration; returns biological time, spike counts and mean rates per population |
+| `get_activity` | `/api/GetStatus` on recorders (`events`) | Spike times, membrane potentials (JSON or a reference); proof of concept: `get_spikes` |
+| `get_kernel_status` | `/api/GetKernelStatus` | Resolution, time, threads |
+| `get_doc` | `/api/<call>?inspect=getdoc` | PyNEST docs for grounding the AI |
+| `server_info` | `GET /` | NEST version, MPI |
+| `submit_hpc_job` | none: job scheduler of the HPC site (via the gateway), running `nest-server-mpi` or a PyNEST script | Start a large or full-scale simulation (e.g. HuMAM) on HPC; returns a job id |
+| `get_job_status`, `get_job_results` | job scheduler; results copied into the session workspace | Follow the job; load spikes and statistics into the session when it finishes |
+| `run_closed_loop` | new step-wise endpoint in NEST Server (WP1): set inputs → run Δt → read outputs, kernel stays prepared | Couple a running simulation to an external system (robot, simulator, sensor stream) in fixed steps, e.g. 20 ms |
+
+What NEST AI must add to NEST Server (WP1): an **OpenAPI description** of the routes; **sessions or one instance per user** (the kernel is shared today; needed anyway for NESTML modules, see below); limits for AI-driven calls (neuron count, simulated time). **NEST Server is reachable only through `nest-mcp`, with OAuth** (see the next subsection); AI hosts and browsers never see a NEST Server address or token. The existing Python client [nest-client](https://github.com/nest/nest-client) can be reused inside `nest-mcp`.
+
+**Access to NEST Server only through the MCP server, with OAuth**
+
+In the hosted service, **no client talks to NEST Server directly**: not AI hosts, not NEST Desktop, not notebooks. The only way in is `nest-mcp` behind the NEST AI MCP gateway, and every request carries an OAuth token. This makes the MCP server the single place where identity, permissions, limits, logging and provenance are enforced.
+
+```
+AI host / NEST Desktop ──(1) OAuth 2.1 login (authorization code + PKCE)──► EBRAINS IAM (Keycloak)
+        │                                                                        │ access token: audience = gateway,
+        │ (2) MCP request + Bearer token                                         │ scopes e.g. nest:read, nest:simulate, nest:hpc
+        ▼                                                                        │
+ NEST AI MCP gateway / nest-mcp ── (3) validate token (signature, expiry, audience, scopes) ◄───┘
+        │ (4) session manager: token exchange (RFC 8693) → short-lived token, audience = NEST Server of this session
+        ▼
+ NEST Server (per session, private container network) ── (5) checks token and session id; no public port
+```
+
+Figure: [login with EBRAINS](ai-apps/nest-desktop-app/nest_desktop_app_login.svg) (NEST Desktop login screen and the sequence NEST Desktop, EBRAINS IAM, `nest-mcp`, NEST Server).
+
+| Layer | Rule |
+|---|---|
+| **Network** | NEST Server instances run in a private container network (Kubernetes network policy / firewall). Only `nest-mcp` (and the session manager) may open connections; no public port, no CORS origins. |
+| **User → MCP server** | OAuth 2.1 as in the MCP authorization spec: the MCP server is a protected resource; AI hosts discover the authorization server (EBRAINS IAM, later Helmholtz AAI) via protected-resource metadata and log in with authorization code + PKCE. Tokens are bound to the gateway (audience check); token passthrough is not allowed. |
+| **Scopes** | Per tool group, e.g. `nest:read` (models, docs, status), `nest:simulate` (build and run within limits), `nest:hpc` (submit HPC jobs, needs user confirmation and budget), `nest:admin` (operators). `nest-mcp` refuses tools whose scope the token lacks. |
+| **MCP server → NEST Server** | `nest-mcp` never forwards the user token. The session manager issues a **short-lived, per-session token** (OAuth token exchange or client credentials) whose audience is the session's NEST Server; it replaces the static `NESTServerAuth` token in hosted mode. NEST Server checks it (new in WP1: JWT validation as an alternative to the static token). |
+| **Session binding** | The token carries user and session id; a NEST Server instance accepts only tokens for its own session, so one user can't reach another user's kernel. |
+| **Limits and audit** | `nest-mcp` validates every call (allow-listed PyNEST calls, neuron/connection/time limits, quotas); `/exec` stays disabled; every call is logged with user (pseudonymised), session, tool and arguments, which also feeds provenance. |
+| **NEST Desktop** | In hosted mode NEST Desktop uses NEST Server **through the gateway as an MCP client** with the same OAuth login, so GUI and AI share one session and one access path. |
+| **Local use** | On a laptop or in a course container, `nest-mcp` and NEST Server run on `localhost`; the static token (or stdio transport) is enough and no OAuth server is needed. Direct REST access stays possible for local scripts. |
+
+The same pattern applies to the NESTML Server and the Elephant Server (reachable only through `nestml-mcp` and `elephant-mcp`).
+
+Why this design:
+- **Reuse, not new development.** NEST Server is mature, documented and already run on EBRAINS for NEST Desktop. This is the DFG's "reuse first" principle.
+- **Isolation and security.** The simulation runs in the NEST Server container, not in the AI host or MCP process, and that container is reachable only through `nest-mcp` with OAuth. NEST Server's existing protection (token authentication, CORS limited to localhost, `/exec` off by default, RestrictedPython and a module allow-list if `/exec` is ever enabled) plus MCP-side validation, time and size limits and quotas keep AI-triggered runs safe.
+- **One backend and one access path for humans and AI.** NEST Desktop and AI hosts use the same server instance, both through the MCP gateway with the same login. Simulations started by the AI can be shown in NEST Desktop's activity explorer, and vice versa. This is the basis for `nest-mcp` (WP3).
+- **Scalability and hosting.** NEST Server instances can be started per user or session on EBRAINS/JSC, and later on HPC, without changing `nest-mcp`.
+- **Version independence.** The MCP layer depends on the NEST Server API contract (OpenAPI, WP1), not on PyNEST internals.
+- **Local use.** The same `nest-mcp` can point to a local NEST Server (`pip`/container), so no hosted service is needed for offline or course use.
+
+### NESTML Server: compile NESTML to C++ and keep the model for the session
+
+The **NESTML Server** turns a NESTML model into C++ code, builds it into a NEST extension module (shared library) and makes it available to **the NEST Server of the same session**. The compiled model stays there for the whole session, so the user or the AI can simulate it as often as needed without recompiling.
+
+**Prototype (checked 2026-11-08, [github.com/babsey/nestml-server](https://github.com/babsey/nestml-server), v1.0, authors Eppler and Spreizer):** Flask service, default port `52426` (`NESTML_SERVER_HOST`, `NESTML_SERVER_PORT`), module directory `NESTML_MODULES_PATH`.
+
+| Route | Method | Function |
+|---|---|---|
+| `/` | GET | Versions (NESTML, NEST) |
+| `/generateModels` | POST | Write NESTML scripts → `pynestml.generate_nest_target()` (NESTML → C++ → build) → `nest.Install(module)` |
+| `/getSpecs` | POST | Parse a NESTML script, return parameters and state variables |
+| `/getJSON` | POST | NESTML model as JSON |
+| `/models`, `/modules` | GET | Models and built modules (`.so`) |
+| `/module/<module>/models`, `/module/<module>/installed`, `/module/<module>/model/<name>` | GET | Models, generated C++ files and NESTML source of a module |
+
+**Gaps in the prototype that NEST AI closes:**
+- `nest.Install()` runs in the NESTML Server's *own* Python process, **not** in the NEST Server that runs the simulation. The NEST Server has to load the module itself, via `POST /api/Install {"module_name": …}` with a shared library path (`LD_LIBRARY_PATH`).
+- One global module directory with no sessions, so users can overwrite each other's modules.
+- No OpenAPI description, no authentication, no structured error output (needed so the AI can fix NESTML errors).
+
+**Session design (new work, WP1/WP5):**
+
+```
+Session S (one user or one AI conversation; id shared by nest-mcp, nestml-mcp and NEST Desktop)
+├── NEST Server instance S            (own NEST kernel)
+├── workspace /sessions/S/
+│     ├── models/*.nestml              (sources)
+│     ├── target/*.cpp, *.h            (generated C++)
+│     └── lib/<module_S_hash>.so       (built module)
+└── installed modules: [module_S_hash]  → loaded once into NEST Server S
+```
+
+1. `nestml-mcp.validate_model(source)` → `/getSpecs`: syntax and semantic check, structured errors back to the AI.
+2. `nestml-mcp.compile_model(source)` → `/generateModels` for session S: NESTML → C++ → `.so` in `/sessions/S/lib/`. Module name is unique per session and content hash (e.g. `nestml_<S>_<hash>module`), so there are no collisions.
+3. `install` → NEST Server S: `POST /api/Install {"module_name": "nestml_<S>_<hash>module"}`. The model is now in `GetKernelStatus("node_models")` / `/api/Models`.
+4. `nest-mcp.simulate(...)` uses the new model like a built-in one. NEST Desktop of the same session shows it in the model list and network graph.
+5. **Held for the session:** the module stays loaded in NEST Server S across `ResetKernel` and repeated simulations **[verify module behaviour on ResetKernel in NEST ≥ 3.10]**. Same source → same hash → no recompilation (cache).
+6. **Session end** (logout or timeout): stop NEST Server S, delete `/sessions/S/`. NESTML sources and generated C++ can be exported before that (FAIR, reproducibility).
+
+Why one NEST Server instance per session: NEST cannot unload an installed module, and a module name can be installed only once per kernel. Changing a model therefore means a new module name or a fresh instance. Per-session instances also remove the shared-kernel problem found in NEST Server (§0, "Not available yet"). If the planned NEST plugin system with runtime (re)loading arrives (mentioned in the NEST Desktop draft, WP1), it can replace this workaround.
+
+### MCP client for the NESTML model builder
+
+Besides the general assistant panel, NEST Desktop gets a **dedicated MCP client inside its NESTML model builder** (the NESTML model editor and Single Neuron Workbench). It is a focused AI assistant for one job: **creating and fixing NESTML neuron models**, from a description to a tested model that can be used in a network.
+
+How it works:
+- **Where:** a side panel in the NESTML editor of NEST Desktop, next to the text editor and the visual editor. It is also available as a standalone web component (like the other NEST Desktop components).
+- **Connected servers:** `nestml-mcp` (validate, compile), `nest-mcp` (test simulations in the session's NEST Server), optionally `elephant-mcp` (e.g. firing statistics).
+- **Grounding:** NESTML language docs, the NESTML model library and validated example models (WP4) as MCP resources, plus prompt templates such as "adaptive exponential neuron", "add spike-frequency adaptation", "add a conductance-based synapse".
+- **Context:** the client always sends the current NESTML source, the latest validation errors and the latest test results, so the AI works on the model the user sees.
+
+Build loop:
+
+| Step | Who / what | Tool(s) |
+|---|---|---|
+| 1. Describe | User describes the neuron in words or equations, or picks a base model to modify | — |
+| 2. Draft | AI writes or changes the NESTML code; shown as a **diff** in the editor | `get_model_source`, NESTML resources |
+| 3. Check | NESTML parser validates; structured errors go back to the AI, which fixes them (limited number of rounds) | `nestml-mcp.validate_model` |
+| 4. Confirm | User accepts or rejects the change (nothing compiles without confirmation) | — |
+| 5. Compile | NESTML → C++ → module, installed into the session's NEST Server and held for the session | `nestml-mcp.compile_model` |
+| 6. Test | Standard single-neuron protocols: current steps → membrane trace, f–I curve, response to input spikes; shown in the activity explorer | `nest-mcp.simulate`, `get_activity` |
+| 7. Compare | AI and user compare with the expected behaviour or a reference model (e.g. the built-in `iaf_psc_exp`) | `nest-mcp`, `elephant-mcp` |
+| 8. Use | Model saved to the session's model list and usable in the network graph; NESTML file exported with provenance (prompt, AI model, versions, hash) | `nest-mcp`, export |
+
+**Interface example** (mockup for the proposal: [SVG](ai-apps/nestml-model-builder/nestml_model_builder.svg) · [PDF for LaTeX](ai-apps/nestml-model-builder/nestml_model_builder.pdf) · [PNG](ai-apps/nestml-model-builder/nestml_model_builder.png); generated by [make_nestml_model_builder.py](ai-apps/nestml-model-builder/make_nestml_model_builder.py)):
+
+![NESTML model builder with AI client – example](ai-apps/nestml-model-builder/nestml_model_builder.svg)
+
+The example: the user asks to add spike-frequency adaptation to an exponential integrate-and-fire neuron.
+- **Left:** neuron models of the session (built-in and session models).
+- **Centre:** the NESTML code with the AI change as a diff (green added, red removed). `V_peak` was added after the validation error.
+- **Bottom:** test results. The membrane trace for an 800 pA step shows adaptation (inter-spike interval grows from 23 to 67 ms). The f–I curve compares the new model with the same model without adaptation (28 vs. 83 spikes/s at 1000 pA).
+- **Right:** the MCP client: request, AI answer, tool calls (`validate_model`, `compile_model`, `simulate`), the confirmation step, next actions (add to network graph, export with provenance), and the progress of the 8-step build loop.
+
+The plots are computed with the AdEx equations and parameters shown in the code (Euler, dt = 0.05 ms), not drawn by hand.
+
+Why a dedicated client:
+- **Needs analysis:** the survey asks for an AI assistant for complex (plasticity) models. The interviews name NESTML debugging, uninformative error messages and the need for a fast turnaround.
+- **Focused and testable:** a narrow task with a clear end point (valid, compiled, tested model) is easier to benchmark than a general chat.
+- **Learning:** students see the NESTML code, the errors and the fixes step by step, so the client also teaches the language.
+- **Synapses later:** the same pattern works for a NESTML synapse builder (e.g. an STDP window as the test protocol).
+
+Boundary with the NEST Desktop proposal: the NESTML editor and Single Neuron Workbench themselves are built there. NEST AI adds the **MCP client** inside them and the MCP servers behind it.

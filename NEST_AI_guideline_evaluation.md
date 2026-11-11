@@ -17,7 +17,7 @@ The proposal is **not yet fundable as planned**. Four points carry most of the r
 
 ## Changes since 2026-11-08 (update 2026-11-10)
 
-Since the first version the plan gained OAuth-only backend access (v3.3), the session script with replay validation (v3.4), 12 use cases with READMEs, the Senk-notation tools, a needs analysis v2 (survey N = 15, A1–A9) and questionnaires Q1–Q4. The technical concept is stronger. **The four blockers above are unchanged**, and the proof of concept, the pilot, the legal questions and all commitments are still open.
+Since the first version the plan gained OAuth-only backend access (v3.3), the session script with replay validation (v3.4), 12 use cases with READMEs, the Senk-notation tools, a needs analysis v3 (survey n = 16, A1–A9) and questionnaires Q1–Q4. The technical concept is stronger. **The four blockers above are unchanged**, and the proof of concept, the pilot, the legal questions and all commitments are still open.
 
 New findings:
 
@@ -28,7 +28,7 @@ New findings:
 5. **Beta base (◐).** `nest-server` is 3.0.0rc1; say whether 3.0 final is expected before submission.
 6. **Overlap with the NEST Desktop proposal (✗).** The NESTML editor components and the model builder client (WP3d) are most exposed; D1 must be decided and worded identically in both proposals.
 7. **Use cases can read as research aims (◐).** Engram, DBS twin and HuMAM FC stay demonstrations, not objectives; the DBS twin stays an outlook unless the MDR and legal questions are settled.
-8. **Plan file length (◐).** `NEST_AI_proposal_plan.md` has 528 lines, above the 400-line rule in the user settings. Split §0 (NEST Server, NESTML Server, model builder) into its own file when the plan is next changed.
+8. **Plan file length (✓).** The plan was split in v3.6: `NEST_AI_proposal_plan.md` has 383 lines, the NEST Server, NESTML Server and model builder subsections are in `NEST_AI_servers.md` (179 lines).
 
 Counts corrected: 12 use cases (not 8 figures), 19 risks (not 17).
 
@@ -50,7 +50,7 @@ Counts corrected: 12 use cases (not 8 figures), 19 risks (not 17).
 
 | Requirement | Rating | Evidence in the plan | Gap / action |
 |---|---|---|---|
-| **Needs analysis** (key element) | ◐ (updated 2026-11-10: [needs analysis v2](NEST_AI_needs_analysis.md), survey N = 15; the sample is small and NEST-friendly, and the data weaken the case for hosted access and a provenance viewer) | survey wish for an AI assistant; interviews on NESTML debugging, error messages, Elephant usability; 650+ students in courses | **Highest priority.** Run the AI-specific survey or workshop (plan step 2): which tasks, which AI hosts, acceptance, concerns about AI in research and teaching. Add use frequencies, user numbers and 3–6 letters of support. Use the proof-of-concept pilot (generic LLM vs. LLM + MCP on 5 tasks) as quantitative evidence. |
+| **Needs analysis** (key element) | ◐ (updated 2026-11-11: [needs analysis v3](NEST_AI_needs_analysis.md), survey n = 16; the sample is small and NEST-friendly, and the data weaken the case for hosted access and a provenance viewer) | survey wish for an AI assistant; interviews on NESTML debugging, error messages, Elephant usability; 650+ students in courses | **Highest priority.** Run the AI-specific survey or workshop (plan step 2): which tasks, which AI hosts, acceptance, concerns about AI in research and teaching. Add use frequencies, user numbers and 3–6 letters of support. Use the proof-of-concept pilot (generic LLM vs. LLM + MCP on 5 tasks) as quantitative evidence. |
 | Environment analysis, reuse first, dependencies, why existing solutions don't suffice | ◐ | [NEST_AI_environment_analysis.md](NEST_AI_environment_analysis.md); clear gap (no MCP/AI interface for NEST tools) | 25 [verify] items open; search MCP registries and NEST/CNS abstracts; add demarcation to EBRAINS AI plans (Horizon call HORIZON-INFRA-2026-SERV-01-01) and to NFDI |
 | Reuse before new development | ✅ | nest-server 3.0, NESTML Server, FastMCP, MCP SDKs, EBRAINS IAM, academic LLM services | — |
 | Acceptance by a research community; joint submission of infrastructure and community | ◐ | D5: researchers + infrastructure partner; Rotter lab use case | Decide D5; secure letters from user groups (courses, labs, NRP, HuMAM team) |

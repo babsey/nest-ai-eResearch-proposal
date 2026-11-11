@@ -14,6 +14,7 @@ IDEA: NEST AI infrastructure provides openAPIs that contains mcp servers and mcp
 
 ## Files
 - `NEST_AI_proposal_plan.md` - main plan (architecture, WP0–WP8, milestones, risks); keep it consistent when adding ideas
+- `NEST_AI_servers.md` - §0 details split from the plan: NEST Server API behind `nest-mcp`, NESTML Server, MCP client for the NESTML model builder
 - `NEST_AI_environment_analysis.md` - environment analysis (proposal §1.2); facts marked **[verify]** are unchecked
 - `NEST_AI_needs_analysis.md` (§1.1, requirements A1–A8) · `NEST_AI_questionnaires.md` (Q1–Q4) · `NEST_AI_guideline_evaluation.md` · `NEST_AI_open_tasks.md` (prioritised checklist; update when tasks are done)
 - `usecases/<name>/` - one folder per use case: `README.md` (description, data, provenance, reproduction), data scripts (`*.py` → `.npz`), drawing scripts (`make_*.py` → `.svg`), figure; index in `usecases/README.md`; summary table in the plan (§0 Use cases)
@@ -25,6 +26,8 @@ IDEA: NEST AI infrastructure provides openAPIs that contains mcp servers and mcp
 - Proposal in English, DFG form 53.35 (09/26: §4.1 adds ethics-vote yes/no); Phase 1; write "objectives", never "research questions"
 - Names: "NESTML model builder" (not neuron builder); AI hosts = Claude Code, Claude Desktop, Codex, Jupyter AI, VS Code, others; NEST Desktop assistant panel and model builder appear only as graphics in figures
 - Terminology: "use case" (`usecases/`, `*_usecase.*`, `make_*_usecase.py`), never "example"; apps/UI mockups live in `ai-apps/`. "NEST example", "FAQ examples" mean other things, keep them
+- `nest-mcp` tools: `create_network`, `simulate`, `get_activity` (not `build_network`/`simulate_network`); the proof of concept `../../proof-of-concept/nest-mcp-server` is a separate git repo with finer tools (`create_population`, `connect`, `record_spikes`, `get_spikes`)
+- Workflow figure `figures/nest_ai_mcp_workflow.svg`: three MCP servers, colours purple `nestml-mcp`, orange `nest-mcp` (incl. NEST Desktop tools), green `elephant-mcp`; the AI host box shows the NEST Desktop "student app" graphic
 - `survey/materials/raw/` holds the raw personal survey answers (`results-survey*.xlsx`/`.csv`): gitignored, report only aggregates, ask before reading them
 - Figures: label every plot as real (name NEST/Elephant version) or illustrative/synthetic; never present invented numbers as results
 - Survey charts: one page per question, group colour by `group_of(qid)` (G01 blue, G02 orange, G03 green, G04 violet, G05 magenta), answers sorted by score, table under the chart in the same order, bold only answers > 35 % of respondents (none on the vertical G04Q20, y-max 5), multiple-choice questions say so on the x-axis; rating scales in `RATING_SORTED` (G04Q20) are ordered 1–7 by scale value, not by count
@@ -38,6 +41,8 @@ IDEA: NEST AI infrastructure provides openAPIs that contains mcp servers and mcp
 - After editing a `make_*.py`: regenerate the SVG, then `soffice --headless --convert-to pdf|png` in the figure folder (a hand-edited SVG leaves PDF/PNG stale), `Read` the PNG to check overlap, and `cmp` the figures the edit should not touch. `.venv-nest` has Pillow: crop PNG regions to inspect details
 - Large script edits: `s.replace(old, new)` with `assert s.count(old) == 1` in Python; a mismatch aborts before anything is written
 - `soffice --headless --convert-to png|pdf file.svg` - render figures; LibreOffice uses only the first font-family (put `DejaVu Sans Mono` first), collapses leading spaces (use U+00A0) and renders SVG `<pattern>` fills (e.g. a dot grid) as black: draw explicit shapes on a white `<rect>`
+- Regenerate use-case figures inside their folder: `make_*.py out.svg <npz…>` (args: humam `cc1.0 cc2.5 fc`; jupyter-ai `../mcp-client-chat/nest_ei_network.npz …_g4.npz`; spatial-activity `spatial_waves.npz spatial_frames.png`; multisim, nestml-model-builder none). After a pure text rename, `git diff --stat '*.svg'` should show only the renamed lines
+- `figures/nest_ai_mcp_workflow.svg` has no `make_*.py`: edit the SVG directly, validate with `python3 -c "import xml.dom.minidom as m;m.parse(f)"` (no `xmllint`), then `soffice` to pdf and png in separate commands, not chained after the validator
 - `images/`, `slides/`, `.claude/` are intentionally untracked unless asked; check `materials/*.pdf` for personal survey content before committing
 
 ## Gotchas
@@ -50,7 +55,7 @@ IDEA: NEST AI infrastructure provides openAPIs that contains mcp servers and mcp
 - Use absolute paths or `( cd dir && … )` subshells: a bare `cd usecases` leaks into later Bash calls
 - Some use cases reuse another use case's data (`jupyter-*` and `benchmark` use `../mcp-client-chat/nest_ei_network.py`; `ai-apps/nest-desktop-app` uses `usecases/brunel-publication/brunel_states.npz` and its own `brunel_state_b_ei.npz`); keep those relative links when moving or renaming folders
 - Simulation scripts (NEST runs) are not re-run by the smoke check; only `py_compile` and figure `cmp` are
-- Survey n differs: the LimeSurvey export (`survey/old/Survey_932288_NEST.pdf`, used by the needs analysis) has 15 records, the raw CSV has 16 and its counts differ (e.g. "3-5 years" 6 vs 5); the CSV has no respondent id, so the extra row cannot be identified. Keep reports on n = 15 until the user decides; `results-survey932288_counts.csv` uses n = 16
+- Survey n: reports and the needs analysis (v3) use n = 16 from `results-survey932288_counts.csv`; the old LimeSurvey export (`survey/old/Survey_932288_NEST.pdf`) has 15 records and its numbers differ (e.g. "3-5 years" 5 vs 6); the CSV has no respondent id, so the extra row cannot be identified
 - `GXX` is the question-ID prefix, not the topic: G02Q01 is NESTML experience, G03Q01 is Elephant experience, G04Q20 is the AI-framework interest rating; `GROUP_OF` in `make_survey_categories.py` regroups G03Q01 under G04 (Elephant: analysis), G01Q01/Q19/Q37 under G02 (NEST) and G04Q20 under G05 (AI), so use `group_of(qid)`, never `qid[:3]`
 - GateGuard: a new file's Write needs a Glob/Grep/`find` search in an earlier turn (not the same batch) plus stated facts; even `rm -rf` of a temp dir is blocked, so use `mkdir -p` and overwrite
 - `.~lock.<file>#` next to a data file means LibreOffice has it open

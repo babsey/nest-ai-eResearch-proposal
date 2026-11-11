@@ -8,10 +8,11 @@ Priority: **P1** blocks writing or funding · **P2** needed before submission ·
 
 - Plan with architecture, interface concept (WP0), WP0–WP8, milestones, risks, writing schedule
 - [Environment analysis](NEST_AI_environment_analysis.md) v1
-- [Needs analysis](NEST_AI_needs_analysis.md) v2 with Survey 932288 (N = 15, recomputed from the LimeSurvey export) and requirements A1–A9
+- [Needs analysis](NEST_AI_needs_analysis.md) v3 with Survey 932288 (n = 16, recomputed from `survey/materials/results-survey932288_counts.csv`) and requirements A1–A9
 - [Questionnaires](NEST_AI_questionnaires.md) Q1–Q4
 - [Guideline evaluation](NEST_AI_guideline_evaluation.md)
 - 1 architecture figure in `figures/` (AI host, MCP clients and MCP servers), one AI app in `ai-apps/` (NESTML model builder) and 12 use cases in `usecases/<name>/` (each with README, data script, drawing script, figure): MCP client, Jupyter AI, HuMAM, DBS twin, robotics, structural plasticity, microcircuit, Arbor/TVB, cross-simulator benchmark, Brunel 2000 reproduction, spatial activity (+ GIF), Senk notation; most with real NEST 3.10 / Elephant 1.2.1 data, the others labelled illustrative
+- Plan split under the 400-line limit: [NEST_AI_servers.md](NEST_AI_servers.md) holds the NEST Server, NESTML Server and model builder client subsections
 - Network diagrams in the Senk et al. 2022 notation defined as MCP tools (`render_network_diagram`, `describe_network`)
 
 ## 1 Decisions and agreements (co-applicants)
@@ -31,12 +32,12 @@ Priority: **P1** blocks writing or funding · **P2** needed before submission ·
 
 | ✓ | Task | Prio | Who | Where |
 |---|---|---|---|---|
-| ✓ | Recount the survey: N = 15 per `survey/old/Survey_932288_NEST.pdf`; numbers recomputed in needs analysis v2 | P1 | SSp | needs analysis §6 |
+| ✓ | Recount the survey: n = 16 per `results-survey932288_counts.csv` (v2 used the 15-record export); numbers recomputed in needs analysis v3 | P1 | SSp | needs analysis §6 |
 | ☐ | Confirm whether E2 (12 responses) is a separate earlier wave or part of Survey 932288; correct the same numbers in the NEST Desktop proposal | P1 | SSp | needs analysis §1, §6 |
-| ☐ | Decide on a `profile_simulation` tool (performance profiling wanted by 9 of 15) and re-weigh priorities: network building and parameter exploration before the NESTML builder; hosted gateway and provenance viewer have little stated demand | P2 | all applicants | needs analysis §2.5, §4 |
-| ☐ | Update the untracked slides plan (`slides/…slides_plan.md`) to the new numbers (80 %, 12 of 15, 73 %, 60 %, 40 %) | P3 | SSp | slides |
+| ☐ | Decide on a `profile_simulation` tool (performance profiling wanted by 9 of 16) and re-weigh priorities: network building and parameter exploration before the NESTML builder; hosted gateway and provenance viewer have little stated demand | P2 | all applicants | needs analysis §2.5, §4 |
+| ☐ | Update the untracked slides plan (`slides/…slides_plan.md`) to the v3 numbers (n = 16: 81 %, 13 of 16, 75 %, 56 %, 44 %); the plan already cites n = 16 but marks it "to be confirmed", remove that note | P3 | SSp | slides |
 | ☐ | Fill placeholders in Q1 (server, responsible person, data protection officer, deletion date) and run Q1 (target ≥ 60 responses) | P1 | SSp | questionnaires Q1 |
-| ☐ | **Build a proof of concept**: minimal `nest-mcp`, `nestml-mcp`, `nest-mcp` on NEST Server / NESTML Server, connected to one AI host | P1 | developer | plan step 3 |
+| ☐ | **Build a proof of concept**: minimal `nest-mcp`, connected to one AI host | P1 | developer | plan step 3 |
 | ☐ | **Pilot test** (Q2): generic AI vs. AI + proof of concept on 5 tasks; derive X and Y for the success criteria | P1 | SSp + developer | questionnaires Q2, plan WP6 |
 | ☐ | Interviews on AI concerns (Q3, 4–6) | P2 | SSp | questionnaires Q3 |
 | ☐ | Infrastructure partner questionnaire (Q4) | P2 | lead | questionnaires Q4 |
@@ -59,7 +60,6 @@ Priority: **P1** blocks writing or funding · **P2** needed before submission ·
 | ☐ | Reconcile staff and budget: §6 sums to about 4.4 FTE, D6 says 3–4; JSC leads WP5 but offers only 0.5 RSE or own contribution | P1 | all applicants | plan §6, D6 |
 | ☐ | Reword success criteria: replay share with a target below 100 % and stated tolerance; "no free code execution path, verified by conformance tests" instead of "0 unsandboxed executions" | P2 | SSp | plan WP6 |
 | ☐ | Clarify whether `nest-server` 3.0 final comes before submission (now 3.0.0rc1) | P2 | SSp | plan §7 |
-| ☐ | Split `NEST_AI_proposal_plan.md` (543 lines, limit 400): move §0 server and model-builder subsections to their own file | P3 | SSp | plan |
 | ☐ | Replace the microcircuit re-implementation by the original NEST example code; rerun | P3 | SSp | figures |
 | ☐ | Redraw `figures/nest_ai_mcp_workflow` (no generator script): it still shows two `nest-mcp` boxes and may show the NEST Desktop state API; NEST Desktop's tools are now in `nest-mcp`, so three MCP servers and three backends | P2 | SSp | figures, plan §0 |
 | ☐ | NEST Desktop app figure: E → I row shows indegree 200 while the run, code editor and model tree use 800 (README); decide relabel to 800 or change the model and re-run (200 gave a bursting state, E 173/s) | P2 | SSp | `ai-apps/nest-desktop-app` |
@@ -90,7 +90,7 @@ Priority: **P1** blocks writing or funding · **P2** needed before submission ·
 
 | ✓ | Fix | Prio |
 |---|---|---|
-| ☐ | Replace the survey numbers by those of needs analysis v2 (N = 15; "13 of 16" and the n = 16 percentages do not match the export) | P1 |
+| ☐ | Replace the survey numbers by those of needs analysis v3 (n = 16; same base as the "13 of 16" figures) | P1 |
 | ☐ | State the base (n) of each percentage list | P2 |
 | ☐ | Delete duplicated paragraphs (experimental biologists/teachers; first online survey) | P2 |
 | ☐ | Typo "enngage"; soften "decisively confirm" | P3 |
