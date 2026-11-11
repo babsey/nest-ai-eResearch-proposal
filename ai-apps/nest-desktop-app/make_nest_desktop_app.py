@@ -30,12 +30,12 @@ def ln(x1, y1, x2, y2, col="#9ca3af", sw=1, extra=""):
 def btn(x, y, w, h, lab, col, size=11):
     rc(x, y, w, h, "#ffffff", col, 5, 1.1); tx(x+w/2, y+h/2+4, lab, size, col, "bold", "middle")
 
-Wd, Ht = 1400, 660
+Wd, Ht = 1400, 638
 o.append(f'<svg xmlns="http://www.w3.org/2000/svg" width="{Wd}" height="{Ht}" viewBox="0 0 {Wd} {Ht}" font-family="Helvetica, Arial, sans-serif">')
 o.append('<defs>' + ''.join(f'<marker id="{k}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="{c}"/></marker>'
          for k, c in [("g", "#6b7280"), ("b", "#1d4ed8"), ("r", "#dc2626"), ("y", "#b45309")]) + '</defs>')
 rc(0, 0, Wd, Ht, "#ffffff")
-rc(20, 20, 1360, 620, "#ffffff", "#9ca3af", 10, 1.5)
+rc(20, 20, 1360, 598, "#ffffff", "#9ca3af", 10, 1.5)
 rc(20, 20, 1360, 38, "#f3f4f6", "#9ca3af", 10, 1.5); rc(21, 45, 1358, 13, "#f3f4f6")
 for i, c in enumerate(["#f87171", "#fbbf24", "#34d399"]):
     o.append(f'<circle cx="{42+i*18}" cy="39" r="6" fill="{c}"/>')
@@ -44,22 +44,10 @@ tx(1360, 44, ("session data and user interface illustrative" if tab == "session"
 rc(21, 58, 1358, 30, "#fafafa")
 for i, m in enumerate(["File", "Edit", "Session", "Help"]):
     tx(40+i*72, 78, m, 12, "#374151")
-for i, (b, col) in enumerate([("Build", "#1d4ed8"), ("Simulate", "#1d4ed8"), ("Export script", "#c2410c")]):
-    if tab != "session":
-        btn(380+i*130, 64, 118, 22, b, col)
 
 # session toolbar to the right of the menu bar: current session and actions
-o.append('<circle cx="922" cy="75" r="5" fill="#16a34a"/>')
-tx(934, 79, "brunel-2000", 12, "#111", "bold"); tx(1024, 79, "▾", 11, "#6b7280")
-for bx, bw, lab, col in [(1080, 48, "New", "#1d4ed8"), (1138, 54, "Save", "#1d4ed8"), (1202, 96, "Open saved…", "#1d4ed8"), (1308, 60, "Finish", "#dc2626")]:
-    btn(bx, 64, bw, 22, lab, col)
-# status row (session manager: one NEST Server instance per session)
-rc(21, 88, 1358, 38, "#f8fafc"); ln(21, 126, 1379, 126, "#e5e7eb")
-o.append('<circle cx="46" cy="107" r="5" fill="#16a34a"/>')
-tx(58, 112, "brunel-2000 is running since 14:02 · pauses after 30 min without activity", 11, "#6b7280")
-tx(1360, 112, "signed in with EBRAINS", 11, "#6b7280", anchor="end")
-
-o.append('<g transform="translate(0,38)">')
+btn(1268, 64, 100, 22, "Simulate", "#1d4ed8")
+o.append('<g transform="translate(0,0)">')
 # left: model tree, sessions, simulation
 if tab != "session":
     rc(20, 88, 230, 500, "#f9fafb"); ln(250, 88, 250, 588)
@@ -326,8 +314,17 @@ if tab == "code":
         o.append(f'<text x="{ex+50}" y="{y}" font-size="10" font-family="{MONO}" xml:space="preserve">{spans}</text>')
     rc(ex+50+len(code[AL])*6.02, ey+6+AL*lh+1, 1.5, lh-2, "#111")      # cursor
     tx(px0+16, 553, f"Python · Ln {AL+1}, Col {len(code[AL])+1} · only allowed PyNEST calls, checked by nest-mcp", 10.5, "#6b7280")
-    btn(px0+16, 559, 110, 25, "Run script", "#1d4ed8", 12); btn(px0+136, 559, 90, 25, "Revert", "#374151", 12)
+    btn(px0+16, 559, 130, 25, "Download script", "#1d4ed8", 12); btn(px0+156, 559, 90, 25, "Revert", "#374151", 12)
 o.append("</g>")
+# bottom status bar: login, backends, session
+rc(21, 588, 1358, 29, "#f3f4f6", "none", 9); rc(21, 588, 1358, 12, "#f3f4f6"); ln(21, 588, 1379, 588, "#e5e7eb")
+G = "#16a34a"
+o.append(f'<circle cx="45" cy="603" r="5" fill="{G}"/>'); tx(56, 607, "Login:", 11, "#111", "bold"); tx(100, 607, "signed in with EBRAINS", 11, "#6b7280")
+o.append(f'<circle cx="262" cy="603" r="5" fill="{G}"/>'); tx(273, 607, "Backends:", 11, "#111", "bold"); tx(336, 607, f"nest-mcp connected · NEST Server ready ({ver})", 11, "#6b7280")
+# session: dropdown with the current session, state and idle rule (session manager: one NEST Server instance per session)
+o.append(f'<circle cx="640" cy="603" r="5" fill="{G}"/>'); tx(651, 607, "Session:", 11, "#111", "bold")
+tx(700, 607, "brunel-2000", 12, "#111", "bold"); tx(776, 607, "▾", 11, "#6b7280")
+tx(796, 607, "running since 14:02 · pauses after 30 min without activity", 11, "#6b7280")
 o.append("</svg>")
 open(out, "w", encoding="utf-8").write("\n".join(o))
 print("written", out, f"tab={tab} rateE={rateE:.1f} rateI={rateI:.1f}")
