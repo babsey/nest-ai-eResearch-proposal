@@ -1,7 +1,7 @@
 # NEST AI Infrastructure
 
-- **Call for research and technology:** `DFG_e-Research-Technologien_Call.md`
-- **Guidelines and supplementary information:** `DFG_12-19_eResearch_guidelines.md`
+- **Call for research and technology:** `calls/DFG_e-Research-Technologien_Call.md`
+- **Guidelines and supplementary information:** `calls/DFG_12-19_eResearch_guidelines.md`
 
 Write a proposal about NEST AI infrastructure containing these elements:
 
@@ -35,6 +35,7 @@ IDEA: NEST AI infrastructure provides openAPIs that contains mcp servers and mcp
 ## Environment
 - `uv venv .venv-nest --python 3.12 && uv pip install --python .venv-nest/bin/python nest-simulator==3.10.0 elephant==1.2.1 matplotlib` - NEST/Elephant env (gitignored)
 - `.venv-nest/bin/python -m py_compile ai-apps/*/*.py usecases/*/*.py` - smoke check before commits (no test suite exists)
+- Commit routine: run the smoke check, then `git add` files by name (never `-A`; leave `slides/` and `survey/materials/raw/` out), commit with a message that says the smoke check passed and that no test suite exists
 - New use case: create `usecases/<name>/` with README and add a row to the plan's Use cases table; scripts take paths as arguments, run them inside the folder
 - After moving/renaming a folder or file: `grep -rn "<old>"`, then fix `NEST_AI_*.md` links, README back-links (`../../NEST_AI_proposal_plan.md#use-cases` / `#ai-apps`), `slides/*_plan.md`, the smoke-check line above, and the use-case counts in `NEST_AI_open_tasks.md` and `NEST_AI_guideline_evaluation.md`; check every relative `](path)` resolves
 - Regenerate a figure into `$(mktemp -d)` with its `make_*.py` and `cmp` against the committed SVG to check reproducibility
@@ -56,7 +57,9 @@ IDEA: NEST AI infrastructure provides openAPIs that contains mcp servers and mcp
 - Some use cases reuse another use case's data (`jupyter-*` and `benchmark` use `../mcp-client-chat/nest_ei_network.py`; `ai-apps/nest-desktop-app` uses `usecases/brunel-publication/brunel_states.npz` and its own `brunel_state_b_ei.npz`); keep those relative links when moving or renaming folders
 - Simulation scripts (NEST runs) are not re-run by the smoke check; only `py_compile` and figure `cmp` are
 - Survey n: reports and the needs analysis (v3) use n = 16 from `results-survey932288_counts.csv`; the old LimeSurvey export (`survey/old/Survey_932288_NEST.pdf`) has 15 records and its numbers differ (e.g. "3-5 years" 5 vs 6); the CSV has no respondent id, so the extra row cannot be identified
+- Survey numbers live in `NEST_AI_needs_analysis.md` and are mirrored in the plan's "Needs analysis" row, `NEST_AI_open_tasks.md`, `NEST_AI_guideline_evaluation.md` and `slides/*_plan.md`: after a recount update all of them, then `grep -rnE "n = 15|of 15"` outside `survey/old/` and `.claude/`
+- Counts CSV bases: `N/A` and `(no answer / not displayed)` rows are not respondents (G05Q47 13 answered, G03Q39 and G03Q40 14); give both "of all 16" and "of those who answered"; free text appears only as "non-empty", so paraphrased quotes cannot be re-checked without the raw CSV (ask first)
 - `GXX` is the question-ID prefix, not the topic: G02Q01 is NESTML experience, G03Q01 is Elephant experience, G04Q20 is the AI-framework interest rating; `GROUP_OF` in `make_survey_categories.py` regroups G03Q01 under G04 (Elephant: analysis), G01Q01/Q19/Q37 under G02 (NEST) and G04Q20 under G05 (AI), so use `group_of(qid)`, never `qid[:3]`
-- GateGuard: a new file's Write needs a Glob/Grep/`find` search in an earlier turn (not the same batch) plus stated facts; even `rm -rf` of a temp dir is blocked, so use `mkdir -p` and overwrite
+- GateGuard: a new file's Write needs a Glob/Grep/`find` search in an earlier turn (not the same batch) plus stated facts; the same applies to a full `Write` over an existing file (state the 4 facts: superseded doc, referenced from, why not edit, verbatim instruction); write the facts as plain text in a message, then retry the call in the next one; even `rm -rf` of a temp dir is blocked, so use `mkdir -p` and overwrite
 - `.~lock.<file>#` next to a data file means LibreOffice has it open
 - Regenerating survey figures rewrites every SVG/PNG with byte noise (content identical): commit only the figures whose question changed. `.gitignore` currently has no `survey/materials/raw/` rule, so raw answers show as untracked: stage by name, never `git add -A` or `git add survey`
