@@ -13,7 +13,6 @@ import csv
 import re
 import sys
 from collections import Counter
-from pathlib import Path
 
 import make_survey_categories as sc  # parses the md (answer options per question)
 

@@ -13,11 +13,11 @@ import numpy as np
 import pandas as pd
 
 sys.path.append('./src/')
-from network import networkDictFromDump                          # noqa: E402
-from simulation import simulationDictFromDump                    # noqa: E402
-from analysis import Analysis                                    # noqa: E402
-from default_ana_params import params as ana_params              # noqa: E402
-from helpers.resting_state_networks import left_ordering         # noqa: E402
+from analysis import Analysis
+from default_ana_params import params as ana_params
+from helpers.resting_state_networks import left_ordering
+from network import networkDictFromDump
+from simulation import simulationDictFromDump
 
 out = sys.argv[1]
 ordering = list(left_ordering.keys())
@@ -26,14 +26,14 @@ clusters = [left_ordering[a] for a in ordering]
 # Experimental FC, as in Analysis.plot_functional_connectivity (left hemisphere)
 data_dir = 'experimental_data/senden/rsData_7T_DKparcel/'
 roi = pd.read_csv(os.path.join(data_dir, 'ROIs.txt'), header=None, names=['roi'], dtype=str).squeeze()
-roi = roi.apply(lambda x: x.split('-')[-1]).drop(range(0, 14)).drop(range(82, 85))
+roi = roi.apply(lambda x: x.split('-')[-1]).drop(range(14)).drop(range(82, 85))
 BOLD = np.load(os.path.join(data_dir, 'rsDATA_7T_DKparcel.npy'))[:, 14:82, :]
 areas_exp = roi.values[:34]
 exp_fc = sum(pd.DataFrame(BOLD[:, 0:34, p], columns=areas_exp).corr() for p in range(BOLD.shape[2])) / BOLD.shape[2]
 exp_fc = exp_fc.loc[ordering, ordering].values
 
 iu = np.triu_indices(34, 1)
-res = dict(ordering=np.array(ordering), clusters=np.array(clusters), exp_fc=exp_fc, n_subjects=BOLD.shape[2])
+res = {'ordering': np.array(ordering), 'clusters': np.array(clusters), 'exp_fc': exp_fc, 'n_subjects': BOLD.shape[2]}
 for cc in ('1.0', '2.5'):
     sim_folder = os.path.dirname(glob.glob(f'out/downscaled0.004_cc{cc}/*/*/spikes.pkl')[0])
     net_folder = os.path.dirname(sim_folder)

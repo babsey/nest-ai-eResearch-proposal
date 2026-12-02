@@ -4,13 +4,14 @@ analysed with Elephant. Writes the data for the NEST AI chat mockup.
 Usage: python nest_ei_network.py <out.npz> [g]
 """
 import sys
-import numpy as np
-import nest
+
 import neo
+import nest
+import numpy as np
 import quantities as pq
 from elephant.conversion import BinnedSpikeTrain
 from elephant.spike_train_correlation import correlation_coefficient
-from elephant.statistics import isi, cv
+from elephant.statistics import cv, isi
 
 out = sys.argv[1]
 NE, NI = 400, 100
@@ -21,7 +22,7 @@ T, t_start, bin_ms = 5000.0, 200.0, 10.0
 
 nest.ResetKernel()
 nest.set(resolution=0.1, rng_seed=1, print_time=False)
-params = dict(C_m=1.0, tau_m=tau_m, t_ref=t_ref, E_L=0.0, V_reset=V_reset, V_th=theta, V_m=0.0)
+params = {"C_m": 1.0, "tau_m": tau_m, "t_ref": t_ref, "E_L": 0.0, "V_reset": V_reset, "V_th": theta, "V_m": 0.0}
 E = nest.Create("iaf_psc_delta", NE, params=params)
 I = nest.Create("iaf_psc_delta", NI, params=params)
 nest.SetStatus(E + I, "V_m", np.random.default_rng(1).uniform(0, theta, NE + NI).tolist())

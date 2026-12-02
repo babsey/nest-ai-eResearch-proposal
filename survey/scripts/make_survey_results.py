@@ -27,7 +27,7 @@ plt.rcParams.update({
 
 # (label, count) in questionnaire order
 PAIN = [
-    ("Edit–compile–test loops", 7),
+    ("Edit-compile-test loops", 7),
     ("Installation / dependencies", 6),
     ("Disconnected workflows", 2),
     ("Cryptic error messages", 4),

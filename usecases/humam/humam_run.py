@@ -13,15 +13,15 @@ import time
 import numpy as np
 
 sys.path.append('./src/')
-from default_net_params import params as net_params            # noqa: E402
-from data_preprocessing.cytoarchitecture import NeuronNumbers   # noqa: E402
-from data_preprocessing.connectivity import SynapseNumbers      # noqa: E402
-from network import Network, networkDictFromDump                 # noqa: E402
-from default_sim_params import params as sim_params             # noqa: E402
-from simulation import Simulation, simulationDictFromDump       # noqa: E402
-from analysis import Analysis                                   # noqa: E402
-from default_ana_params import params as ana_params             # noqa: E402
-import nest                                                     # noqa: E402
+import nest
+from analysis import Analysis
+from data_preprocessing.connectivity import SynapseNumbers
+from data_preprocessing.cytoarchitecture import NeuronNumbers
+from default_ana_params import params as ana_params
+from default_net_params import params as net_params
+from default_sim_params import params as sim_params
+from network import Network, networkDictFromDump
+from simulation import Simulation, simulationDictFromDump
 
 out = sys.argv[1]
 cc = float(sys.argv[2]) if len(sys.argv) > 2 else 1.0

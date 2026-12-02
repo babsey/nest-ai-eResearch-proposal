@@ -2,8 +2,12 @@
 Data: microcircuit.npz from microcircuit_nest.py (down-scaled NEST simulation).
 Usage: python make_microcircuit_usecase.py out.svg microcircuit.npz
 """
-import sys, html, math
+import html
+import math
+import sys
+
 import numpy as np
+
 out, D = sys.argv[1], np.load(sys.argv[2])
 pops = [str(p) for p in D["pops"]]; N, Nf, P = D["N"], D["N_full"], D["P"]
 rates, ref, cv = D["rates"], D["full_rates"], D["cv"]
@@ -139,9 +143,9 @@ ay = cy + ch + 16
 rc(40, ay, 1000, 132, "#f9fafb", "#e5e7eb", 12, 1)
 lo_ = (rates / ref).min(); hi_ = (rates / ref).max()
 lines = [f"I loaded the cortical microcircuit (4 layers, 8 populations) and ran it with {int(D['N_sc']*100)} % of the neurons and in-degrees,",
-         f"compensating the missing input with DC currents. All layers fire asynchronously and irregularly (CV {np.nanmin(cv):.2f}–{np.nanmax(cv):.2f}).",
+         f"compensating the missing input with DC currents. All layers fire asynchronously and irregularly (CV {np.nanmin(cv):.2f}-{np.nanmax(cv):.2f}).",
          f"The rate pattern matches the full-scale model: L2/3E is the quietest ({rates[0]:.1f}/s), L5 the most active ({rates[4]:.1f}/{rates[5]:.1f}/s).",
-         f"Rates are {int(round((1-hi_)*100))}–{int(round((1-lo_)*100))} % below the full-scale reference, so I queued the full-scale run on HPC for a precise comparison.",
+         f"Rates are {round((1-hi_)*100)}-{round((1-lo_)*100)} % below the full-scale reference, so I queued the full-scale run on HPC for a precise comparison.",
          "Shall I add a thalamic input pulse and show how activity spreads through the layers?"]
 for i, s in enumerate(lines): tx(58, ay+26+i*20, s, 12.5, "#1f2937")
 rc(1056, ay, 304, 40, "#ffffff", "#c2410c", 8, 1.2); tx(1208, ay+25, "Show simulation script", 12, "#c2410c", "bold", "middle")
@@ -150,4 +154,5 @@ rc(1056, ay+92, 304, 40, "#ffffff", "#15803d", 8, 1.2); tx(1208, ay+117, "Export
 rc(40, 932, 1320, 44, "#ffffff", "#d1d5db", 10, 1.2); tx(58, 959, "Reply…", 12.5, "#9ca3af")
 tx(1360, 1003, f"Data: {D['versions']} · after Potjans & Diesmann (2014) Cereb Cortex 24:785 · HPC job status illustrative", 10, "#9ca3af", anchor="end")
 o.append("</svg>")
-open(out, "w", encoding="utf-8").write("\n".join(o)); print("ok", rows.sum(), lo_, hi_)
+with open(out, "w", encoding="utf-8") as f:
+    f.write("\n".join(o)); print("ok", rows.sum(), lo_, hi_)

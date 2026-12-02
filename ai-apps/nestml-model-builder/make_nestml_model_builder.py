@@ -1,8 +1,11 @@
-import math, html, sys
+import html
+import math
+import sys
+
 out = sys.argv[1]
 
 # ---------- AdEx simulation ----------
-P = dict(C=281.0, gL=30.0, EL=-70.6, DT=2.0, VT=-50.4, a=4.0, b=80.5, tw=144.0, Vpeak=0.0, Vr=-70.6)
+P = {'C': 281.0, 'gL': 30.0, 'EL': -70.6, 'DT': 2.0, 'VT': -50.4, 'a': 4.0, 'b': 80.5, 'tw': 144.0, 'Vpeak': 0.0, 'Vr': -70.6}
 def sim(I_of_t, T, a, b, dt=0.05):
     V, w = P['EL'], 0.0
     ts, Vs, spikes = [], [], []
@@ -212,8 +215,8 @@ r(cx+152, y+24, 60, 16, "#ffffff", "#9ca3af", 4); t(cx+182, y+36, "Reject", 10.5
 t(cx+404, y+36, "accepted ✓", 10.5, "#15803d", "bold", "end")
 y += 54
 y = tool(y, "◆", "compile_model", "NESTML → C++ → module, installed in session NEST Server", "#6d28d9", "#f5f3ff")
-y = tool(y, "▸", "simulate", "step 800 pA, 0.5 s · f–I sweep 0–1000 pA", "#1d4ed8", "#eff6ff")
-y = bubble(y, [f"Firing adapts: the inter-spike interval grows", f"from {isis[0]} ms to {isis[-1]} ms. At 1000 pA the rate is",
+y = tool(y, "▸", "simulate", "step 800 pA, 0.5 s · f-I sweep 0-1000 pA", "#1d4ed8", "#eff6ff")
+y = bubble(y, ["Firing adapts: the inter-spike interval grows", f"from {isis[0]} ms to {isis[-1]} ms. At 1000 pA the rate is",
                f"{fa[-1]:.0f} spikes/s instead of {fn[-1]:.0f} without adaptation.", "Use the model in your network?"])
 r(cx+14, y, 190, 28, "#ffffff", "#7c3aed", 6, 1.2); t(cx+109, y+18, "Add to network graph", 11.5, "#5b21b6", "bold", "middle")
 r(cx+212, y, 204, 28, "#ffffff", "#7c3aed", 6, 1.2); t(cx+314, y+18, "Export NESTML + provenance", 11.5, "#5b21b6", "bold", "middle")
@@ -236,5 +239,6 @@ t(cx+28, 839, "Ask the model builder…", 12, "#9ca3af")
 t(cx+402, 839, "LLM: open model (KISSKI)", 10.5, "#6b7280", anchor="end")
 
 o.append('</svg>')
-open(out, "w", encoding="utf-8").write("\n".join(o))
+with open(out, "w", encoding="utf-8") as f:
+    f.write("\n".join(o))
 print("ISIs", isis[:3], isis[-3:], "fa", fa, "fn", fn, "chat end y", y)

@@ -2,8 +2,12 @@
 Data: spatial_waves.npz from spatial_waves.py (real NEST simulation); frame strip from
 make_spatial_frames.py. Usage: python make_spatial_usecase.py out.svg spatial_waves.npz spatial_frames.png
 """
-import sys, html, base64, math
+import base64
+import html
+import sys
+
 import numpy as np
+
 out, D, png = sys.argv[1], np.load(sys.argv[2]), sys.argv[3]
 t, x, y = D["t"], D["x"], D["y"]
 o = []; E = html.escape
@@ -127,7 +131,7 @@ tx(gx0-6, dy0+8, "0.7", 10, "#6b7280", anchor="end"); tx(gx0-6, dy1, "0", 10, "#
 tx(gx0-34, (dy0+dy1)/2, "distance from stimulus", 10, "#374151", anchor="middle", rot=-90)
 early = r[(t >= 120) & (t < 140)].mean(); late = r[(t >= 250) & (t < 300)].mean()
 tx(x3+24, cy+470, f"mean distance of active neurons: {early:.2f} (120–140 ms)", 10.5, "#374151")
-tx(x3+24, cy+486, f"→ {late:.2f} (250–300 ms): activity leaves the stimulus site", 10.5, "#374151")
+tx(x3+24, cy+486, f"→ {late:.2f} (250-300 ms): activity leaves the stimulus site", 10.5, "#374151")
 rc(x3+14, cy+ch-48, w3-28, 34, "#f0fdf4", "#bbf7d0", 6, 1)
 tx(x3+26, cy+ch-27, "Spikes with positions → space-time analysis", 11, "#14532d", "bold")
 
@@ -145,4 +149,5 @@ rc(1056, ay+92, 304, 40, "#ffffff", "#15803d", 8, 1.2); tx(1208, ay+117, "Export
 rc(40, 932, 1320, 44, "#ffffff", "#d1d5db", 10, 1.2); tx(58, 959, "Reply…", 12.5, "#9ca3af")
 tx(1360, 1003, f"Data: {D['versions']} spatial module (real) · animation: spatial_activity.gif", 10, "#9ca3af", anchor="end")
 o.append("</svg>")
-open(out, "w", encoding="utf-8").write("\n".join(o)); print("ok", round(early, 3), round(late, 3))
+with open(out, "w", encoding="utf-8") as f:
+    f.write("\n".join(o)); print("ok", round(early, 3), round(late, 3))

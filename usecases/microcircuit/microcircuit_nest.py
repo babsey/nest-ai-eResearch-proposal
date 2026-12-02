@@ -2,9 +2,12 @@
 from the published parameters and simulated with NEST, down-scaled with DC compensation
 (as in the NEST example). Usage: python microcircuit_nest.py out.npz [N_scaling] [K_scaling] [T_ms]
 """
-import sys, time
-import numpy as np
+import sys
+import time
+
 import nest
+import numpy as np
+
 out = sys.argv[1]
 N_sc = float(sys.argv[2]) if len(sys.argv) > 2 else 0.1
 K_sc = float(sys.argv[3]) if len(sys.argv) > 3 else 0.1
@@ -23,7 +26,7 @@ K_ext = np.array([1600, 1500, 2100, 1900, 2000, 1900, 2900, 2100])
 bg_rate, g, PSP_e = 8.0, -4.0, 0.15
 # approximate full-scale rates used for DC compensation (from the NEST microcircuit example) [verify]
 full_rates = np.array([0.943, 3.026, 4.368, 5.882, 7.733, 8.664, 1.096, 7.851])
-neuron = dict(C_m=250.0, tau_m=10.0, tau_syn_ex=0.5, tau_syn_in=0.5, t_ref=2.0, E_L=-65.0, V_th=-50.0, V_reset=-65.0)
+neuron = {"C_m": 250.0, "tau_m": 10.0, "tau_syn_ex": 0.5, "tau_syn_in": 0.5, "t_ref": 2.0, "E_L": -65.0, "V_th": -50.0, "V_reset": -65.0}
 # PSC amplitude for a 0.15 mV PSP (iaf_psc_exp)
 tm, ts, C = neuron["tau_m"], neuron["tau_syn_ex"], neuron["C_m"]
 sub = 1 / (ts / tm) ; tmax = np.log(tm / ts) / (1 / ts - 1 / tm)
@@ -50,7 +53,7 @@ for i in range(8):
 t0 = time.time()
 for i in range(8):            # target
     for j in range(8):        # source
-        n_syn = int(round(K[i, j] * N[i]))
+        n_syn = round(K[i, j] * N[i])
         if n_syn == 0: continue
         w = Wsc[i, j]; d = 1.5 if j % 2 == 0 else 0.75
         wspec = nest.math.redraw(nest.random.normal(w, abs(w) * 0.1), min=0.0 if w > 0 else -np.inf, max=np.inf if w > 0 else 0.0)

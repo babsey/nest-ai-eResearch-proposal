@@ -4,14 +4,16 @@ delays; a local stimulus at the centre triggers a travelling wave.
 Usage: python spatial_waves.py spatial_waves.npz
 """
 import sys
-import numpy as np
+
 import nest
+import numpy as np
+
 nest.set_verbosity("M_ERROR")
 out = sys.argv[1]
 nE, nI = 60, 30
 T = 400.0
 nest.ResetKernel(); nest.set(resolution=0.1, rng_seed=5, local_num_threads=4, print_time=False)
-p = dict(C_m=1.0, tau_m=20.0, t_ref=2.0, E_L=0.0, V_reset=10.0, V_th=20.0)
+p = {"C_m": 1.0, "tau_m": 20.0, "t_ref": 2.0, "E_L": 0.0, "V_reset": 10.0, "V_th": 20.0}
 E = nest.Create("iaf_psc_delta", params=p, positions=nest.spatial.grid(shape=[nE, nE], extent=[1.0, 1.0], edge_wrap=True))
 I = nest.Create("iaf_psc_delta", params=p, positions=nest.spatial.grid(shape=[nI, nI], extent=[1.0, 1.0], edge_wrap=True))
 E.V_m = nest.random.uniform(0.0, 20.0); I.V_m = nest.random.uniform(0.0, 20.0)

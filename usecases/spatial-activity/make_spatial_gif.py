@@ -1,11 +1,14 @@
 """Animated GIF of spatial spike activity from spatial_waves.npz (NEST).
 Usage: python make_spatial_gif.py spatial_waves.npz spatial_activity.gif"""
 import sys
-import numpy as np
+
 import matplotlib
+import numpy as np
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.animation import FuncAnimation, PillowWriter
+
 D = np.load(sys.argv[1]); out = sys.argv[2]
 t, x, y = D["t"], D["x"], D["y"]
 n = int(D["nE"]); dt, tau = 4.0, 8.0

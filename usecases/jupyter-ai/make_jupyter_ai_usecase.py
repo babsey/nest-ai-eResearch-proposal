@@ -3,12 +3,15 @@ Data: nest_ei_network.npz (g = 8) and nest_ei_network_g4.npz (g = 4), both
 from nest_ei_network.py (NEST simulation, Elephant analysis).
 Usage: python make_jupyter_ai_usecase.py out.svg nest_ei_network.npz nest_ei_network_g4.npz
 """
-import sys, html
+import html
+import sys
+
 import numpy as np
+
 out = sys.argv[1]
 D = {8: np.load(sys.argv[2]), 4: np.load(sys.argv[3])}
 versions = str(D[8]["versions"])
-st = {g: dict(rE=float(d["rE"]), rI=float(d["rI"]), cv=float(d["cv"]), cc=float(d["ccEE"].mean()), sd=float(d["ccEE"].std())) for g, d in D.items()}
+st = {g: {"rE": float(d["rE"]), "rI": float(d["rI"]), "cv": float(d["cv"]), "cc": float(d["ccEE"].mean()), "sd": float(d["ccEE"].std())} for g, d in D.items()}
 
 o = []; E = html.escape
 MONO = "DejaVu Sans Mono, Menlo, monospace"
@@ -90,7 +93,7 @@ y = cell(y, "[4]:", [
     "    summary(g, trains, C)          # rates, CV, mean correlation",
 ], ai=True)
 # output table
-tx(nx0+56, y+14, "g      rate E (1/s)   rate I (1/s)   CV(ISI)   mean corr. (E–E)", 11.2, "#374151", fam=MONO)
+tx(nx0+56, y+14, "g      rate E (1/s)   rate I (1/s)   CV(ISI)   mean corr. (E-E)", 11.2, "#374151", fam=MONO)
 for i, g in enumerate((8, 4)):
     s = st[g]
     tx(nx0+56, y+32+i*17, f"{g:<6.1f} {s['rE']:>10.1f}   {s['rI']:>12.1f}   {s['cv']:>7.2f}   {s['cc']:>8.3f} ± {s['sd']:.3f}", 11.2, "#111", fam=MONO)
@@ -100,7 +103,7 @@ y = cell(y, "[5]:", ["plot_comparison(results)   # rasters and correlation histo
 # ---------- output plots ----------
 py0 = y + 4
 def raster(x0, x1, y0, y1, d, g, col):
-    t, n = d["t"], d["n"].astype(int); NE = int(d["NE"])
+    t, n = d["t"], d["n"].astype(int)
     rows = list(range(60)); T = 500.0
     rh = (y1-y0)/len(rows)
     for r_i, nid in enumerate(rows):
@@ -168,12 +171,12 @@ y = tool(y, "elephant-mcp.correlation_coefficient", "BinnedSpikeTrain, 10 ms · 
 y = tool(y, "nest-mcp.export_script", "→ ei_network_session.py (PyNEST)", "#c2410c", "#fff7ed")
 s8, s4 = st[8], st[4]
 y = bubble(y, ["Done. I exported the session as a PyNEST script",
-               "and added cells [3]–[5] to your notebook.",
+               "and added cells [3]-[5] to your notebook.",
                "",
-               f"With weaker inhibition (g = 4) the network fires",
+               "With weaker inhibition (g = 4) the network fires",
                f"faster ({s4['rE']:.0f} vs. {s8['rE']:.0f} spikes/s), more regularly",
                f"(CV {s4['cv']:.2f} vs. {s8['cv']:.2f}) and more synchronously:",
-               f"the mean pairwise correlation rises from",
+               "the mean pairwise correlation rises from",
                f"{s8['cc']:.3f} to {s4['cc']:.3f}.",
                "",
                "Shall I scan g from 3 to 8 and plot the", "correlation as a function of g?"])
@@ -185,5 +188,6 @@ tx(cx+28, 877, "Ask Jupyter AI…", 12, "#9ca3af")
 tx(cx+cw-28, 877, "model: open model (KISSKI)", 10.5, "#6b7280", anchor="end")
 tx(1360, 933, f"Data: {versions} · seed 1", 10, "#9ca3af", anchor="end")
 o.append("</svg>")
-open(out, "w", encoding="utf-8").write("\n".join(o))
+with open(out, "w", encoding="utf-8") as f:
+    f.write("\n".join(o))
 print({g: {k: round(v, 3) for k, v in s.items()} for g, s in st.items()}, "chat end", y, "nb end", y)

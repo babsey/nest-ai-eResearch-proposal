@@ -3,8 +3,12 @@ Data: down-scaled HuMAM (scaling 0.004) simulated with NEST (humam_run.py) and i
 functional connectivity vs. resting-state fMRI (humam_fc.py, HuMAM's own methods).
 Usage: python make_humam_usecase.py out.svg humam_data_cc1.0.npz humam_data_cc2.5.npz humam_fc.npz
 """
-import sys, html, math
+import html
+import math
+import sys
+
 import numpy as np
+
 out = sys.argv[1]
 D1, D25, F = np.load(sys.argv[2]), np.load(sys.argv[3]), np.load(sys.argv[4])
 areas = [str(a) for a in D25["areas"]]
@@ -179,5 +183,6 @@ rc(1056, ay+92, 304, 40, "#ffffff", "#15803d", 8, 1.2); tx(1208, ay+117, "Export
 rc(40, 932, 1320, 44, "#ffffff", "#d1d5db", 10, 1.2); tx(58, 959, "Reply…", 12.5, "#9ca3af")
 tx(1360, 1003, f"Data: {versions} · scaling 0.004 · seed 2903 · fMRI: HuMAM experimental_data (7T, DK) · HPC job status illustrative", 10, "#9ca3af", anchor="end")
 o.append("</svg>")
-open(out, "w", encoding="utf-8").write("\n".join(o))
+with open(out, "w", encoding="utf-8") as f:
+    f.write("\n".join(o))
 print(f"r1={r1:.3f} r25={r25:.3f} rate1={rate1:.1f} rate25={rate25:.1f}")

@@ -6,9 +6,12 @@ neurons rewire preferentially among themselves.
 Simplified re-implementation with NEST structural plasticity (MSP), not the original code.
 Usage: python sp_engram.py out.npz [t_grow t_stim t_relax]  (seconds)
 """
-import sys, time
-import numpy as np
+import sys
+import time
+
 import nest
+import numpy as np
+
 out = sys.argv[1]
 t_grow, t_stim, t_relax = (float(x) for x in (sys.argv[2:5] if len(sys.argv) > 4 else (150, 50, 150)))
 NE, NI, NS = 400, 100, 40                    # excitatory, inhibitory, stimulated subgroup
@@ -24,8 +27,8 @@ nest.CopyModel("static_synapse", "syn_ee", {"weight": W_EE, "delay": 1.5})
 nest.structural_plasticity_synapses = {"syn_ee": {"synapse_model": "syn_ee",
                                        "post_synaptic_element": "Den_ex", "pre_synaptic_element": "Axon_ex"}}
 gc = {"growth_curve": "linear", "growth_rate": 0.0005, "eps": eps, "continuous": False}
-params = dict(C_m=1.0, tau_m=20.0, t_ref=2.0, E_L=0.0, V_reset=10.0, V_th=20.0, V_m=0.0,
-              beta_Ca=beta_Ca, tau_Ca=tau_Ca)
+params = {"C_m": 1.0, "tau_m": 20.0, "t_ref": 2.0, "E_L": 0.0, "V_reset": 10.0, "V_th": 20.0, "V_m": 0.0,
+              "beta_Ca": beta_Ca, "tau_Ca": tau_Ca}
 E = nest.Create("iaf_psc_delta", NE, params=params)
 E.synaptic_elements = {"Den_ex": gc, "Axon_ex": gc}
 I = nest.Create("iaf_psc_delta", NI, params={k: v for k, v in params.items() if k not in ("beta_Ca", "tau_Ca")})

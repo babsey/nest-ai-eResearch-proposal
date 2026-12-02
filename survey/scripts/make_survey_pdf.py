@@ -14,10 +14,9 @@ from pathlib import Path
 import matplotlib
 
 matplotlib.use("Agg")
+import make_survey_categories as sc
 import matplotlib.pyplot as plt
 from matplotlib.backends.backend_pdf import PdfPages
-
-import make_survey_categories as sc
 
 W, H = 8.27, 11.69  # A4 portrait, inches
 MARGIN = 0.6

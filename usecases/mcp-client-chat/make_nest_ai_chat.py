@@ -6,8 +6,12 @@ analysis with Elephant). Usage:
     python nest_ei_network.py nest_ei_network.npz      # in the .venv-nest environment
     python make_nest_ai_chat.py nest_ai_chat.svg nest_ei_network.npz
 """
-import sys, html, math
+import html
+import math
+import sys
+
 import numpy as np
+
 out, data = sys.argv[1], np.load(sys.argv[2])
 t, n = data["t"], data["n"].astype(int)
 NE, NI, T = int(data["NE"]), int(data["NI"]), float(data["T"])
@@ -17,7 +21,7 @@ J, g, eta = float(data["J"]), float(data["g"]), float(data["eta"])
 sp = t  # only its length is used (spike count)
 versions = str(data["versions"])
 Tshow = 1000.0
-show = list(range(0, 24)) + list(range(NE, NE + 8))
+show = list(range(24)) + list(range(NE, NE + 8))
 meancc, sdcc = float(ccEE.mean()), float(ccEE.std())
 # population rate (first second)
 rbins = np.arange(0, Tshow + 5.0, 5.0)
@@ -125,7 +129,7 @@ x2 = 485; w2 = 430
 card(x2, cy, w2, ch, "ui://nest/activity-explorer", "Activity explorer", "#c2410c")
 ax0, ax1 = x2+52, x2+w2-16
 ry0, ry1 = cy+56, cy+340
-shownE = list(range(0, 80)); shownI = list(range(NE, NE+20))
+shownE = list(range(80)); shownI = list(range(NE, NE+20))
 rows = shownE + shownI
 def X(tt): return ax0 + (ax1-ax0)*tt/Tshow
 rowh = (ry1-ry0)/len(rows)
@@ -233,5 +237,6 @@ for i, line in enumerate(code):
 rc(40, 1166, 1320, 44, "#ffffff", "#d1d5db", 10, 1.2)
 tx(58, 1193, "Reply…", 12.5, "#9ca3af")
 o.append("</svg>")
-open(out, "w", encoding="utf-8").write("\n".join(o))
+with open(out, "w", encoding="utf-8") as f:
+    f.write("\n".join(o))
 print(f"rE={rE:.2f} rI={rI:.2f} cv={cv:.2f} cc={meancc:.4f}±{sdcc:.4f} spikes={len(sp)} popmax={popE.max():.0f}")

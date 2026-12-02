@@ -192,7 +192,7 @@ def draw_question(ax, q, color):
     xmax = AXIS_MAX.get(q["id"])
     if xmax:  # axis fitted to the absolute counts
         ax.set_xlim(0, xmax)
-        ax.set_xticks(range(0, xmax + 1))
+        ax.set_xticks(range(xmax + 1))
     else:
         ax.set_xlim(0, N)
         ax.set_xticks([0, 5, 10, 15])

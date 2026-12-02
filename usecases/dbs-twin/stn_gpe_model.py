@@ -1,9 +1,13 @@
-import sys, numpy as np, nest, quantities as pq, neo
+import neo
+import nest
+import numpy as np
+import quantities as pq
 from elephant.spectral import welch_psd
+
 nest.set_verbosity("M_ERROR")
 def run(str_rate=0.0, dbs_f=0.0, dbs_w=0.0, T=3000.0, seed=1, J_SG=1.2, J_GS=-1.5, J_GG=-0.6, Ie_S=0.0, Ie_G=0.0, ret_spikes=False):
     nest.ResetKernel(); nest.set(resolution=0.1, rng_seed=seed, print_time=False)
-    p = dict(C_m=1.0, tau_m=20.0, t_ref=2.0, E_L=0.0, V_reset=10.0, V_th=20.0, V_m=0.0)
+    p = {"C_m": 1.0, "tau_m": 20.0, "t_ref": 2.0, "E_L": 0.0, "V_reset": 10.0, "V_th": 20.0, "V_m": 0.0}
     STN = nest.Create("iaf_psc_delta", 200, params=p); GPe = nest.Create("iaf_psc_delta", 400, params=p)
     rng = np.random.default_rng(seed)
     nest.SetStatus(STN + GPe, "V_m", rng.uniform(0, 20, 600).tolist())

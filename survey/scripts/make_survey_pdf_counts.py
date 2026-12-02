@@ -23,11 +23,10 @@ from pathlib import Path
 import matplotlib
 
 matplotlib.use("Agg")
-import matplotlib.pyplot as plt
-from matplotlib.backends.backend_pdf import PdfPages
-
 import make_survey_categories as sc
 import make_survey_pdf as pdfm
+import matplotlib.pyplot as plt
+from matplotlib.backends.backend_pdf import PdfPages
 
 SKIP_QUESTIONS = {"G01Q00", "G04Q21"}  # consent line, closing comment box
 # free-text boxes shown verbatim on the last page: (question id, "[other]" box?)

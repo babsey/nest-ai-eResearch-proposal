@@ -2,8 +2,12 @@
 multi-scale study coordinated by an AI host. ALL PLOTTED DATA ARE ILLUSTRATIVE.
 Usage: python make_multisim_usecase.py out.svg
 """
-import sys, html, math
+import html
+import math
+import sys
+
 import numpy as np
+
 out = sys.argv[1]
 rng = np.random.default_rng(11)
 o = []; E = html.escape
@@ -102,7 +106,7 @@ for k in range(4):
     sig = np.sin(2*np.pi*(10+2*k)*t/1000 + k) * (0.6+0.4*np.sin(2*np.pi*t/1000*0.8+k)) + 0.25*rng.standard_normal(len(t))
     yb = y0 + 30 + k*30
     poly([(gx0+(gx1-gx0)*a/1000, yb - 11*b) for a, b in zip(t, sig)], TVB if k != 2 else NST, 1.0 if k != 2 else 1.6)
-    tx(gx0-6, yb+4, ["V1" if k == 2 else f"R{k+1}" for _ in [0]][0], 10, NST if k == 2 else "#4b5563", "bold" if k == 2 else "normal", "end")
+    tx(gx0-6, yb+4, next("V1" if k == 2 else f"R{k+1}" for _ in [0]), 10, NST if k == 2 else "#4b5563", "bold" if k == 2 else "normal", "end")
 # NEST raster
 y1 = cy+190; panel_label(y1+10, "NEST spikes (V1)", NST)
 rs0, rs1 = y1+18, y1+148
@@ -176,4 +180,5 @@ rc(1056, ay+92, 304, 40, "#ffffff", "#15803d", 8, 1.2); tx(1208, ay+117, "Export
 rc(40, 932, 1320, 44, "#ffffff", "#d1d5db", 10, 1.2); tx(58, 959, "Reply…", 12.5, "#9ca3af")
 tx(1360, 1003, "Illustrative data · tvb-mcp and arbor-mcp are proposed · Arbor, TVB and NEST are EBRAINS simulators", 10, "#9ca3af", anchor="end")
 o.append("</svg>")
-open(out, "w", encoding="utf-8").write("\n".join(o)); print("ok")
+with open(out, "w", encoding="utf-8") as f:
+    f.write("\n".join(o)); print("ok")

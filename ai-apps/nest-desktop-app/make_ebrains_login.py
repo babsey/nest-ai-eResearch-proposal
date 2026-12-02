@@ -5,7 +5,8 @@ in NEST_AI_proposal_plan.md (section "Access to NEST Server only through the MCP
 server, with OAuth"). Illustrative: no real tokens, no real EBRAINS screens. Usage:
     python make_ebrains_login.py nest_desktop_app_login.svg
 """
-import sys, html
+import html
+import sys
 
 out = sys.argv[1]
 MONO = "DejaVu Sans Mono, Menlo, monospace"
@@ -94,5 +95,5 @@ tx(wx+ww-44, wy+272, "click", 10.5, "#1d4ed8")
 # footer
 tx(40, 862, "Source: NEST_AI_proposal_plan.md, section \"Access to NEST Server only through the MCP server, with OAuth\" (steps 1-5 of the plan, the login steps in between are the standard authorization code flow).", 10.5, "#6b7280")
 o.append("</svg>")
-open(out, "w", encoding="utf-8").write("\n".join(o))
-print("written", out)
+with open(out, "w", encoding="utf-8") as f:
+    f.write("\n".join(o)); print("written", out)

@@ -2,8 +2,11 @@
 engram formation after stimulation. Data: sp_engram.npz from sp_engram.py (NEST).
 Usage: python make_sp_usecase.py out.svg sp_engram.npz
 """
-import sys, html
+import html
+import sys
+
 import numpy as np
+
 out, D = sys.argv[1], np.load(sys.argv[2])
 t, rS, rN = D["t"], D["rate_S"], D["rate_N"]
 kSS, kNN, kSN, kin = D["k_SS"], D["k_NN"], D["k_SN"], D["kin"]
@@ -41,9 +44,9 @@ tx(52, 106, "Simplified re-implementation of the Gallinaro & Rotter protocol", 1
 rc(640, 66, 720, 54, "#374151", rx=12)
 tx(658, 88, "Grow a network by homeostatic structural plasticity, stimulate 10 % of the", 12.5, "#fff")
 tx(658, 106, "excitatory neurons, and show whether a cell assembly (engram) forms.", 12.5, "#fff")
-chips = [("nest-mcp.create_network", "E 400 · I 100 · E–E synapses start at zero", "#c2410c", "#fff7ed"),
+chips = [("nest-mcp.create_network", "E 400 · I 100 · E-E synapses start at zero", "#c2410c", "#fff7ed"),
          ("nest-mcp.simulate", f"grow {t1:.0f} s → stimulate {ph[1][1]:.0f} s → relax {ph[2][1]:.0f} s", "#c2410c", "#fff7ed"),
-         ("nest-mcp.get_connectivity", "E–E connections every 1 s (rewiring)", "#c2410c", "#fff7ed"),
+         ("nest-mcp.get_connectivity", "E-E connections every 1 s (rewiring)", "#c2410c", "#fff7ed"),
          ("elephant-mcp.mean_firing_rate", "stimulated vs. other neurons", "#15803d", "#f0fdf4")]
 x = 40
 for name, det, col, bg in chips:
@@ -85,11 +88,11 @@ tx(nodes["S"][0], nodes["S"][1]+56, f"n = {NS}", 10.5, "#312e81", anchor="middle
 tx(nodes["I"][0], nodes["I"][1]+52, "n = 100 (static synapses)", 10.5, "#7f1d1d", anchor="middle")
 py = cy + 392
 rc(x1+14, py, w1-28, 112, "#fafafa", "#e5e7eb", 6, 1)
-tx(x1+26, py+20, "Homeostatic rule (dashed = E–E synapses that rewire)", 11.5, "#111", "bold")
+tx(x1+26, py+20, "Homeostatic rule (dashed = E-E synapses that rewire)", 11.5, "#111", "bold")
 for i, s in enumerate(["each E neuron grows axonal and dendritic elements",
                        f"while its rate is below the target ({target:g} spikes/s),",
                        "and retracts them while it is above (calcium as rate sensor).",
-                       "Free elements pair up at random → new E–E synapses."]):
+                       "Free elements pair up at random → new E-E synapses."]):
     tx(x1+26, py+40+i*16, s, 10.5, "#374151")
 rc(x1+14, cy+ch-40, w1-28, 28, "#ffffff", "#c2410c", 6, 1.2); tx(x1+w1/2, cy+ch-21, "Open in NEST Desktop", 12, "#c2410c", "bold", "middle")
 
@@ -125,11 +128,11 @@ tx((gx0+gx1)/2, py1+28, "time (s)", 10.5, "#374151", anchor="middle")
 ly = cy + ch - 46
 for i, (lab, col) in enumerate((("stimulated E", "#4338ca"), ("other E", "#1d4ed8"), ("stim → other", "#9ca3af"))):
     ln(x2+24+i*132, ly, x2+46+i*132, ly, col, 2.4); tx(x2+52+i*132, ly+4, lab, 10.5, "#374151")
-tx(x2+24, ly+22, "top: rates · bottom: E–E connection probability within / between groups", 10, "#6b7280")
+tx(x2+24, ly+22, "top: rates · bottom: E-E connection probability within / between groups", 10, "#6b7280")
 
 # ---- card 3: connectivity matrix ----
 x3, w3 = 930, 430
-card(x3, cy, w3, ch, "ui://elephant/analysis-view", "E–E connectivity at the end", "#15803d")
+card(x3, cy, w3, ch, "ui://elephant/analysis-view", "E-E connectivity at the end", "#15803d")
 idx = list(range(NS)) + list(range(NS, NE, 4))[:NS*2]          # 40 stimulated + 80 others
 Msub = (A[np.ix_(idx, idx)] > 0)
 mx0, my0, size = x3+40, cy+66, 220
@@ -164,7 +167,7 @@ tx(x3+26, cy+ch-27, f"Engram: stimulated neurons are {ratio:.1f}× more connecte
 
 ay = cy + ch + 16
 rc(40, ay, 1000, 132, "#f9fafb", "#e5e7eb", 12, 1)
-lines = [f"The network grew its E–E synapses from zero until the neurons fired near the target rate ({at(rN, t1):.1f} vs. {target:g} spikes/s).",
+lines = [f"The network grew its E-E synapses from zero until the neurons fired near the target rate ({at(rN, t1):.1f} vs. {target:g} spikes/s).",
          f"During stimulation the stimulated neurons fired far above target ({at(rS, t2):.0f} spikes/s) and retracted synapses (within-group",
          f"probability {at(pSS, t1):.3f} → {at(pSS, t2):.3f}). After the stimulus ended they were below target at the same time and regrew",
          f"synapses preferentially among themselves: within-group probability {at(pSS, t3):.3f} vs. {at(pNN, t3):.3f} among the other neurons.",
@@ -176,5 +179,6 @@ rc(1056, ay+92, 304, 40, "#ffffff", "#15803d", 8, 1.2); tx(1208, ay+117, "Export
 rc(40, 932, 1320, 44, "#ffffff", "#d1d5db", 10, 1.2); tx(58, 959, "Reply…", 12.5, "#9ca3af")
 tx(1360, 1003, f"Data: {D['versions']} · after Gallinaro & Rotter (2018) Sci Rep; Gallinaro, Gašparović & Rotter (2022) PLoS Comput Biol", 10, "#9ca3af", anchor="end")
 o.append("</svg>")
-open(out, "w", encoding="utf-8").write("\n".join(o))
+with open(out, "w", encoding="utf-8") as f:
+    f.write("\n".join(o))
 print(f"pSS t1/t2/t3 = {at(pSS,t1):.3f}/{at(pSS,t2):.3f}/{at(pSS,t3):.3f}, pNN end {at(pNN,t3):.3f}, ratio {ratio:.2f}")

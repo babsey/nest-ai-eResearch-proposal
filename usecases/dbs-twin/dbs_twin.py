@@ -3,11 +3,16 @@ iaf_psc_delta, NEST) with Elephant spectral analysis. RESEARCH ILLUSTRATION ONLY
 The 'patient' spectrum is SYNTHETIC (no patient data).
 Usage: python dbs_twin.py dbs_twin.npz   (in .venv-nest, with stn_gpe_model.py next to it)
 """
-import sys, os
+import os
+import sys
+
 import numpy as np
+
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from stn_gpe_model import run, beta
-import nest, elephant
+import elephant
+import nest
+from stn_gpe_model import beta, run
+
 out = sys.argv[1]
 G = (200, 600)
 
@@ -28,7 +33,7 @@ for sr in levels:
     pi = np.interp(f, f_p, pat_n)
     m = (f >= 4) & (f <= 40)
     err = float(np.sqrt(np.mean((pn[m] - pi[m]) ** 2)))
-    cal[sr] = dict(f=f, psd=pn, bfrac=bfrac, peak=pk, err=err)
+    cal[sr] = {"f": f, "psd": pn, "bfrac": bfrac, "peak": pk, "err": err}
     print(f"calibration striatal={sr}: peak={pk:.0f} Hz beta={bfrac:.2f} err={err:.4f}")
 best = min(levels[1:], key=lambda s: cal[s]["err"])
 
@@ -54,7 +59,7 @@ def poprate(t, n, pop=G, t0=1000, t1=2400, bw=2.0):
     return e[:-1], np.histogram(t[m], e)[0] / (pop[1] - pop[0]) / (bw / 1000)
 tt, rate_ts = poprate(t1, n1)
 # raster snippet (40 STN, 40 GPe) 1000-2400 ms
-sel = list(range(0, 40)) + list(range(200, 240))
+sel = list(range(40)) + list(range(200, 240))
 mk = np.isin(n1, sel) & (t1 >= 1000) & (t1 < 2400)
 np.savez(out, f_p=f_p, pat_n=pat_n, levels=np.array(levels), best=best,
          cal_f=np.array([cal[s]["f"] for s in levels]), cal_psd=np.array([cal[s]["psd"] for s in levels]),

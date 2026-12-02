@@ -3,8 +3,12 @@ Closed-loop data: braitenberg.npz from braitenberg_nest.py (real NEST simulation
 Deployment targets (SpiNNaker, NRP, ROS 2) are ILLUSTRATIVE / planned.
 Usage: python make_robotics_usecase.py out.svg braitenberg.npz
 """
-import sys, html, math
+import html
+import math
+import sys
+
 import numpy as np
+
 out, D = sys.argv[1], np.load(sys.argv[2])
 traj, light = D["traj"], D["light"]; steps, dt = int(D["steps"]), float(D["dt"])
 rL, rR, iL, iR = D["rL"], D["rR"], D["iL"], D["iR"]
@@ -163,4 +167,5 @@ rc(1056, ay+92, 304, 40, "#ffffff", "#15803d", 8, 1.2); tx(1208, ay+117, "Export
 rc(40, 932, 1320, 44, "#ffffff", "#d1d5db", 10, 1.2); tx(58, 959, "Reply…", 12.5, "#9ca3af")
 tx(1360, 1003, f"Closed loop: {D['versions']} · deployment targets illustrative", 10, "#9ca3af", anchor="end")
 o.append("</svg>")
-open(out, "w", encoding="utf-8").write("\n".join(o)); print("ok", T, rL.mean(), rR.mean())
+with open(out, "w", encoding="utf-8") as f:
+    f.write("\n".join(o)); print("ok", T, rL.mean(), rR.mean())

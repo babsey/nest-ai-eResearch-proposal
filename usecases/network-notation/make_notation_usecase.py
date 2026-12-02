@@ -6,7 +6,10 @@ overline = constant, p(r)/d(r) = distance dependence. Parameters taken from our 
 scripts (nest_ei_network.py, spatial_waves.py, stn_gpe_model.py).
 Usage: python make_notation_usecase.py out.svg
 """
-import sys, html, math
+import html
+import math
+import sys
+
 out = sys.argv[1]
 o = []; E = html.escape
 BLUE, RED, GREY, DEV = "#1d4ed8", "#dc2626", "#374151", "#b45309"
@@ -92,7 +95,7 @@ tx(lx + 16, ly + 510, "Rules and annotations", 12, "#111", "bold")
 rules = [("Ω", "all-to-all"), ("δ", "one-to-one"), ("p", "pairwise Bernoulli"), (f"K{sub('in')}", "random, fixed in-degree"),
          (f"K{sub('out')}", "random, fixed out-degree"), (f"N{sub('syn')}", "random, fixed total number"),
          ("A, M", "autapses, multapses allowed"), (strike("A"), "autapses prohibited"), (ol("w"), "constant parameter"),
-         (f"p({it('r')}), d({it('r')})", "distance-dependent"), (f"w ~ 𝒩", "distributed parameter")]
+         (f"p({it('r')}), d({it('r')})", "distance-dependent"), ("w ~ 𝒩", "distributed parameter")]
 for k, (sym, txt) in enumerate(rules):
     y = ly + 536 + k * 21
     tx(lx + 24, y, sym, 12, "#111", "bold"); tx(lx + 110, y, txt, 11.5, "#374151")
@@ -152,8 +155,8 @@ cx0, cy0, cw, chh = 380, 490, 990, 380
 panel(cx0, cy0, cw, chh, "C", "Basal ganglia loop for the DBS twin (STN–GPe)", "stn_gpe_model.py · clinical digital twin example")
 ctx, strn, dbs = (cx0 + 140, cy0 + 120), (cx0 + 620, cy0 + 120), (cx0 + 140, cy0 + 290)
 STN, GPe = (cx0 + 330, cy0 + 220), (cx0 + 620, cy0 + 270)
-node("dev", *ctx, 24, "Ctx", DEV, False); tx(ctx[0], ctx[1] - 32, f"cortex, ν = 6.4 kHz", 10.5, DEV, anchor="middle")
-node("dev", *strn, 24, "Str", DEV, False); tx(strn[0], strn[1] - 32, f"striatum, ν = 3 kHz (fitted)", 10.5, DEV, anchor="middle")
+node("dev", *ctx, 24, "Ctx", DEV, False); tx(ctx[0], ctx[1] - 32, "cortex, ν = 6.4 kHz", 10.5, DEV, anchor="middle")
+node("dev", *strn, 24, "Str", DEV, False); tx(strn[0], strn[1] - 32, "striatum, ν = 3 kHz (fitted)", 10.5, DEV, anchor="middle")
 node("dev", *dbs, 24, "DBS", DEV, False); tx(dbs[0], dbs[1] + 40, "pulse train, f × amplitude", 10.5, DEV, anchor="middle")
 node("E", *STN, 44, "STN", BLUE); tx(STN[0], STN[1] + 58, "N = 200", 10.5, BLUE, anchor="middle")
 node("I", *GPe, 38, "GPe", RED); tx(GPe[0], GPe[1] + 54, "N = 400", 10.5, RED, anchor="middle")
@@ -172,4 +175,5 @@ tx(cx0 + 760, cy0 + 316, "θ = 20 mV, V_r = 10 mV, τ_ref = 2 ms", 10.5, "#37415
 tx(cx0 + 760, cy0 + 332, "Colours: excitatory blue, inhibitory red", 10.5, "#374151")
 tx(cx0 + 760, cy0 + 348, "(“bank account” scheme)", 10.5, "#374151")
 raw("</svg>")
-open(out, "w", encoding="utf-8").write("\n".join(o)); print("ok")
+with open(out, "w", encoding="utf-8") as f:
+    f.write("\n".join(o)); print("ok")

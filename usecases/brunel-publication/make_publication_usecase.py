@@ -3,8 +3,11 @@ Simulations: brunel_states.npz from brunel_states.py (real NEST runs). Publicati
 parameter extraction and the state-diagram boundaries are ILLUSTRATIVE.
 Usage: python make_publication_usecase.py out.svg brunel_states.npz
 """
-import sys, html
+import html
+import sys
+
 import numpy as np
+
 out, D = sys.argv[1], np.load(sys.argv[2])
 keys = [str(k) for k in D["keys"]]
 o = []; E = html.escape
@@ -157,4 +160,6 @@ rc(1056, ay+92, 304, 40, "#ffffff", "#1d4ed8", 8, 1.2); tx(1208, ay+117, "Publis
 rc(40, 932, 1320, 44, "#ffffff", "#d1d5db", 10, 1.2); tx(58, 959, "Reply…", 12.5, "#9ca3af")
 tx(1360, 1003, f"Simulations: {D['versions']} (real) · lookup, extraction, diagram boundaries illustrative · after Brunel (2000)", 10, "#9ca3af", anchor="end")
 o.append("</svg>")
-open(out, "w", encoding="utf-8").write("\n".join(o)); print("ok", [verdict(k) for k in keys])
+with open(out, "w", encoding="utf-8") as f:
+    f.write("\n".join(o))
+print("ok", [verdict(k) for k in keys])

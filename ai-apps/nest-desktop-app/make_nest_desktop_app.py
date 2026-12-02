@@ -5,7 +5,10 @@ explorer are REAL NEST 3.10 data of state B (one spike recorder on all 10 000 ne
     python make_nest_desktop_app.py out.svg brunel_states.npz network|activity|session|code brunel_state_b_ei.npz
 (brunel_states.npz: ../../usecases/brunel-publication/; brunel_state_b_ei.npz: made by brunel_state_b_ei.py)
 """
-import sys, html, re
+import html
+import re
+import sys
+
 import numpy as np
 
 out, D, tab, EI = sys.argv[1], np.load(sys.argv[2]), sys.argv[3], np.load(sys.argv[4])
@@ -326,5 +329,6 @@ o.append(f'<circle cx="640" cy="603" r="5" fill="{G}"/>'); tx(651, 607, "Session
 tx(700, 607, "brunel-2000", 12, "#111", "bold"); tx(776, 607, "▾", 11, "#6b7280")
 tx(796, 607, "running since 14:02 · pauses after 30 min without activity", 11, "#6b7280")
 o.append("</svg>")
-open(out, "w", encoding="utf-8").write("\n".join(o))
+with open(out, "w", encoding="utf-8") as f:
+    f.write("\n".join(o))
 print("written", out, f"tab={tab} rateE={rateE:.1f} rateI={rateI:.1f}")

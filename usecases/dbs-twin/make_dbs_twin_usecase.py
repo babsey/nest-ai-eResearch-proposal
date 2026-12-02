@@ -3,8 +3,11 @@ Data: dbs_twin.npz from dbs_twin.py (NEST STN-GPe toy model, Elephant welch_psd)
 The patient spectrum is SYNTHETIC. Research illustration only, not a medical device.
 Usage: python make_dbs_twin_usecase.py out.svg dbs_twin.npz
 """
-import sys, html
+import html
+import sys
+
 import numpy as np
+
 out, D = sys.argv[1], np.load(sys.argv[2])
 o = []; E = html.escape
 MONO = "DejaVu Sans Mono, Menlo, monospace"
@@ -181,4 +184,6 @@ rc(1056, ay+92, 304, 40, "#ffffff", "#c2410c", 8, 1.2); tx(1208, ay+117, "Open i
 rc(40, 932, 1320, 44, "#ffffff", "#d1d5db", 10, 1.2); tx(58, 959, "Reply…", 12.5, "#9ca3af")
 tx(1360, 1003, f"Data: {D['versions']} · toy STN–GPe model · synthetic patient spectrum · research illustration only", 10, "#9ca3af", anchor="end")
 o.append("</svg>")
-open(out, "w", encoding="utf-8").write("\n".join(o)); print("ok")
+with open(out, "w", encoding="utf-8") as f:
+    f.write("\n".join(o))
+print("ok")

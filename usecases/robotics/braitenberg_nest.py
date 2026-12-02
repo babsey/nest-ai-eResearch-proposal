@@ -4,8 +4,10 @@ two sensors -> Poisson rates -> NEST runs 20 ms -> motor spike counts -> wheel s
 robot moves. Usage: python braitenberg_nest.py braitenberg.npz
 """
 import sys
-import numpy as np
+
 import nest
+import numpy as np
+
 nest.set_verbosity("M_ERROR")
 out = sys.argv[1]
 nest.ResetKernel(); nest.set(resolution=0.1, rng_seed=3, print_time=False)

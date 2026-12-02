@@ -2,8 +2,11 @@
 NEURON and Nengo. ALL VALUES ARE ILLUSTRATIVE (invented to show the layout).
 Usage: python make_benchmark_usecase.py out.svg
 """
-import sys, html
+import html
+import sys
+
 import numpy as np
+
 out = sys.argv[1]
 o = []; E = html.escape
 MONO = "DejaVu Sans Mono, Menlo, monospace"
@@ -149,4 +152,5 @@ rc(1056, ay+92, 304, 40, "#ffffff", "#15803d", 8, 1.2); tx(1208, ay+117, "Publis
 rc(40, 932, 1320, 44, "#ffffff", "#d1d5db", 10, 1.2); tx(58, 959, "Reply…", 12.5, "#9ca3af")
 tx(1360, 1003, "Illustrative values · Brian 2, NEURON, Nengo adapters hypothetical · NEST reference row from nest_ei_network.npz", 10, "#9ca3af", anchor="end")
 o.append("</svg>")
-open(out, "w", encoding="utf-8").write("\n".join(o)); print("ok")
+with open(out, "w", encoding="utf-8") as f:
+    f.write("\n".join(o)); print("ok")
