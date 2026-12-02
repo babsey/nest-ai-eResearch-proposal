@@ -15,7 +15,7 @@
 | E3 | **Survey 932288 "NEST"** (workflows, modelling focus, tools, AI) | LimeSurvey, aggregate counts per answer | **16** responses at Bernstein Conference 2026 and an international NEST Workshop; 75 % use NEST regularly | 2026 | done (v3) |
 | E4 | Usage data | EBRAINS NEST Desktop service | > 650 students in STEM lab courses (Jan 2024 – Apr 2026) | 2024–26 | done |
 | E5 | Applicants' own development | NEST Server, NESTML Server prototype, NEST Desktop, proof-of-concept use cases (NEST 3.10 / Elephant 1.2.1) | — | 2026 | done (see plan §0) |
-| E6 | Pilot test generic LLM vs. LLM + NEST AI MCP | 5 benchmark tasks | — | — | **to do** (§5) |
+| E6 | Pilot test generic LLM vs. LLM + NEST AI MCP | 5 benchmark tasks | — | — | **to do** (§5); the concept deck (slides 17–25) already contains pilot runs with NEST Codium in Claude Desktop and Jupyter AI **[transcribe results]** |
 | E7 | Letters of support | user groups, infrastructure partners | target 4–6 | — | **to do** (§5) |
 
 All personal data are used only in aggregated form (consent was part of the questionnaire: *"The raw data is not published and is only used in a cumulative form in reports."*). The counts file lists free-text answers only as "non-empty"; the few free-text statements below were paraphrased in v2 and are **not re-checked** against the raw data in v3.
@@ -103,7 +103,7 @@ Qualitative statement (E3, earlier wave; not re-checked): *"NEST Desktop and NES
 
 Three observations that change emphasis in the plan:
 
-1. **Hosted access is not the main driver.** Only 2 of 16 value instant browser/cloud access, although 7 of 16 report installation problems. Present installation relief as a benefit of local-first MCP servers (pip, container), with the hosted gateway as a test service for courses (E4: > 650 students) and not as the headline.
+1. **Hosted access is not the main driver.** Only 2 of 16 value instant browser/cloud access, although 7 of 16 report installation problems. Present installation relief as a benefit of local-first MCP servers (pip, container), with the hosted gateway as a test service for courses (E4: > 650 students) and not as the headline. A local engine such as the `nest-codium` prototype fits this reading (plan D11).
 2. **Provenance is wanted as logging, not as a viewer.** 8 of 16 want automatic experiment logging by the AI; only 2 want interactive provenance inspection and 2 name reproducibility as a pain point. The session script supports the logging need; justify it mainly by trust in AI output (A3) and by the data quality argument in §2.6, not by a stated reproducibility need.
 3. **Network building comes before model writing.** Connectivity changes (75 %), parameter exploration (69 %) and network visualisation (56 %) outrank NESTML work (38 %). `nest-mcp` and the network graph and parameter components come first; the NESTML model builder client second.
 
@@ -136,12 +136,12 @@ The NEST Desktop draft lists R1–R4 (model development, analysis, infrastructur
 | ID | Requirement | Evidence | Objective / WP |
 |---|---|---|---|
 | A1 | **Standard AI interface** to NEST, NESTML, Elephant and NEST Desktop that works with the AI tools researchers already use | E3: 13 of 16 (81 %) use LLMs, 12 of 16 (75 %) interested in an AI-assisted tool | O1, O3 · WP0, WP2 |
-| A2 | **Validated execution:** the AI calls tested tools (NEST Server, NESTML toolchain, Elephant) instead of writing free code; errors come back in structured form | E1; E3: debugging 7 (44 %), validation pain 6 (38 %), cryptic errors 4 (25 %) | O2, O3 · WP1, WP2 |
+| A2 | **Validated execution:** what the AI produces is checked before and while it runs: it calls tested tools (NEST Server, NESTML toolchain, Elephant), and a script it writes is validated and replayed (allowed calls, limits); errors come back in structured form | E1; E3: debugging 7 (44 %), validation pain 6 (38 %), cryptic errors 4 (25 %) | O2, O3 · WP1, WP2 |
 | A3 | **Human verification:** every AI change is visible, checkable and undoable in graphical components | draft §1 (agentic coding), E1; E3: interactive data inspection 10 (63 %), network view 9 (56 %) | O4 · WP3 |
 | A4 | **Model development with AI:** draft, check, compile and test NESTML models in one session | E3: code generation 9 (56 %), custom models in NEST Desktop 8 of 14 yes, 0 no; 6 of 16 modify models | O3, O4 · WP2, WP3 |
 | A5 | **Analysis guidance:** the AI proposes and runs validated Elephant methods | E3: pipelines 8 (50 %), correlation 12 (75 %), 15 of 16 custom scripts, 50 % unaware of Elephant | O3 · WP2, WP4 |
 | A6 | **Provenance by default:** every AI action recorded and exportable (as a script and log, not as a separate viewer) | E3: experiment logging 8 (50 %); provenance viewer 2 (12.5 %) | O1 · WP0 |
-| A7 | **Easy start and scalable:** local installation without dependency trouble, hosted test service for courses, path to HPC | E1; E3: installation pain 7 (44 %), HPC 8 (50 %), 9 of 16 large-scale or co-simulation; browser access valued by 2 (12.5 %) | O5 · WP5 |
+| A7 | **Easy start and scalable:** local installation without dependency trouble (the local `nest-codium` prototype needs PyNEST and a docker image with NEST's libraries, so a packaged image is part of this requirement), hosted test service for courses, path to HPC | E1; E3: installation pain 7 (44 %), HPC 8 (50 %), 9 of 16 large-scale or co-simulation; browser access valued by 2 (12.5 %) | O5 · WP5 |
 | A8 | **Grounding and help:** docs, model library and prompts as AI resources | E1 (model catalogue); E3: contextual help 7 (44 %), community templates 8 (50 %) | O3 · WP4 |
 | A9 | **Network building and parameter exploration** as the primary workflow | E3: connectivity modification 12 of 16 (75 %), parameter exploration 11 (69 %), setups 8 (50 %) | O3, O4 · WP2, WP3 |
 
@@ -158,7 +158,7 @@ The NEST Desktop draft lists R1–R4 (model development, analysis, infrastructur
 | Step | Purpose | Method | Output | When |
 |---|---|---|---|---|
 | 1 | Fix the survey numbers | **done (v3):** n = 16 from `results-survey932288_counts.csv`; all percentages recomputed | corrected tables | done |
-| 2 | **Pilot test** (E6) | 5 tasks (e.g. build E/I network, write STDP synapse in NESTML, compute correlations, find a parameter error, export script); generic LLM vs. LLM + NEST AI proof-of-concept MCP servers; measure valid output, time, number of corrections | quantitative evidence for A1–A5, A9 and baseline for success criteria X/Y | weeks 2–6 |
+| 2 | **Pilot test** (E6) | 5 tasks (e.g. build E/I network, write STDP synapse in NESTML, compute correlations, find a parameter error, export script); generic LLM vs. LLM + NEST AI proof-of-concept MCP servers **[name which: `nest-mcp-server_v1` or the nest-codium prototype, plan D11]**; measure valid output, time, number of corrections | quantitative evidence for A1–A5, A9 and baseline for success criteria X/Y | weeks 2–6 |
 | 3 | Short interviews on AI concerns (4–6) | trust, validation, data privacy (which data may go to which LLM), preferred AI hosts, teaching use; include the respondents without LLM interest | qualitative evidence for A3, A6, legal section | weeks 3–5 |
 | 4 | Usage statistics (E4 extended) | EBRAINS NEST Desktop sessions, PyPI/conda downloads of NEST, NESTML, Elephant, nest-server; citations | relevance evidence | week 3 |
 | 5 | Letters of support (E7) | course leaders, NEST Initiative, EBRAINS, JSC, NRP / neuromorphic groups, HuMAM team, clinical partner | attachment | weeks 6–10 |
