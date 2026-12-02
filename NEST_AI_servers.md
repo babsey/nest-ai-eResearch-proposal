@@ -44,7 +44,7 @@ Draft tool set (simulation tools go through `/api/<call>`, so `/exec` can stay d
 | `list_functions` | `GET /api` | Which PyNEST calls this server allows |
 | `list_models` | `/api/Models` | Neuron, synapse and device models available |
 | `get_defaults` | `POST /api/GetDefaults` `{"model": …}` | Parameters and units of a model |
-| `create_network` | `/api/ResetKernel` → `/api/Create` → `/api/Connect` (recorders attached with `/api/Create` + `/api/Connect`) | Build the network from one specification (populations, connections, inputs, recorders); a draft is implemented by the proof-of-concept server `proof-of-concept/nest-mcp-server` with the finer tools `create_population`, `connect`, `record_spikes` |
+| `create_network` | `/api/ResetKernel` → `/api/Create` → `/api/Connect` (recorders attached with `/api/Create` + `/api/Connect`) | Build the network from one specification (populations, connections, inputs, recorders); a draft is implemented by the proof-of-concept server `prototypes/nest-mcp-server_v1` with the finer tools `create_population`, `connect`, `record_spikes` |
 | `simulate` | `/api/Simulate` → `/api/GetStatus` | **Start the simulation** for a duration; returns biological time, spike counts and mean rates per population |
 | `get_activity` | `/api/GetStatus` on recorders (`events`) | Spike times, membrane potentials (JSON or a reference); proof of concept: `get_spikes` |
 | `get_kernel_status` | `/api/GetKernelStatus` | Resolution, time, threads |
