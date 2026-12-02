@@ -1,18 +1,20 @@
 # NEST AI infrastructure: backend servers and the NESTML model builder client
 
-*Part of the [proposal plan](NEST_AI_proposal_plan.md) (§0), split out to keep the plan under 400 lines. Covers the NEST Server API behind `nest-mcp`, the NESTML Server and the MCP client for the NESTML model builder. Plan version 3.6, 2026-11-11.*
+*Part of the [proposal plan](NEST_AI_proposal_plan.md) (§0), split out to keep the plan under 400 lines. Covers `nest-codium` as the backend of `nest-mcp` (NEST Server is the remote-execution path, not the backend), the NESTML Server and the MCP client for the NESTML model builder. Plan version 3.6, 2026-11-11.*
 
-### NEST Server API as backend of the NEST MCP server
+### nest-codium as backend of the NEST MCP server
 
-`nest-mcp` does **not** run NEST itself. It is a thin MCP layer that translates AI tool calls into requests to the existing **NEST Server REST API**, which starts and runs the simulation. NEST Desktop uses the same API today.
+`nest-mcp` does **not** run NEST itself. It is a thin MCP layer that translates AI tool calls into calls of the **`nest-codium` engine** (`prototypes/nest-codium-workspace`: PyNEST worker, docs, script workspace and validation, runs, web components), which runs the simulation.
+
+**Correction 2026-12-02:** earlier versions named the NEST Server REST API as the backend of `nest-mcp`. The backend is `nest-codium`. **NEST Server stays in the picture as the way to run a simulation on a remote machine** (a server or HPC node reached over REST, as NEST Desktop does today). How `nest-codium` hands a run to a remote NEST Server is open (plan D11). The NEST Server notes below (routes, security settings, tool-to-route table) therefore describe the remote-execution path. Passages that still say "NEST Server" for the session instance, OAuth audience or module install need to be re-read for `nest-codium` plus remote NEST Server (see the open tasks).
 
 ```
-AI host ──MCP (+ OAuth)──► nest-mcp (──HTTP/REST + session token──► NEST Server ──► NEST kernel ──► results (JSON))
-                            ▲                                   (private network, no public route)
+AI host ──MCP (+ OAuth)──► nest-mcp (──Python API──► nest-codium ──► PyNEST worker ──► NEST kernel ──► results)
+                            ▲                                   (local process or session container, no public route)
 NEST Desktop (GUI) ─────────┘   MCP + OAuth (hosted mode: NEST Desktop is an MCP client of the gateway)
 ```
 
-**NEST Server facts (checked 2026-11-08 against the source of [github.com/nest/nest-server](https://github.com/nest/nest-server), `main`):**
+**NEST Server facts (remote execution of simulations, not the backend of `nest-mcp`; checked 2026-11-08 against the source of [github.com/nest/nest-server](https://github.com/nest/nest-server), `main`):**
 - NEST Server is now a **separate package**: `pip install nest-server`, version **3.0.0rc1** (Beta), Python ≥ 3.11, requires `nest-simulator>=3.10`, Flask + gunicorn, GPL-2.0-or-later. Commands: `nest-server start` (default `127.0.0.1:52425`) and `nest-server-mpi start -n N`. Docker: `nest/nest-simulator` image with `NEST_CONTAINER_MODE="nest-server"`. Maintained by S. Spreizer (authors Spreizer, Eppler, Terhorst). **This counts as preliminary work of the applicants.**
 - **Routes:**
 
@@ -39,7 +41,7 @@ NEST Desktop (GUI) ─────────┘   MCP + OAuth (hosted mode: NE
 
 Draft tool set (simulation tools go through `/api/<call>`, so `/exec` can stay disabled; the HPC job tools use the job scheduler instead):
 
-| MCP tool | NEST Server call(s) | Purpose |
+| MCP tool | former NEST Server call(s); mapping to `nest-codium` to be defined (plan D11) | Purpose |
 |---|---|---|
 | `list_functions` | `GET /api` | Which PyNEST calls this server allows |
 | `list_models` | `/api/Models` | Neuron, synapse and device models available |
@@ -86,13 +88,13 @@ Figure: [login with EBRAINS](ai-apps/nest-desktop-app/nest_desktop_app_login.svg
 
 The same pattern applies to the NESTML Server and the Elephant Server (reachable only through `nestml-mcp` and `elephant-mcp`).
 
-Why this design:
-- **Reuse, not new development.** NEST Server is mature, documented and already run on EBRAINS for NEST Desktop. This is the DFG's "reuse first" principle.
-- **Isolation and security.** The simulation runs in the NEST Server container, not in the AI host or MCP process, and that container is reachable only through `nest-mcp` with OAuth. NEST Server's existing protection (token authentication, CORS limited to localhost, `/exec` off by default, RestrictedPython and a module allow-list if `/exec` is ever enabled) plus MCP-side validation, time and size limits and quotas keep AI-triggered runs safe.
-- **One backend and one access path for humans and AI.** NEST Desktop and AI hosts use the same server instance, both through the MCP gateway with the same login. Simulations started by the AI can be shown in NEST Desktop's activity explorer, and vice versa. This is the basis for `nest-mcp` (WP3).
-- **Scalability and hosting.** NEST Server instances can be started per user or session on EBRAINS/JSC, and later on HPC, without changing `nest-mcp`.
-- **Version independence.** The MCP layer depends on the NEST Server API contract (OpenAPI, WP1), not on PyNEST internals.
-- **Local use.** The same `nest-mcp` can point to a local NEST Server (`pip`/container), so no hosted service is needed for offline or course use.
+Why this design (2026-12-02: `nest-codium` is the backend; NEST Server runs simulations on a remote machine):
+- **Reuse of preliminary work.** `nest-codium` exists, is tested (see plan D11) and already has the pieces `nest-mcp` needs: PyNEST access, docs grounding, script workspace with validation against the installed NEST, versioned runs, docker runs.
+- **Thin MCP layer.** `nest-mcp` stays glue; the engine has no MCP code in it, so other front ends (the local web workbench, NEST Desktop components) use the same engine.
+- **UI components come with the engine.** Code editor, network graph, parameter editor and activity explorer are served as MCP Apps from the same backend.
+- **Remote runs through NEST Server.** A simulation that does not fit the local machine runs on a remote machine through NEST Server (REST, token, optionally MPI); `nest-codium` stays the single entry for `nest-mcp`.
+- **Local first.** Installation is `pip`/`uv` or a container; no hosted service is needed for offline or course use. The hosted gateway (OAuth, per-session containers) then wraps the same engine.
+- **Open: safety model.** `nest-codium` runs scripts in docker with static lint; WP2 asks for an allow-list of calls and limits. The reconciliation is part of WP2 (plan D11).
 
 ### NESTML Server: compile NESTML to C++ and keep the model for the session
 

@@ -14,7 +14,8 @@ IDEA: NEST AI infrastructure provides openAPIs that contains mcp servers and mcp
 
 ## Files
 - `NEST_AI_proposal_plan.md` - main plan (architecture, WP0–WP8, milestones, risks); keep it consistent when adding ideas
-- `NEST_AI_servers.md` - §0 details split from the plan: NEST Server API behind `nest-mcp`, NESTML Server, MCP client for the NESTML model builder
+- `NEST_AI_interface_concept.md` - §0 details split from the plan: NEST Desktop UI components for MCP clients (MCP Apps), standard AI/MCP interface concept (WP0), session script
+- `NEST_AI_servers.md` - §0 details split from the plan: `nest-codium` as backend of `nest-mcp` (NEST Server = remote runs), NESTML Server, MCP client for the NESTML model builder
 - `NEST_AI_environment_analysis.md` - environment analysis (proposal §1.2); facts marked **[verify]** are unchecked
 - `NEST_AI_needs_analysis.md` (§1.1, requirements A1–A8) · `NEST_AI_questionnaires.md` (Q1–Q4) · `NEST_AI_guideline_evaluation.md` · `NEST_AI_open_tasks.md` (prioritised checklist; update when tasks are done)
 - `usecases/<name>/` - one folder per use case: `README.md` (description, data, provenance, reproduction), data scripts (`*.py` → `.npz`), drawing scripts (`make_*.py` → `.svg`), figure; index in `usecases/README.md`; summary table in the plan (§0 Use cases)
@@ -32,7 +33,7 @@ IDEA: NEST AI infrastructure provides openAPIs that contains mcp servers and mcp
 - `survey/materials/raw/` holds the raw personal survey answers (`results-survey*.xlsx`/`.csv`): gitignored, report only aggregates, ask before reading them
 - Figures: label every plot as real (name NEST/Elephant version) or illustrative/synthetic; never present invented numbers as results
 - Survey charts: one page per question, group colour by `group_of(qid)` (G01 blue, G02 orange, G03 green, G04 violet, G05 magenta), answers sorted by score, table under the chart in the same order, bold only answers > 35 % of respondents (none on the vertical G04Q20, y-max 5), multiple-choice questions say so on the x-axis; rating scales in `RATING_SORTED` (G04Q20) are ordered 1–7 by scale value, not by count
-- Prototypes live in `../../prototypes/` (`nest-codium-workspace`, `nestml-codium-workspace`, `nest-mcp-server_v1`, `nest-mcp-app-wrapper_v1`); each MCP server may sit on a local `<name>-codium` engine (`elephant-codium` is planned, no prototype); the backend choice is plan **D11 [decide]**: show it as open, never as settled (D11 and the diagram name only `nest-codium` and the nest-mcp backend)
+- Prototypes live in `../../prototypes/` (`nest-codium-workspace`, `nestml-codium-workspace`, `nest-mcp-server_v1`, `nest-mcp-app-wrapper_v1`); each MCP server may sit on a local `<name>-codium` engine (`elephant-codium` is planned, no prototype); `nest-codium` is the backend of `nest-mcp`, not the NEST Server API (plan **D11**, decided by the user 2026-12-02); NEST Server is how simulations run on a remote machine (and the service behind NEST Desktop today)
 
 ## Environment
 - `uv venv .venv-nest --python 3.12 && uv pip install --python .venv-nest/bin/python nest-simulator==3.10.0 elephant==1.2.1 matplotlib` - NEST/Elephant env (gitignored)

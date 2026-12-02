@@ -22,7 +22,7 @@ Every figure gets a caption that says what is real and what is not. Example: "Mo
 2. **Need:** big numbers from the survey: 81 % (13 of 16) use LLMs, 75 % strong interest, 69 % want code generation, 54 % debugging. The source line marks n = 16 as still to be confirmed.
 3. **Core idea** (accent slide): every tool gets an OpenAPI service plus an MCP server, so any AI host can use it, with the human in control.
 4. **Four components:** NEST, NESTML, Elephant, NEST Desktop. For each: its backend service, its MCP server and what it exposes. Add the local engine under each MCP server: `nest-codium` and `nestml-codium` (prototypes exist), `elephant-codium` (planned, no prototype yet).
-5. **Architecture:** the MCP workflow figure plus the 6 steps of one session. The figure (re-exported 2026-12-02, 1400 × 856) shows a `<name>-codium` engine box under each MCP server; the `nest-mcp` link is labelled "backend interface (D11, open)": hosted backend NEST Server (OpenAPI, sessions, OAuth) or the local `nest-codium` engine. Say that this choice is still open (plan D11) and that `elephant-codium` is planned.
+5. **Architecture:** the MCP workflow figure plus the 6 steps of one session. The figure (re-exported 2026-12-02, 1400 × 856) shows a `<name>-codium` engine box under each MCP server; the `nest-mcp` link is labelled "backend": the `nest-codium` engine (plan D11, decided); NEST Server runs simulations on a remote machine. `elephant-codium` is planned.
 6. **NEST Desktop, three roles:** MCP server, provider of UI components (MCP Apps, `ui://`), MCP client.
 7. **MCP Apps in a chat:** the chat example mockup, with the prompt, the 4 tool calls and the key results.
 8. **From chat to notebook:** the Jupyter AI mockup, comparing g = 8 and g = 4 in a small table.

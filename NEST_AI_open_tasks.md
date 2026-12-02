@@ -1,6 +1,6 @@
 # What is missing: open tasks for the NEST AI proposal
 
-*State 2026-11-10 (commit `b55a0b0`). Collects the gaps from the [plan](NEST_AI_proposal_plan.md) §7, the [guideline evaluation](NEST_AI_guideline_evaluation.md) and the [needs analysis](NEST_AI_needs_analysis.md) §5–6.*
+*State 2026-12-02 (commit `2e6ebfc`). Collects the gaps from the [plan](NEST_AI_proposal_plan.md) §7, the [guideline evaluation](NEST_AI_guideline_evaluation.md) and the [needs analysis](NEST_AI_needs_analysis.md) §5–6.*
 
 Priority: **P1** blocks writing or funding · **P2** needed before submission · **P3** improves the proposal.
 
@@ -11,8 +11,11 @@ Priority: **P1** blocks writing or funding · **P2** needed before submission ·
 - [Needs analysis](NEST_AI_needs_analysis.md) v3 with Survey 932288 (n = 16, recomputed from `survey/materials/results-survey932288_counts.csv`) and requirements A1–A9
 - [Questionnaires](NEST_AI_questionnaires.md) Q1–Q4
 - [Guideline evaluation](NEST_AI_guideline_evaluation.md)
-- 1 architecture figure in `figures/` (AI host, MCP clients and MCP servers), one AI app in `ai-apps/` (NESTML model builder) and 12 use cases in `usecases/<name>/` (each with README, data script, drawing script, figure): MCP client, Jupyter AI, HuMAM, DBS twin, robotics, structural plasticity, microcircuit, Arbor/TVB, cross-simulator benchmark, Brunel 2000 reproduction, spatial activity (+ GIF), Senk notation; most with real NEST 3.10 / Elephant 1.2.1 data, the others labelled illustrative
+- 1 architecture figure in `figures/` (AI host, MCP clients, three MCP servers with `<name>-codium` engine boxes, backend choice D11 open), one AI app in `ai-apps/` (NESTML model builder) and 12 use cases in `usecases/<name>/` (each with README, data script, drawing script, figure): MCP client, Jupyter AI, HuMAM, DBS twin, robotics, structural plasticity, microcircuit, Arbor/TVB, cross-simulator benchmark, Brunel 2000 reproduction, spatial activity (+ GIF), Senk notation; most with real NEST 3.10 / Elephant 1.2.1 data, the others labelled illustrative
 - Plan split under the 400-line limit: [NEST_AI_servers.md](NEST_AI_servers.md) holds the NEST Server, NESTML Server and model builder client subsections
+- Prototypes in `../../prototypes/`: `nest-mcp-server_v1`, `nest-mcp-app-wrapper_v1`, `nest-codium-workspace`, `nestml-codium-workspace`; role of `nest-codium` set in plan **D11** (backend of `nest-mcp`, decided 2026-12-02); needs and environment analysis and plan re-evaluated against it (2026-12-02)
+- Concept slides: plan and exported PDF in `slides/` (tracked); page 6 carries the new workflow figure
+- NEST Desktop app figures: single Simulate button, status bar with login, backends and session; E → I indegree 200 vs 800 documented in the README
 - Network diagrams in the Senk et al. 2022 notation defined as MCP tools (`render_network_diagram`, `describe_network`)
 
 ## 1 Decisions and agreements (co-applicants)
@@ -21,7 +24,7 @@ Priority: **P1** blocks writing or funding · **P2** needed before submission ·
 |---|---|---|---|---|
 | ☐ | Decide **D1**: boundary to the NEST Desktop proposal, same wording in both proposals | P1 | all applicants | plan §1 |
 | ☐ | Decide **D5**: consortium, applicants per site, infrastructure partner | P1 | all applicants | plan §1 |
-| ☐ | Decide **D2–D4, D6–D9** (phase, dependencies, LLM backend, size, language, session model, home of the spec) | P1 | all applicants | plan §1 |
+| ☐ | Decide **D2–D4, D6–D9** (phase, dependencies, LLM backend, size, language, session model, home of the spec); decide **D11** (role of `nest-codium`) together with D8, before spec v0.1 | P1 | all applicants | plan §1 |
 | ☐ | Letters of support / commitments: EBRAINS, JSC, NEST Initiative (hosting, operation, governance of the spec) | P1 | lead | attachments, §4.3 |
 | ☐ | Management declaration (DFG form 12.141) if JSC applies as infrastructure facility | P2 | JSC | attachments |
 | ☐ | Quantify own contribution (person months, hosting, compute hours) | P2 | each site | proposal §5.9 |
@@ -35,14 +38,14 @@ Priority: **P1** blocks writing or funding · **P2** needed before submission ·
 | ✓ | Recount the survey: n = 16 per `results-survey932288_counts.csv` (v2 used the 15-record export); numbers recomputed in needs analysis v3 | P1 | SSp | needs analysis §6 |
 | ☐ | Confirm whether E2 (12 responses) is a separate earlier wave or part of Survey 932288; correct the same numbers in the NEST Desktop proposal | P1 | SSp | needs analysis §1, §6 |
 | ☐ | Decide on a `profile_simulation` tool (performance profiling wanted by 9 of 16) and re-weigh priorities: network building and parameter exploration before the NESTML builder; hosted gateway and provenance viewer have little stated demand | P2 | all applicants | needs analysis §2.5, §4 |
-| ☐ | Update the untracked slides plan (`slides/…slides_plan.md`) to the v3 numbers (n = 16: 81 %, 13 of 16, 75 %, 56 %, 44 %); the plan already cites n = 16 but marks it "to be confirmed", remove that note | P3 | SSp | slides |
+| ☐ | Slides plan (`slides/…slides_plan.md`, tracked): numbers already n = 16, but check them against v3 (75 %, 56 %, 44 %; the plan says 69 % code generation, 54 % debugging, v3 says 9 and 7 of 16) and remove the note "still to be confirmed" | P3 | SSp | slides |
 | ☐ | Fill placeholders in Q1 (server, responsible person, data protection officer, deletion date) and run Q1 (target ≥ 60 responses) | P1 | SSp | questionnaires Q1 |
-| ☐ | **Build a proof of concept**: minimal `nest-mcp`, connected to one AI host | P1 | developer | plan step 3 |
+| ☐ | **Proof of concept**: prototypes exist (`nest-mcp-server_v1`, `nest-codium-workspace`); still to do: pick the one for the pilot (D11), align tools with `create_network`, `simulate`, `get_activity`, connect to one AI host | P1 | developer | plan step 3, D11 |
 | ☐ | **Pilot test** (Q2): generic AI vs. AI + proof of concept on 5 tasks; derive X and Y for the success criteria | P1 | SSp + developer | questionnaires Q2, plan WP6 |
 | ☐ | Interviews on AI concerns (Q3, 4–6) | P2 | SSp | questionnaires Q3 |
 | ☐ | Infrastructure partner questionnaire (Q4) | P2 | lead | questionnaires Q4 |
 | ☐ | Usage statistics: EBRAINS NEST Desktop sessions, downloads (NEST, NESTML, Elephant, nest-server), citations | P2 | SSp | needs analysis, relevance |
-| ☐ | Resolve 25 **[verify]** items (10 in the plan, 15 in the environment analysis), incl. citations Gallinaro & Rotter, BrainGPT, MCP Apps clients, microcircuit reference rates | P2 | SSp | plan, environment analysis |
+| ☐ | Resolve 15 **[verify]** markers (3 in the plan, 12 in the environment analysis; recounted 2026-12-02), incl. citations Gallinaro & Rotter, BrainGPT, MCP Apps clients, microcircuit reference rates | P2 | SSp | plan, environment analysis |
 | ☐ | Search MCP registries and NEST Conference / CNS abstracts for existing neuroscience MCP tools | P2 | SSp | environment analysis |
 
 ## 3 Proposal content
@@ -59,10 +62,11 @@ Priority: **P1** blocks writing or funding · **P2** needed before submission ·
 | ☐ | Move OAuth token exchange, JWT validation in the backend servers, the script replay validation, HPC and closed loop to proofs of concept or Phase 2; rebalance MS3–MS5 (MS3 is overloaded; gateway "open for courses" and full-scale HuMAM look like Phase 2) | P1 | all applicants | plan §3, evaluation 2026-11-10 |
 | ☐ | Reconcile staff and budget: §6 sums to about 4.4 FTE, D6 says 3–4; JSC leads WP5 but offers only 0.5 RSE or own contribution | P1 | all applicants | plan §6, D6 |
 | ☐ | Reword success criteria: replay share with a target below 100 % and stated tolerance; "no free code execution path, verified by conformance tests" instead of "0 unsandboxed executions" | P2 | SSp | plan WP6 |
+| ☐ | **Re-read for the 2026-12-02 correction** (`nest-codium` is the backend of `nest-mcp`; NEST Server runs simulations on a remote machine): WP1 (OpenAPI, per-session NEST Server, JWT in NEST Server), WP5 (session manager), D3, D8, risk table, servers.md sections on OAuth and NESTML module install, needs analysis A2, slides plan; define how `nest-codium` hands a run to a remote NEST Server and map the tools | P1 | SSp | plan D11, `NEST_AI_servers.md` |
 | ☐ | Clarify whether `nest-server` 3.0 final comes before submission (now 3.0.0rc1) | P2 | SSp | plan §7 |
 | ☐ | Replace the microcircuit re-implementation by the original NEST example code; rerun | P3 | SSp | figures |
-| ☐ | Redraw `figures/nest_ai_mcp_workflow` (no generator script): it still shows two `nest-mcp` boxes and may show the NEST Desktop state API; NEST Desktop's tools are now in `nest-mcp`, so three MCP servers and three backends | P2 | SSp | figures, plan §0 |
-| ☐ | NEST Desktop app figure: E → I row shows indegree 200 while the run, code editor and model tree use 800 (README); decide relabel to 800 or change the model and re-run (200 gave a bursting state, E 173/s) | P2 | SSp | `ai-apps/nest-desktop-app` |
+| ✓ | Redraw `figures/nest_ai_mcp_workflow`: three MCP servers with `<name>-codium` engine boxes, NEST Desktop tools in `nest-mcp` (done 2026-12-02, e1e0256) | P2 | SSp | figures, plan §0 |
+| ☐ | NEST Desktop app figure: the README documents that the E → I row shows indegree 200 while the run, code editor and model tree use 800; still decide: relabel to 800 (simplest) or keep as specified (200 gave a bursting state, E 173/s) | P2 | SSp | `ai-apps/nest-desktop-app` |
 | ☐ | Confirm proposed component names `activity-stats`, `code-editor`, and which server computes the activity statistics in the NEST-only student environment; decide D10 (chat or no chat in courses) | P3 | lead | plan §0, D10 |
 
 ## 4 Writing (form 53.35 in `latex_template/`)
