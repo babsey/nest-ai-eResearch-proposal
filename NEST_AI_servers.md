@@ -68,9 +68,9 @@ AI host / NEST Desktop ──(1) OAuth 2.1 login (authorization code + PKCE)─�
         │ (2) MCP request + Bearer token                                         │ scopes e.g. nest:read, nest:simulate, nest:hpc
         ▼                                                                        │
  NEST AI MCP gateway / nest-mcp ── (3) validate token (signature, expiry, audience, scopes) ◄───┘
-        │ (4) session manager: token exchange (RFC 8693) → short-lived token, audience = the backend of this session (nest-codium S or NEST Server S)
+        │ (4) session manager: token exchange (RFC 8693) → short-lived token, audience = the backend of this session (nest-codium or NEST Server)
         ▼
- nest-codium S / NEST Server S (per session, private container network) ── (5) check token and session id; no public port
+ nest-codium / NEST Server of the session (per session, private container network) ── (5) check token and session id; no public port
 ```
 
 Figure: [login with EBRAINS](ai-apps/nest-desktop-app/nest_desktop_app_login.svg) (NEST Desktop login screen and the sequence NEST Desktop, EBRAINS IAM, `nest-mcp`, NEST Server).
@@ -119,21 +119,21 @@ The **NESTML Server** turns a NESTML model into C++ code, builds it into a NEST 
 **Session design (new work, WP1/WP5):**
 
 ```
-Session S (one user or one AI conversation; id shared by nest-mcp, nestml-mcp and NEST Desktop)
-├── nest-codium workspace S / NEST Server instance S   (own NEST kernel)
-├── workspace /sessions/S/
+Session (one user or one AI conversation; id shared by nest-mcp, nestml-mcp and NEST Desktop)
+├── nest-codium workspace / NEST Server instance   (own NEST kernel)
+├── workspace /sessions/<session>/
 │     ├── models/*.nestml              (sources)
 │     ├── target/*.cpp, *.h            (generated C++)
-│     └── lib/<module_S_hash>.so       (built module)
-└── installed modules: [module_S_hash]  → loaded once into the NEST of session S
+│     └── lib/<module_<session>_<hash>>.so       (built module)
+└── installed modules: [module_<session>_<hash>]  → loaded once into the NEST of the session
 ```
 
 1. `nestml-mcp.validate_model(source)` → `/getSpecs`: syntax and semantic check, structured errors back to the AI.
-2. `nestml-mcp.compile_model(source)` → `/generateModels` for session S: NESTML → C++ → `.so` in `/sessions/S/lib/`. Module name is unique per session and content hash (e.g. `nestml_<S>_<hash>module`), so there are no collisions.
-3. `install` → NEST Server S (remote run; for local runs the module goes into the `nest-codium` NEST, mechanism open, D11): `POST /api/Install {"module_name": "nestml_<S>_<hash>module"}`. The model is now in `GetKernelStatus("node_models")` / `/api/Models`.
+2. `nestml-mcp.compile_model(source)` → `/generateModels` for the session: NESTML → C++ → `.so` in `/sessions/<session>/lib/`. Module name is unique per session and content hash (e.g. `nestml_<session>_<hash>module`), so there are no collisions.
+3. `install` → the session's NEST Server (remote run; for local runs the module goes into the `nest-codium` NEST, mechanism open, D11): `POST /api/Install {"module_name": "nestml_<session>_<hash>module"}`. The model is now in `GetKernelStatus("node_models")` / `/api/Models`.
 4. `nest-mcp.simulate(...)` uses the new model like a built-in one. NEST Desktop of the same session shows it in the model list and network graph.
-5. **Held for the session:** the module stays loaded in the NEST of session S across `ResetKernel` and repeated simulations **[verify module behaviour on ResetKernel in NEST ≥ 3.10]**. Same source → same hash → no recompilation (cache).
-6. **Session end** (logout or timeout): stop the `nest-codium` workspace and NEST Server S, delete `/sessions/S/`. NESTML sources and generated C++ can be exported before that (FAIR, reproducibility).
+5. **Held for the session:** the module stays loaded in the NEST of the session across `ResetKernel` and repeated simulations **[verify module behaviour on ResetKernel in NEST ≥ 3.10]**. Same source → same hash → no recompilation (cache).
+6. **Session end** (logout or timeout): stop the `nest-codium` workspace and the NEST Server, delete `/sessions/<session>/`. NESTML sources and generated C++ can be exported before that (FAIR, reproducibility).
 
 Why one NEST (`nest-codium` workspace or NEST Server instance) per session: NEST cannot unload an installed module, and a module name can be installed only once per kernel. Changing a model therefore means a new module name or a fresh instance. Per-session instances also remove the shared-kernel problem found in NEST Server (§0, "Not available yet"). If the planned NEST plugin system with runtime (re)loading arrives (mentioned in the NEST Desktop draft, WP1), it can replace this workaround.
 
