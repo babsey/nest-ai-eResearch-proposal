@@ -124,6 +124,7 @@ The **NESTML Server** turns a NESTML model into C++ code, builds it into a NEST 
 Session (one user or one AI conversation; id shared by nest-mcp, nestml-mcp and NEST Desktop)
 ├── nestml/                              (like ~/.local/share/nestml)
 │     ├── docs/                          (NESTML docs, for grounding the AI)
+│     ├── library/                       (NESTML model library: neurons, synapses)
 │     └── models/*.nestml                (sources)
 └── nest/                                (like ~/.local/share/nest-simulator, own NEST kernel)
       ├── docs/                          (NEST docs, for grounding the AI)
