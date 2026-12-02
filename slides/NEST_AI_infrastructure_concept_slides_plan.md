@@ -53,7 +53,7 @@ The PDF has bookmarks for the six sections. The old 15-slide outline is replaced
 18. **Mockups of use cases:** gallery, each caption real or illustrative.
 19. **Summary.**
 
-Still to check: pages 15 and 16 (Sessions, Secure access) still describe one NEST Server per session and OAuth to NEST Server; they predate the correction to nest-codium and option C (D11) and need rewriting (open task).
+Pages 15 and 16 were redrawn on 2026-12-02 for option C of D11 (nest-codium workspace plus NEST Server for remote runs; one allow-list, two sandboxes). They are vector pages (Lato); the D8 and D11 details they mark as open are still open.
 
 ## Design
 - Fonts: IBM Plex Sans for text, IBM Plex Mono for tool names.
