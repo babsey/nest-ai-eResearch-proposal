@@ -123,10 +123,12 @@ The **NESTML Server** turns a NESTML model into C++ code, builds it into a NEST 
 ```
 Session (one user or one AI conversation; id shared by nest-mcp, nestml-mcp and NEST Desktop)
 ├── nestml/                              (like ~/.local/share/nestml)
+│     ├── docs/                          (NESTML docs, for grounding the AI)
 │     ├── models/*.nestml                (sources)
 │     ├── target/*.cpp, *.h              (generated C++)
 │     └── modules/<module>.so            (built module)
 └── nest/                                (like ~/.local/share/nest-simulator, own NEST kernel)
+      ├── docs/                          (NEST docs, for grounding the AI)
       ├── scripts/                       (versions of the session script)
       ├── runs/                          (run records, recorder data)
       └── modules/<module>.so            (installed: the module is loaded once into this NEST)
