@@ -168,9 +168,9 @@ Details are in [NEST_AI_servers.md](NEST_AI_servers.md):
 
 | M | Month | Milestone |
 |---|---|---|
-| MS1 | 6 | Interface spec v0.1; OpenAPI drafts for NEST Server and NESTML Server; session concept decided |
-| MS2 | 12 | Interface spec v1.0 after community workshop; `nest-mcp` and `nestml-mcp` with sessions running on the test gateway |
-| MS3 | 18 | `nest-mcp`, first NEST Desktop UI components as MCP Apps (network graph, activity explorer) and assistant panel; `elephant-mcp`; step-wise NEST Server interface and `run_closed_loop` (Braitenberg demo); benchmark v1 |
+| MS1 | 6 | Interface spec v0.1; OpenAPI drafts for NEST Server and NESTML Server; session concept decided (D8) and the `nest-codium` / NEST Server connection decided (D11, after the remote-host test) |
+| MS2 | 12 | Interface spec v1.0 after community workshop; `nest-mcp` (on `nest-codium`) and `nestml-mcp` with sessions running on the test gateway; `nest-codium` served over HTTP behind the gateway |
+| MS3 | 18 | `nest-mcp`, first NEST Desktop UI components as MCP Apps (network graph, activity explorer) and assistant panel; `elephant-mcp`; runner backend from `nest-codium` to NEST Server (remote runs); step-wise NEST Server interface and `run_closed_loop` (Braitenberg demo, proof of concept); benchmark v1 |
 | MS4 | 24 | Hosted gateway on EBRAINS/JSC open for courses; NESTML model builder client usable in courses; first HPC job (down-scaled HuMAM) submitted and returned through MCP; first user study |
 | MS5 | 30 | Full-scale HuMAM run through `submit_hpc_job`; evaluation against the success criteria; interim report |
 | MS6 | 36 | Final release of spec and servers; final evaluation; Phase 2 proposal |
