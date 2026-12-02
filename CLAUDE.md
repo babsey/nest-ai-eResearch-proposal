@@ -35,7 +35,7 @@ IDEA: NEST AI infrastructure provides openAPIs that contains mcp servers and mcp
 ## Environment
 - `uv venv .venv-nest --python 3.12 && uv pip install --python .venv-nest/bin/python nest-simulator==3.10.0 elephant==1.2.1 matplotlib` - NEST/Elephant env (gitignored)
 - `.venv-nest/bin/python -m py_compile ai-apps/*/*.py usecases/*/*.py` - smoke check before commits (no test suite exists)
-- Commit routine: run the smoke check, then `git add` files by name (never `-A`; leave `slides/` and `survey/materials/raw/` out), commit with a message that says the smoke check passed and that no test suite exists
+- Commit routine: run the smoke check, then `git add` files by name (never `-A`; leave `survey/materials/raw/` out; `slides/` is tracked since 18b6091, stage its files by name), commit with a message that says the smoke check passed and that no test suite exists
 - New use case: create `usecases/<name>/` with README and add a row to the plan's Use cases table; scripts take paths as arguments, run them inside the folder
 - After moving/renaming a folder or file: `grep -rn "<old>"`, then fix `NEST_AI_*.md` links, README back-links (`../../NEST_AI_proposal_plan.md#use-cases` / `#ai-apps`), `slides/*_plan.md`, the smoke-check line above, and the use-case counts in `NEST_AI_open_tasks.md` and `NEST_AI_guideline_evaluation.md`; check every relative `](path)` resolves
 - Regenerate a figure into `$(mktemp -d)` with its `make_*.py` and `cmp` against the committed SVG to check reproducibility
@@ -44,7 +44,7 @@ IDEA: NEST AI infrastructure provides openAPIs that contains mcp servers and mcp
 - `soffice --headless --convert-to png|pdf file.svg` - render figures; LibreOffice uses only the first font-family (put `DejaVu Sans Mono` first), collapses leading spaces (use U+00A0) and renders SVG `<pattern>` fills (e.g. a dot grid) as black: draw explicit shapes on a white `<rect>`
 - Regenerate use-case figures inside their folder: `make_*.py out.svg <npz…>` (args: humam `cc1.0 cc2.5 fc`; jupyter-ai `../mcp-client-chat/nest_ei_network.npz …_g4.npz`; spatial-activity `spatial_waves.npz spatial_frames.png`; multisim, nestml-model-builder none). After a pure text rename, `git diff --stat '*.svg'` should show only the renamed lines
 - `figures/nest_ai_mcp_workflow.svg` has no `make_*.py`: edit the SVG directly, validate with `python3 -c "import xml.dom.minidom as m;m.parse(f)"` (no `xmllint`), then `soffice` to pdf and png in separate commands, not chained after the validator
-- `images/`, `slides/`, `.claude/` are intentionally untracked unless asked; check `materials/*.pdf` for personal survey content before committing
+- `images/`, `.claude/` are intentionally untracked unless asked; `slides/` (plan `.md` and the exported deck PDF, 10 MB) is tracked since 18b6091, and the deck itself is not reachable as an artifact, so a figure change there needs a new export; check `materials/*.pdf` and the slides PDF for personal survey content before committing
 
 ## Gotchas
 - NEST: changing `poisson_generator` rates between `nest.Run()` calls in one `Prepare()/Cleanup()` had no effect → use `nest.Simulate(dt)` per step in closed loops
