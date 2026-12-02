@@ -122,20 +122,22 @@ The **NESTML Server** turns a NESTML model into C++ code, builds it into a NEST 
 
 ```
 Session (one user or one AI conversation; id shared by nest-mcp, nestml-mcp and NEST Desktop)
-├── NEST workspace / NEST Server instance   (own NEST kernel)
-├── workspace /sessions/<session>/
-│     ├── models/*.nestml              (sources)
-│     ├── target/*.cpp, *.h            (generated C++)
-│     └── lib/<module_<session>_<hash>>.so       (built module)
-└── installed modules: [module_<session>_<hash>]  → loaded once into the NEST of the session
+├── nestml/                              (like ~/.local/share/nestml)
+│     ├── models/*.nestml                (sources)
+│     ├── target/*.cpp, *.h              (generated C++)
+│     └── modules/<module>.so            (built module)
+└── nest/                                (like ~/.local/share/nest-simulator, own NEST kernel)
+      ├── scripts/                       (versions of the session script)
+      ├── runs/                          (run records, recorder data)
+      └── modules/<module>.so            (installed: the module is loaded once into this NEST)
 ```
 
 1. `nestml-mcp.validate_model(source)` → `/getSpecs`: syntax and semantic check, structured errors back to the AI.
-2. `nestml-mcp.compile_model(source)` → `/generateModels` for the session: NESTML → C++ → `.so` in `/sessions/<session>/lib/`. Module name is unique per session and content hash (e.g. `nestml_<session>_<hash>module`), so there are no collisions.
-3. `install` → the session's NEST Server (remote run; for local runs the module goes into the `nest-codium` NEST, mechanism open, D11): `POST /api/Install {"module_name": "nestml_<session>_<hash>module"}`. The model is now in `GetKernelStatus("node_models")` / `/api/Models`.
+2. `nestml-mcp.compile_model(source)` → `/generateModels` for the session: NESTML → C++ → `.so` in `nestml/modules/` of the session. `<module>` is unique per session and content hash (e.g. `nestml_<session>_<hash>module`), so there are no collisions.
+3. `install` → the module goes into `nest/modules/` of the session and is loaded there (for a remote run, into the `nest/modules/` of the session's NEST Server, mechanism open, D11): `POST /api/Install {"module_name": "nestml_<session>_<hash>module"}`. The model is now in `GetKernelStatus("node_models")` / `/api/Models`.
 4. `nest-mcp.simulate(...)` uses the new model like a built-in one. NEST Desktop of the same session shows it in the model list and network graph.
 5. **Held for the session:** the module stays loaded in the NEST of the session across `ResetKernel` and repeated simulations **[verify module behaviour on ResetKernel in NEST ≥ 3.10]**. Same source → same hash → no recompilation (cache).
-6. **Session end** (logout or timeout): stop the NEST workspace and the NEST Server, delete `/sessions/<session>/`. NESTML sources and generated C++ can be exported before that (FAIR, reproducibility).
+6. **Session end** (logout or timeout): stop the NEST workspace and the NEST Server, delete the session folder. NESTML sources and generated C++ can be exported before that (FAIR, reproducibility).
 
 Why one NEST (NEST workspace or NEST Server instance) per session: NEST cannot unload an installed module, and a module name can be installed only once per kernel. Changing a model therefore means a new module name or a fresh instance. Per-session instances also remove the shared-kernel problem found in NEST Server (§0, "Not available yet"). If the planned NEST plugin system with runtime (re)loading arrives (mentioned in the NEST Desktop draft, WP1), it can replace this workaround.
 
