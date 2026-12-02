@@ -53,7 +53,7 @@ The PDF has bookmarks for the six sections. The old 15-slide outline is replaced
 18. **Mockups of use cases:** gallery, each caption real or illustrative.
 19. **Summary.**
 
-Pages 15 and 16 were redrawn on 2026-12-02 for option C of D11 (nest-codium workspace plus NEST Server for remote runs; one allow-list, two sandboxes). They are vector pages (Lato); the D8 and D11 details they mark as open are still open.
+Pages 15 and 16 were redrawn on 2026-12-02 for option C of D11 (NEST workspace plus NEST Server for remote runs; one allow-list, two sandboxes). They are vector pages (Lato); the D8 and D11 details they mark as open are still open.
 
 ## Design
 - Fonts: IBM Plex Sans for text, IBM Plex Mono for tool names.

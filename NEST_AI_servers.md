@@ -6,6 +6,8 @@
 
 `nest-mcp` does **not** run NEST itself. It is a thin MCP layer that translates AI tool calls into calls of the **`nest-codium` engine** (`prototypes/nest-codium-workspace`: PyNEST worker, docs, script workspace and validation, runs, web components), which runs the simulation.
 
+A **NEST workspace** is the session's `nest-codium` instance with its own scripts, versions and runs.
+
 **Correction 2026-12-02:** earlier versions named the NEST Server REST API as the backend of `nest-mcp`. The backend is `nest-codium`. **NEST Server stays in the picture as the way to run a simulation on a remote machine** (a server or HPC node reached over REST, as NEST Desktop does today). Direction chosen 2026-12-02: both paths, per run (`nest-codium` on the session's machine, NEST Server for runs on a remote machine); the details are open until `nest-codium` has been tested on a real remote host ([evaluation](NEST_AI_nest_codium_remote_evaluation.md), plan D11). The NEST Server notes below (routes, security settings, tool-to-route table) therefore describe the remote-execution path. Passages that still say "NEST Server" for the session instance, OAuth audience or module install need to be re-read for `nest-codium` plus remote NEST Server (see the open tasks).
 
 ```
@@ -77,11 +79,11 @@ Figure: [login with EBRAINS](ai-apps/nest-desktop-app/nest_desktop_app_login.svg
 
 | Layer | Rule |
 |---|---|
-| **Network** | `nest-codium` workspaces and NEST Server instances run in a private container network (Kubernetes network policy / firewall). Only `nest-mcp` (and the session manager) may open connections; no public port, no CORS origins. |
+| **Network** | NEST workspaces and NEST Server instances run in a private container network (Kubernetes network policy / firewall). Only `nest-mcp` (and the session manager) may open connections; no public port, no CORS origins. |
 | **User → MCP server** | OAuth 2.1 as in the MCP authorization spec: the MCP server is a protected resource; AI hosts discover the authorization server (EBRAINS IAM, later Helmholtz AAI) via protected-resource metadata and log in with authorization code + PKCE. Tokens are bound to the gateway (audience check); token passthrough is not allowed. |
 | **Scopes** | Per tool group, e.g. `nest:read` (models, docs, status), `nest:simulate` (build and run within limits), `nest:hpc` (submit HPC jobs, needs user confirmation and budget), `nest:admin` (operators). `nest-mcp` refuses tools whose scope the token lacks. |
 | **MCP server → backend** | `nest-mcp` never forwards the user token. For **NEST Server** the session manager issues a **short-lived, per-session token** (OAuth token exchange or client credentials) whose audience is the session's NEST Server; it replaces the static `NESTServerAuth` token in hosted mode, and NEST Server checks it (new in WP1: JWT validation as an alternative to the static token). **`nest-codium` has no authentication of its own** (checked 2026-12-02): locally it runs in the `nest-mcp` process or over stdio; over HTTP it is reachable only from the gateway inside the private network, so the gateway's token check is the only one (open, D11). |
-| **Session binding** | The token carries user and session id; a NEST Server instance accepts only tokens for its own session, so one user can't reach another user's kernel. A `nest-codium` workspace per session does not exist yet (today one workspace per user); it is new work in WP1 (D8). |
+| **Session binding** | The token carries user and session id; a NEST Server instance accepts only tokens for its own session, so one user can't reach another user's kernel. A NEST workspace per session does not exist yet (today one workspace per user); it is new work in WP1 (D8). |
 | **Limits and audit** | `nest-mcp` validates every call (allow-listed PyNEST calls, neuron/connection/time limits, quotas); `/exec` stays disabled on NEST Server and `nest-codium` runs scripts in docker; every call is logged with user (pseudonymised), session, tool and arguments, which also feeds provenance. |
 | **NEST Desktop** | In hosted mode NEST Desktop uses the backends **through the gateway as an MCP client** with the same OAuth login, so GUI and AI share one session and one access path. |
 | **Local use** | On a laptop or in a course container, `nest-mcp` talks to `nest-codium` over stdio (or to a NEST Server on `localhost` with the static token); no OAuth server is needed. Direct REST access to a local NEST Server stays possible for scripts. |
@@ -120,7 +122,7 @@ The **NESTML Server** turns a NESTML model into C++ code, builds it into a NEST 
 
 ```
 Session (one user or one AI conversation; id shared by nest-mcp, nestml-mcp and NEST Desktop)
-├── nest-codium workspace / NEST Server instance   (own NEST kernel)
+├── NEST workspace / NEST Server instance   (own NEST kernel)
 ├── workspace /sessions/<session>/
 │     ├── models/*.nestml              (sources)
 │     ├── target/*.cpp, *.h            (generated C++)
@@ -133,9 +135,9 @@ Session (one user or one AI conversation; id shared by nest-mcp, nestml-mcp and 
 3. `install` → the session's NEST Server (remote run; for local runs the module goes into the `nest-codium` NEST, mechanism open, D11): `POST /api/Install {"module_name": "nestml_<session>_<hash>module"}`. The model is now in `GetKernelStatus("node_models")` / `/api/Models`.
 4. `nest-mcp.simulate(...)` uses the new model like a built-in one. NEST Desktop of the same session shows it in the model list and network graph.
 5. **Held for the session:** the module stays loaded in the NEST of the session across `ResetKernel` and repeated simulations **[verify module behaviour on ResetKernel in NEST ≥ 3.10]**. Same source → same hash → no recompilation (cache).
-6. **Session end** (logout or timeout): stop the `nest-codium` workspace and the NEST Server, delete `/sessions/<session>/`. NESTML sources and generated C++ can be exported before that (FAIR, reproducibility).
+6. **Session end** (logout or timeout): stop the NEST workspace and the NEST Server, delete `/sessions/<session>/`. NESTML sources and generated C++ can be exported before that (FAIR, reproducibility).
 
-Why one NEST (`nest-codium` workspace or NEST Server instance) per session: NEST cannot unload an installed module, and a module name can be installed only once per kernel. Changing a model therefore means a new module name or a fresh instance. Per-session instances also remove the shared-kernel problem found in NEST Server (§0, "Not available yet"). If the planned NEST plugin system with runtime (re)loading arrives (mentioned in the NEST Desktop draft, WP1), it can replace this workaround.
+Why one NEST (NEST workspace or NEST Server instance) per session: NEST cannot unload an installed module, and a module name can be installed only once per kernel. Changing a model therefore means a new module name or a fresh instance. Per-session instances also remove the shared-kernel problem found in NEST Server (§0, "Not available yet"). If the planned NEST plugin system with runtime (re)loading arrives (mentioned in the NEST Desktop draft, WP1), it can replace this workaround.
 
 ### MCP client for the NESTML model builder
 
