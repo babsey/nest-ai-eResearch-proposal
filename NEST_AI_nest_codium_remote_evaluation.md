@@ -56,6 +56,8 @@ Three ways to connect the two; none is built or tested:
 | B. `nest-codium` local, runs go to a NEST Server on the remote machine | a NEST Server runner (new isolation/runner backend) that sends the script or calls over REST | remote compute and MPI through an existing service; local UI and validation | validation needs NEST locally; `/exec` is off by default and RestrictedPython limits scripts; results must come back as recorder files |
 | C. both, chosen per run | A and B | covers courses (A) and large runs (B) | most work; two safety models |
 
+**Direction chosen 2026-12-02 (user): C.** The details below are still to be worked out.
+
 ## Next steps to settle it
 
 1. Run the same test on a real remote host (SSH, then a container on EBRAINS/JSC): start with HTTP and
@@ -63,4 +65,4 @@ Three ways to connect the two; none is built or tested:
 2. Add an HTTP option to `nest-mcp-server` and split or lazily load `app.html` (below 1 MiB per event).
 3. Prototype a NEST Server runner behind the `Runner` interface (`execution/runner.py`) and compare it
    with A on one Brunel run and one larger run (time, result transfer, errors).
-4. Then decide A, B or C in D11 and update WP1, WP5, D3 and D8.
+4. Update WP1, WP5, D3 and D8 for option C (two paths, two safety models, one `nest-mcp` interface).
