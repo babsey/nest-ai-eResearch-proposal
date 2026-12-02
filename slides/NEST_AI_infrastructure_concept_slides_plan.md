@@ -8,7 +8,7 @@ Sources: `NEST_AI_proposal_plan.md` (§0 core idea, NEST Desktop components, int
 ## Mockup graphs (already uploaded as deck assets)
 | Figure (`*.png`) | Folder | Used on slide |
 |---|---|---|
-| nest_ai_mcp_workflow | `figures/nest_ai_mcp_workflow` | Architecture (**re-upload the PNG**: the deck's copy predates the `<name>-codium` boxes) |
+| nest_ai_mcp_workflow | `figures/nest_ai_mcp_workflow` | Architecture (PDF export: page 6 patched with the new figure on 2026-12-02; **a deck, if rebuilt, needs the new PNG**) |
 | nest_ai_chat | `usecases/mcp-client-chat` | MCP Apps in a chat |
 | jupyter_ai_usecase | `usecases/jupyter_ai` | From chat to notebook |
 | nestml_model_builder | `ai-apps/nestml-model-builder` | NESTML model builder |
