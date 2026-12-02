@@ -65,7 +65,7 @@ Priority: **P1** blocks writing or funding · **P2** needed before submission ·
 | ☐ | NEST Desktop app figure: E → I row shows indegree 200 while the run, code editor and model tree use 800 (README); decide relabel to 800 or change the model and re-run (200 gave a bursting state, E 173/s) | P2 | SSp | `ai-apps/nest-desktop-app` |
 | ☐ | Confirm proposed component names `activity-stats`, `code-editor`, and which server computes the activity statistics in the NEST-only student environment; decide D10 (chat or no chat in courses) | P3 | lead | plan §0, D10 |
 
-## 4 Writing (form 53.35 in `template/`)
+## 4 Writing (form 53.35 in `latex_template/`)
 
 | ✓ | Section | Prio | Status |
 |---|---|---|---|
