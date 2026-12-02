@@ -15,6 +15,8 @@ Sources: `NEST_AI_proposal_plan.md` (§0 core idea, NEST Desktop components, int
 | notation_usecase | `usecases/network-notation` | Network diagrams (Senk notation) |
 | humam, dbs_twin, robotics, sp, publication, spatial | `usecases/` | Use-case gallery |
 
+**Added to the exported PDF (2026-12-02, not in the outline above):** page 20 compares NEST Desktop + NEST Server with NEST Codium (five rows: what it is, source of truth, checks before a run, where it runs, AI access) and closes with the plan's option C (D11). It is a vector page (Lato, 960 × 540 pt) inserted after "Continue working on NEST Codium (Prototype) without AI"; the Desktop column is taken from the plan and was not re-checked against the app. A rebuilt deck needs this slide again.
+
 Every figure gets a caption that says what is real and what is not. Example: "Mockup; data from a real NEST 3.10.0 / Elephant 1.2.1 simulation" or "illustrative", following the labels in the plan, as CLAUDE.md requires.
 
 ## Deck outline (15 slides, 16:9)
