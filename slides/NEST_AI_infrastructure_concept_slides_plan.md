@@ -19,22 +19,41 @@ Sources: `NEST_AI_proposal_plan.md` (§0 core idea, NEST Desktop components, int
 
 Every figure gets a caption that says what is real and what is not. Example: "Mockup; data from a real NEST 3.10.0 / Elephant 1.2.1 simulation" or "illustrative", following the labels in the plan, as CLAUDE.md requires.
 
-## Deck outline (15 slides, 16:9)
-1. **Cover:** NEST AI infrastructure. The one-line idea, DFG e-Research-Technologien Phase 1, placeholders for presenter, venue and date.
-2. **Need:** big numbers from the survey: 81 % (13 of 16) use LLMs, 75 % strong interest, 69 % want code generation, 54 % debugging. The source line marks n = 16 as still to be confirmed.
-3. **Core idea** (accent slide): every tool gets an OpenAPI service plus an MCP server, so any AI host can use it, with the human in control.
-4. **Four components:** NEST, NESTML, Elephant, NEST Desktop. For each: its backend service, its MCP server and what it exposes. Add the local engine under each MCP server: `nest-codium` and `nestml-codium` (prototypes exist), `elephant-codium` (planned, no prototype yet).
-5. **Architecture:** the MCP workflow figure plus the 6 steps of one session. The figure (re-exported 2026-12-02, 1400 × 856) shows a `<name>-codium` engine box under each MCP server; the `nest-mcp` link is labelled "backend": the `nest-codium` engine (plan D11, decided); NEST Server runs simulations on a remote machine. `elephant-codium` is planned.
-6. **NEST Desktop, three roles:** MCP server, provider of UI components (MCP Apps, `ui://`), MCP client.
-7. **MCP Apps in a chat:** the chat example mockup, with the prompt, the 4 tool calls and the key results.
-8. **From chat to notebook:** the Jupyter AI mockup, comparing g = 8 and g = 4 in a small table.
-9. **Network diagrams as an MCP function:** the notation figure, `render_network_diagram` and `describe_network`.
-10. **NESTML model builder:** the mockup plus the 8-step build loop (nothing compiles without confirmation).
-11. **Sessions:** a per-session NEST Server and NESTML workspace, and the steps compile → install → simulate → cleanup.
-12. **One way in, with OAuth:** a flow of shapes (AI host → gateway/nest-mcp → session manager → private NEST Server), plus scopes and limits.
-13. **Interface specification (WP0):** a grid of 12 topics; v0.1 in M6, v1.0 in M12; hosted in the `nest/` GitHub organisation.
-14. **Use cases:** a 3×2 gallery (HuMAM, DBS twin, robotics, structural plasticity, Brunel 2000, spatial). Each caption labels the figure as real or illustrative.
-15. **Summary and next steps:** proof of concept, pilot test (generic LLM vs. LLM + MCP), interface concept outline.
+## Deck outline (19 pages of the exported PDF, 16:9; restructured 2026-12-02)
+The PDF has bookmarks for the six sections. The old 15-slide outline is replaced by this one.
+
+**1 Opening**
+1. **Cover:** NEST AI infrastructure, DFG e-Research-Technologien Phase 1.
+2. **Need:** survey numbers (n = 16): 81 % (13 of 16) use LLMs, 75 % strong interest, 69 % code generation, 54 % debugging.
+3. **Core idea** (accent slide): every tool gets an OpenAPI service and an MCP server, so any AI host can use it.
+
+**2 Concept**
+4. **Three tools, one interface:** NEST, NESTML, Elephant, each with a service and an MCP server.
+5. **Architecture:** the MCP workflow figure (nest-codium as backend of `nest-mcp`, D11) and the 6 steps of one session.
+6. **Top-level rule for the AI:** the hard-coded script is the source of truth; how the user reads and validates it.
+7. **NEST Desktop, three roles:** MCP server, provider of UI components (MCP Apps), MCP client.
+
+**3 Prototype: NEST Codium**
+8. **Comparison:** NEST Desktop + NEST Server vs. NEST Codium (six rows), closing with option C of D11.
+9. **NEST Codium:** network graph, parameter editor and the activity of a real run (screenshots of 2026-12-02).
+
+**4 Apps and mockups**
+10. **MCP client in a chat:** network, activity and analysis inline.
+11. **Jupyter AI:** from exploration to a reproducible notebook.
+12. **Network diagrams as an MCP function:** Senk notation, `render_network_diagram`, `describe_network`.
+13. **NESTML model builder:** the mockup and its build loop.
+14. **NESTML Codium (prototype):** screenshot of the editor (not refreshed).
+
+**5 Sessions, security, specification**
+15. **Sessions:** a compiled model stays with its session.
+16. **Secure access:** backend servers only through MCP, with OAuth.
+17. **Interface specification (WP0):** one standard before three servers.
+
+**6 Use cases and summary**
+18. **Mockups of use cases:** gallery, each caption real or illustrative.
+19. **Summary.**
+
+Still to check: pages 15 and 16 (Sessions, Secure access) still describe one NEST Server per session and OAuth to NEST Server; they predate the correction to nest-codium and option C (D11) and need rewriting (open task).
 
 ## Design
 - Fonts: IBM Plex Sans for text, IBM Plex Mono for tool names.
