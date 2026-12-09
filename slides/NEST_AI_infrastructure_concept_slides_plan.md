@@ -42,7 +42,7 @@ The PDF has bookmarks for the six sections. The old 15-slide outline is replaced
 11. **Jupyter AI:** from exploration to a reproducible notebook.
 12. **Network diagrams as an MCP function:** Senk notation, `render_network_diagram`, `describe_network`.
 13. **NESTML model builder:** the mockup and its build loop.
-14. **NESTML Codium (prototype):** screenshot of the editor (not refreshed).
+14. **NESTML Codium (prototype):** screenshot of 2026-12-09 (prototype of 2026-12-04): editor with `iaf_psc_alpha_neuron` and the Characterisation tab (synaptic response from NESTML's Python target, no NEST; real run, NESTML 9.x). Not shown yet: `nestml-mcp` as engine on `nestml-codium` (plan D12, open).
 
 **5 Sessions, security, specification**
 15. **Sessions:** a compiled model stays with its session.
