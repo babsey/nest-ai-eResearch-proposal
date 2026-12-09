@@ -1,6 +1,6 @@
 # NEST AI infrastructure: backend servers and the NESTML model builder client
 
-*Part of the [proposal plan](NEST_AI_proposal_plan.md) (§0), split out to keep the plan under 400 lines. Covers `nest-codium` as the backend of `nest-mcp` (NEST Server is the remote-execution path, not the backend), the NESTML Server and the MCP client for the NESTML model builder. Plan version 3.6, 2026-11-11.*
+*Part of the [proposal plan](NEST_AI_proposal_plan.md) (§0), split out to keep the plan under 400 lines. Covers `nest-codium` as the backend of `nest-mcp`, `nestml-codium` as the engine of `nestml-mcp` (NEST Server is the remote-execution path, not the backend), the NESTML Server and the MCP client for the NESTML model builder. Plan version 3.10, 2026-12-09.*
 
 ### nest-codium as backend of the NEST MCP server
 
@@ -98,6 +98,28 @@ Why this design (2026-12-02: `nest-codium` is the backend; NEST Server runs simu
 - **Local first.** Installation is `pip`/`uv` or a container; no hosted service is needed for offline or course use. The hosted gateway (OAuth, per-session containers) then wraps the same engine.
 - **Open: safety model.** `nest-codium` runs scripts in docker with static lint; WP2 asks for an allow-list of calls and limits. The reconciliation is part of WP2 (plan D11).
 
+### nestml-codium as engine of the NESTML MCP server
+
+`nestml-mcp` is a thin MCP layer over the **`nestml-codium` engine** (`prototypes/nestml-codium-workspace`, packages `nestml-codium` and `nestml-mcp-server`, 115 commits, last 2026-12-04), the same pattern as `nest-mcp` on `nest-codium` (plan **D12**, a proposal, open). The engine never imports `mcp` (a boundary test enforces it); `nestml-mcp-server` is stdio glue over the same `WorkbenchCore` as the browser editor.
+
+**State of the prototype (read from its README and plans, 2026-12-09; tests as it reports them, not re-run here):**
+
+| Area | Done | Not built |
+|---|---|---|
+| Models | versioned workspace (`models/<id>/<id>_v<N>.nestml`, never overwritten, stale base refused with a diff); MCP `list_models`, `get_model`, `save_model`, `list_model_versions` | sessions (one workspace per user today) |
+| Validation | pynestml in a warm worker (small model 0.4–0.6 s, 5.6 KB model 1.4 s), line/column findings, `IMPLICIT_UNIT_FACTOR` warnings; MCP `validate_model`, `check_code` | no model lint of its own; "valid" is not "behaves correctly" |
+| Generation check | `check_generation` (NESTML **Python target**: generated / model_errors / inconclusive; 25 of 30 official neurons generate, all 10 synapses are `inconclusive`) | **NEST code generation and build, `compile_model`, install into a NEST** (`generate/` is not built) |
+| Knowledge | fetched official NESTML models and docs (`fetch_model_library`, `list_library_models`, `get_library_model`, `import_library_model`, `fetch_model_docs`), language spec generated from NESTML (`nestml://spec`) | `search_docs`, `explain_error` |
+| Test protocols | characterisation tab without NEST (synaptic response, spike trains, rate against rate, current pulse/ramp/noise, f–I curve with onset current; 24 of 30 official neurons run), charts as SVG, numbers as CSV | synaptic noise; not exposed as MCP tool |
+| UI | CodeMirror editor, findings, diagram, Python tab, parameters, settings; `edit_model` returns a loopback link | MCP App delivery (editor inside the AI host) |
+| Environment | `get_nestml_environment` (NESTML version, floor `>=9.0`; tested on 9.0.0 and 9.0.1) | HTTP transport, auth, gateway |
+
+**What this means for the plan:**
+- Steps 3 and 4 of the build loop (check, test) can start from existing tools; step 5 (compile) is the gap. The characterisation (Python target) can give a first f–I curve **without** the session's NEST, but the proposal's test in `nest-mcp` (NEST itself) stays the reference, because the Python target cannot generate synapses.
+- Tool mapping: `nestml-mcp.validate_model` = `validate_model`/`check_code` (exists); `compile_model`, `list_session_models` = new (WP2); `get_model_source` = `get_model` (exists, rename or alias).
+- The standalone prototype uses `~/.local/share/nestml-codium/` (README) while the session layout above uses `nestml/{docs,library,models}`; align in WP1.
+- Open: whether the compile step lives in `nestml-codium` (D12 recommendation) or stays in the separate NESTML Server (Flask, no sessions, no OpenAPI).
+
 ### NESTML Server: compile NESTML to C++ and keep the model for the session
 
 The **NESTML Server** turns a NESTML model into C++ code, builds it into a NEST extension module (shared library) and makes it available to **the NEST that runs the simulation of the same session**: the session's `nest-codium` NEST (local) or its NEST Server (remote run, plan D11 option C). The compiled model stays there for the whole session, so the user or the AI can simulate it as often as needed without recompiling.
@@ -133,7 +155,7 @@ Session (one user or one AI conversation; id shared by nest-mcp, nestml-mcp and 
       └── modules/<module>.so            (the built module, installed here and loaded once into this NEST)
 ```
 
-1. `nestml-mcp.validate_model(source)` → `/getSpecs`: syntax and semantic check, structured errors back to the AI.
+1. `nestml-mcp.validate_model(source)` (`nestml-codium` validator today; `/getSpecs` of the NESTML Server in the old design): syntax and semantic check, structured errors back to the AI.
 2. `nestml-mcp.compile_model(source)` → `/generateModels` for the session: NESTML → C++ and the build run in a temporary folder (`/tmp`); only the finished module is copied to `nest/modules/` of the session. `<module>` is unique per session and content hash (e.g. `nestml_<session>_<hash>module`), so there are no collisions.
 3. `install` → the module in `nest/modules/` of the session is loaded into the NEST (for a remote run, the module has to be in the `nest/modules/` of the session's NEST Server, mechanism open, D11): `POST /api/Install {"module_name": "nestml_<session>_<hash>module"}`. The model is now in `GetKernelStatus("node_models")` / `/api/Models`.
 4. `nest-mcp.simulate(...)` uses the new model like a built-in one. NEST Desktop of the same session shows it in the model list and network graph.

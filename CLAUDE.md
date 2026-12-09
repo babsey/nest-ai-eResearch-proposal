@@ -17,7 +17,7 @@ IDEA: NEST AI infrastructure provides openAPIs that contains mcp servers and mcp
 - `NEST_AI_interface_concept.md` - §0 details split from the plan: NEST Desktop UI components for MCP clients (MCP Apps), standard AI/MCP interface concept (WP0), session script
 - `NEST_AI_nest_codium_remote_evaluation.md` - evaluation of nest-codium on a remote machine (D11; loopback test only, options A/B/C)
 - `NEST_AI_desktop_server_vs_codium.md` - difference between NEST Desktop + NEST Server and NEST Codium (same content as deck page 8)
-- `NEST_AI_servers.md` - §0 details split from the plan: `nest-codium` as backend of `nest-mcp` (NEST Server = remote runs), NESTML Server, MCP client for the NESTML model builder
+- `NEST_AI_servers.md` - §0 details split from the plan: `nest-codium` as backend of `nest-mcp` (NEST Server = remote runs), `nestml-codium` as engine of `nestml-mcp` (D12, open), NESTML Server, MCP client for the NESTML model builder
 - `NEST_AI_environment_analysis.md` - environment analysis (proposal §1.2); facts marked **[verify]** are unchecked
 - `NEST_AI_needs_analysis.md` (§1.1, requirements A1–A8) · `NEST_AI_questionnaires.md` (Q1–Q4) · `NEST_AI_guideline_evaluation.md` · `NEST_AI_open_tasks.md` (prioritised checklist; update when tasks are done)
 - `usecases/<name>/` - one folder per use case: `README.md` (description, data, provenance, reproduction), data scripts (`*.py` → `.npz`), drawing scripts (`make_*.py` → `.svg`), figure; index in `usecases/README.md`; summary table in the plan (§0 Use cases)
