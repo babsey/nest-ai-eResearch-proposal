@@ -42,7 +42,7 @@ The PDF has bookmarks for the six sections. The old 15-slide outline is replaced
 11. **Jupyter AI:** from exploration to a reproducible notebook.
 12. **Network diagrams as an MCP function:** Senk notation, `render_network_diagram`, `describe_network`.
 13. **NESTML model builder:** the mockup and its build loop.
-14. **NESTML Codium (prototype):** screenshot of 2026-12-09 (prototype of 2026-12-04): editor with `iaf_psc_alpha_neuron` and the Characterisation tab (synaptic response from NESTML's Python target, no NEST; real run, NESTML 9.x). Not shown yet: `nestml-mcp` as engine on `nestml-codium` (plan D12, open).
+14. **NESTML Codium (prototype):** screenshot of 2026-12-09 (prototype of 2026-12-04): editor with `iaf_psc_alpha_neuron` and the Characterisation tab (synaptic response from NESTML's Python target, no NEST; real run, NESTML 9.x). `nestml-codium` is the engine of `nestml-mcp` (plan D12, decided 2026-12-09).
 
 **5 Sessions, security, specification**
 15. **Sessions:** a compiled model stays with its session.
@@ -53,7 +53,7 @@ The PDF has bookmarks for the six sections. The old 15-slide outline is replaced
 18. **Mockups of use cases:** gallery, each caption real or illustrative.
 19. **Summary.**
 
-Pages 15 and 16 were redrawn on 2026-12-02 for option C of D11 (NEST workspace plus NEST Server for remote runs; one allow-list, two sandboxes). They are vector pages (Lato); the D8 and D11 details they mark as open are still open.
+Page 15 was redrawn again on 2026-12-09 for D12 (validate exists in `nestml-codium`, compile still to build there). Pages 15 and 16 were redrawn on 2026-12-02 for option C of D11 (NEST workspace plus NEST Server for remote runs; one allow-list, two sandboxes). They are vector pages (Lato); the D8 and D11 details they mark as open are still open.
 
 ## Design
 - Fonts: IBM Plex Sans for text, IBM Plex Mono for tool names.

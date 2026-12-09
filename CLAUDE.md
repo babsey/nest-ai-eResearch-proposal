@@ -17,7 +17,7 @@ IDEA: NEST AI infrastructure provides openAPIs that contains mcp servers and mcp
 - `NEST_AI_interface_concept.md` - §0 details split from the plan: NEST Desktop UI components for MCP clients (MCP Apps), standard AI/MCP interface concept (WP0), session script
 - `NEST_AI_nest_codium_remote_evaluation.md` - evaluation of nest-codium on a remote machine (D11; loopback test only, options A/B/C)
 - `NEST_AI_desktop_server_vs_codium.md` - difference between NEST Desktop + NEST Server and NEST Codium (same content as deck page 8)
-- `NEST_AI_servers.md` - §0 details split from the plan: `nest-codium` as backend of `nest-mcp` (NEST Server = remote runs), `nestml-codium` as engine of `nestml-mcp` (D12, open), NESTML Server, MCP client for the NESTML model builder
+- `NEST_AI_servers.md` - §0 details split from the plan: `nest-codium` as backend of `nest-mcp` (NEST Server = remote runs), `nestml-codium` as engine of `nestml-mcp` (D12), NESTML Server, MCP client for the NESTML model builder
 - `NEST_AI_environment_analysis.md` - environment analysis (proposal §1.2); facts marked **[verify]** are unchecked
 - `NEST_AI_needs_analysis.md` (§1.1, requirements A1–A8) · `NEST_AI_questionnaires.md` (Q1–Q4) · `NEST_AI_guideline_evaluation.md` · `NEST_AI_open_tasks.md` (prioritised checklist; update when tasks are done)
 - `usecases/<name>/` - one folder per use case: `README.md` (description, data, provenance, reproduction), data scripts (`*.py` → `.npz`), drawing scripts (`make_*.py` → `.svg`), figure; index in `usecases/README.md`; summary table in the plan (§0 Use cases)
@@ -37,6 +37,7 @@ IDEA: NEST AI infrastructure provides openAPIs that contains mcp servers and mcp
 - Figures: label every plot as real (name NEST/Elephant version) or illustrative/synthetic; never present invented numbers as results
 - Survey charts: one page per question, group colour by `group_of(qid)` (G01 blue, G02 orange, G03 green, G04 violet, G05 magenta), answers sorted by score, table under the chart in the same order, bold only answers > 35 % of respondents (none on the vertical G04Q20, y-max 5), multiple-choice questions say so on the x-axis; rating scales in `RATING_SORTED` (G04Q20) are ordered 1–7 by scale value, not by count
 - Prototypes live in `../../prototypes/` (`nest-codium-workspace`, `nestml-codium-workspace`, `nest-mcp-server_v1`, `nest-mcp-app-wrapper_v1`); each MCP server may sit on a local `<name>-codium` engine (`elephant-codium` is planned, no prototype); `nest-codium` is the backend of `nest-mcp`, not the NEST Server API (plan **D11**, decided by the user 2026-12-02); NEST Server is how simulations run on a remote machine (and the service behind NEST Desktop today)
+- Plan D12 is decided (user, 2026-12-09): `nestml-codium` is the engine of `nestml-mcp`; the compile step (NESTML → C++ → module) is built into `nestml-codium` (`generate/`), not a separate NESTML Server service; the prototype has no NEST build yet (its generation check uses the Python target)
 - Plan D11 is decided: `nest-codium` is the backend of `nest-mcp`, NEST Server runs simulations on a remote machine (option C, both per run); how the two connect stays open until `nest-codium` is tested on a real remote host (`NEST_AI_nest_codium_remote_evaluation.md`)
 
 ## Environment

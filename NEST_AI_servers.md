@@ -100,7 +100,7 @@ Why this design (2026-12-02: `nest-codium` is the backend; NEST Server runs simu
 
 ### nestml-codium as engine of the NESTML MCP server
 
-`nestml-mcp` is a thin MCP layer over the **`nestml-codium` engine** (`prototypes/nestml-codium-workspace`, packages `nestml-codium` and `nestml-mcp-server`, 115 commits, last 2026-12-04), the same pattern as `nest-mcp` on `nest-codium` (plan **D12**, a proposal, open). The engine never imports `mcp` (a boundary test enforces it); `nestml-mcp-server` is stdio glue over the same `WorkbenchCore` as the browser editor.
+`nestml-mcp` is a thin MCP layer over the **`nestml-codium` engine** (`prototypes/nestml-codium-workspace`, packages `nestml-codium` and `nestml-mcp-server`, 115 commits, last 2026-12-04), the same pattern as `nest-mcp` on `nest-codium` (plan **D12**, decided by the user 2026-12-09). The engine never imports `mcp` (a boundary test enforces it); `nestml-mcp-server` is stdio glue over the same `WorkbenchCore` as the browser editor.
 
 **State of the prototype (read from its README and plans, 2026-12-09; tests as it reports them, not re-run here):**
 
@@ -118,7 +118,7 @@ Why this design (2026-12-02: `nest-codium` is the backend; NEST Server runs simu
 - Steps 3 and 4 of the build loop (check, test) can start from existing tools; step 5 (compile) is the gap. The characterisation (Python target) can give a first f–I curve **without** the session's NEST, but the proposal's test in `nest-mcp` (NEST itself) stays the reference, because the Python target cannot generate synapses.
 - Tool mapping: `nestml-mcp.validate_model` = `validate_model`/`check_code` (exists); `compile_model`, `list_session_models` = new (WP2); `get_model_source` = `get_model` (exists, rename or alias).
 - The standalone prototype uses `~/.local/share/nestml-codium/` (README) while the session layout above uses `nestml/{docs,library,models}`; align in WP1.
-- Open: whether the compile step lives in `nestml-codium` (D12 recommendation) or stays in the separate NESTML Server (Flask, no sessions, no OpenAPI).
+- Decided (D12): the compile step goes into `nestml-codium` (`generate/`), taken from the NESTML Server code; the separate NESTML Server (Flask, no sessions, no OpenAPI) is not a service of the infrastructure. How a built module reaches a remote NEST Server stays open (D11).
 
 ### NESTML Server: compile NESTML to C++ and keep the model for the session
 
