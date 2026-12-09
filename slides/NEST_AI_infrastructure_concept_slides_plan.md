@@ -1,4 +1,4 @@
-# Plan: Concept slides for NEST AI infrastructure, with mockup graphs
+# Plan: Concept slides for NEST and AI, with mockup graphs
 
 ## Context
 You want a slide deck that presents the **concept** of the NEST AI proposal: the architecture, the role of each tool and how AI hosts use them. The slides show the existing mockup figures. The plan and budget parts (work packages, milestones, budget) are left out. An empty Slides deck already exists at https://claude.ai/artifact/PP91aRUc5frca29b9XThW7, and 11 figure PNGs are already uploaded to it. I'll fill that deck and won't create a new one.
@@ -8,14 +8,14 @@ Sources: `NEST_AI_proposal_plan.md` (§0 core idea, NEST Desktop components, int
 ## Mockup graphs (already uploaded as deck assets)
 | Figure (`*.png`) | Folder | Used on slide |
 |---|---|---|
-| nest_ai_mcp_workflow | `figures/nest_ai_mcp_workflow` | Architecture (PDF export: page 6 patched with the new figure on 2026-12-02; **a deck, if rebuilt, needs the new PNG**) |
+| nest_ai_mcp_workflow | `figures/nest_ai_mcp_workflow` | Architecture (PDF page 5; **a deck, if rebuilt, needs the new PNG**) |
 | nest_ai_chat | `usecases/mcp-client-chat` | MCP Apps in a chat |
 | jupyter_ai_usecase | `usecases/jupyter_ai` | From chat to notebook |
 | nestml_model_builder | `ai-apps/nestml-model-builder` | NESTML model builder |
 | notation_usecase | `usecases/network-notation` | Network diagrams (Senk notation) |
 | humam, dbs_twin, robotics, sp, publication, spatial | `usecases/` | Use-case gallery |
 
-**Exported PDF after 2026-12-02 (19 pages, not the 15-slide outline above):** pages 1-16 as before; the eight NEST Codium screenshot pages (Claude Desktop pilot, widget, editor, diff, graph, parameters, two Jupyter AI pilots) are replaced by **one NEST Codium slide** (page 17: network graph, parameter editor and activity of a real NEST 3.10.0 run, screenshots of the stand-alone workbench of 2026-12-02); page 18 compares NEST Desktop + NEST Server with NEST Codium (six rows: what it is, source of truth, before a run, runs on, state, AI access; NEST Server is stateless and writes no files, NEST Codium writes files) and closes with option C of D11; page 19 is the NESTML Codium slide (screenshot not refreshed). Pages 17-18 are vector pages (Lato, 960 x 540 pt); the Desktop column is from the plan, not re-checked. The removed pages are in git history (`dcdf698`). A rebuilt deck needs these slides again.
+**Exported PDF (19 pages, current):** the outline below is the page order; page numbers in older notes are obsolete. Vector pages (Lato, 960 x 540 pt): 8 (comparison, six rows, closes with option C of D11), 9 (NEST Codium: graph, parameters, activity of a real NEST 3.10.0 run, screenshots of 2026-12-02), 15 (sessions), 16 (secure access); all other pages are rasters. The architecture figure is on page 5 (patched with the new figure on 2026-12-02; **a deck, if rebuilt, needs the new PNG**). The removed screenshot pages are in git history (`dcdf698`). The cover (page 1) was patched on 2026-12-09: title "NEST and AI", footer "plan v3.10" (IBM Plex Sans re-typeset, text layer updated).
 
 Every figure gets a caption that says what is real and what is not. Example: "Mockup; data from a real NEST 3.10.0 / Elephant 1.2.1 simulation" or "illustrative", following the labels in the plan, as CLAUDE.md requires.
 
@@ -23,7 +23,7 @@ Every figure gets a caption that says what is real and what is not. Example: "Mo
 The PDF has bookmarks for the six sections. The old 15-slide outline is replaced by this one.
 
 **1 Opening**
-1. **Cover:** NEST AI infrastructure, DFG e-Research-Technologien Phase 1.
+1. **Cover:** NEST and AI, DFG e-Research-Technologien Phase 1.
 2. **Need:** survey numbers (n = 16): 81 % (13 of 16) use LLMs, 75 % strong interest, 69 % code generation, 54 % debugging.
 3. **Core idea** (accent slide): every tool gets an OpenAPI service and an MCP server, so any AI host can use it.
 
@@ -72,3 +72,6 @@ I'll publish them to the existing deck url with `root` set to that folder: first
 ## Verification
 - Open the deck link and page through it in the viewer. Check that every image loads, no text overflows and every caption says real or illustrative.
 - I'll only take screenshots if you ask for them.
+
+## Deck artifact status
+Rebuilt on 2026-12-09 to the 19-page outline above (title "NEST and AI – Concept", cover plan v3.10). Pages 9 (NEST Codium) and 14 (NESTML Codium) are page images from the PDF; pages 8, 15 and 16 are native slides retyped from the PDF text (IBM Plex Sans, not Lato). The nine Claude Desktop pilot slides were removed.
