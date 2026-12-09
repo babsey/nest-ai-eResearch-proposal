@@ -1,6 +1,6 @@
 # Environment analysis (Umfeldanalyse): NEST AI infrastructure
 
-*Draft v1, 2026-11-08. For proposal section 1.2 and the Part C attachment "Environment analysis". Related: [NEST_AI_proposal_plan.md](NEST_AI_proposal_plan.md).*
+*Draft v1.1, 2026-12-09 (v1.1: sections 2, 5 and 6 follow plan D11 and D12; the rest is the desk research of 2026-11-08). For proposal section 1.2 and the Part C attachment "Environment analysis". Related: [NEST_AI_proposal_plan.md](NEST_AI_proposal_plan.md).*
 
 > **Status:** desk research from web searches on 2026-11-08. Items marked **[verify]** come from secondary sources or need checking against the primary source before they go into the proposal. Sources are listed in section 9.
 
@@ -18,7 +18,7 @@ The NEST ecosystem provides mature, widely used, open-source tools for spiking n
 
 The Model Context Protocol (MCP) has become the open, vendor-neutral standard for connecting AI applications to tools and data. Since December 2025 it has been governed by the Agentic AI Foundation under the Linux Foundation. MCP servers already exist for neighbouring domains, for example biomedical databases (BioMCP), large scientific tool hubs (ToolUniverse) and notebook environments (Jupyter AI and Jupyter MCP servers). Our search found **no MCP server or comparable standardised AI interface for NEST, NESTML, Elephant or any other spiking network simulator**, and **no benchmark for AI-assisted computational neuroscience modelling**. Generic coding assistants can write NEST scripts, but they cannot validate models against the NESTML toolchain, run them on a managed simulation backend, or show the results in a visual environment the user controls.
 
-NEST AI infrastructure closes this gap by **reusing** existing components wherever possible: the NEST Server REST API (the backend that runs simulations for the NEST MCP server, as it already does for NEST Desktop), the NESTML toolchain, Elephant and its NEAO ontology, NEST Desktop, the official MCP SDKs and OpenAPI-to-MCP generators, EBRAINS IAM and German academic LLM services. New development is limited to the domain-specific layer: OpenAPI specifications, MCP tool design, a NEST Desktop project/state API with live synchronisation, grounding resources and a task benchmark. This layer is what generic tools cannot provide.
+NEST AI infrastructure closes this gap by **reusing** existing components wherever possible: the `nest-codium` engine (the backend of the NEST MCP server; NEST Server runs simulations on a remote machine, as it already does for NEST Desktop), the `nestml-codium` engine (the backend of the NESTML MCP server), the NESTML toolchain, Elephant and its NEAO ontology, NEST Desktop, the official MCP SDKs and OpenAPI-to-MCP generators, EBRAINS IAM and German academic LLM services. New development is limited to the domain-specific layer: OpenAPI specifications, MCP tool design, a NEST Desktop project/state API with live synchronisation, grounding resources and a task benchmark. This layer is what generic tools cannot provide.
 
 ---
 
@@ -27,7 +27,7 @@ NEST AI infrastructure closes this gap by **reusing** existing components wherev
 | Component | What it is | Interface today | Gap for AI use | Licence |
 |---|---|---|---|---|
 | **NEST** | Simulator for large spiking networks; highly scalable | Python API (PyNEST); **NEST Server** REST API, now a separate package `nest-server` 3.0.0rc1 (Flask; routes `/`, `/api`, `/api/<call>`, `/exec`; token header `NESTServerAuth`; `/exec` off by default, RestrictedPython) used by NEST Desktop; the applicants' prototype `nest-codium` uses neither: a local PyNEST worker process, static validation and docker-isolated runs (no REST, no OAuth) | No OpenAPI description (checked in source, 2026-11-08); no sessions (one shared kernel per instance); no MCP | GPL-2.0+ |
-| **NESTML** | DSL plus code generator for neuron and synapse models (Linssen et al. 2025) | Python toolchain (`generate_nest_target`: NESTML → C++ → NEST module); **NESTML Server prototype** ([babsey/nestml-server](https://github.com/babsey/nestml-server), Flask, port 52426, routes `/generateModels`, `/getSpecs`, `/models`, `/modules`) | Installs modules into its own NEST process, not into NEST Server; no sessions (one global module directory); no OpenAPI, no auth; errors not structured for programmatic use | GPL-2.0 |
+| **NESTML** | DSL plus code generator for neuron and synapse models (Linssen et al. 2025) | Python toolchain (`generate_nest_target`: NESTML → C++ → NEST module); **NESTML Server prototype** ([babsey/nestml-server](https://github.com/babsey/nestml-server), Flask, port 52426, routes `/generateModels`, `/getSpecs`, `/models`, `/modules`); **`nestml-codium` prototype** (applicants' own: versioned workspace, pynestml validator, generation check with the Python target, official model library and docs, language spec, characterisation without NEST, CodeMirror editor, `nestml-mcp-server`; no NEST build yet) | Installs modules into its own NEST process, not into NEST Server; no sessions (one global module directory); no OpenAPI, no auth; errors not structured for programmatic use | GPL-2.0 |
 | **Elephant** | Electrophysiology analysis toolkit | Python library; Elephant Server planned (NEST Desktop proposal), NEAO ontology | No service API yet; analyses not exposed as described tools | BSD-3 |
 | **NEST Desktop** | Web GUI: network graph, parameter editor, activity explorer, code engine | Browser GUI (Vue/TypeScript) talking to NEST Server | Cannot be controlled from outside; no project schema or state API | MIT |
 
@@ -93,8 +93,8 @@ None of these lets an external AI host operate the visual model **with the user 
 
 | Building block | Reuse (existing) | New development (justified) |
 |---|---|---|
-| Simulation backend | NEST, **NEST Server REST API as the execution backend of `nest-mcp`**. It already starts and runs simulations for NEST Desktop on EBRAINS, so the MCP server needs no simulation engine of its own. **D11 open:** the applicants' prototype `nest-codium` is a local engine (PyNEST worker, docker runs, no NEST Server); if it becomes the local backend, `nest-mcp` has two backends behind one interface | OpenAPI spec, mapping of MCP tools to NEST Server calls, sandboxing and quotas for AI-driven calls |
-| Model compilation | NESTML toolchain (`generate_nest_target`), NESTML Server prototype (NESTML → C++ → module), NEST `Install` via NEST Server `/api/Install` | **Session concept**: per-session workspace and NEST Server instance, module installed into the session's NEST Server and held for the session, compile cache by source hash, cleanup; structured, machine-readable validation feedback |
+| Simulation backend | NEST, **`nest-codium` as the backend of `nest-mcp`** (D11, decided 2026-12-02: PyNEST worker, docs, scripts, runs); **NEST Server** runs simulations on a remote machine, as it already does for NEST Desktop on EBRAINS (both paths per run; the connection stays open until the remote-host test) | OpenAPI spec, mapping of MCP tools to NEST Server calls, sandboxing and quotas for AI-driven calls |
+| Model compilation | NESTML toolchain (`generate_nest_target`), **`nestml-codium` as the engine of `nestml-mcp`** (D12, decided 2026-12-09: validation, generation check, library, docs and characterisation exist; the compile step is built into it from the NESTML Server code), NEST `Install` (local, or via NEST Server `/api/Install` for remote runs) | **Session concept**: per-session workspace and NEST, module installed into the session's NEST and held for the session, compile cache by source hash, cleanup; structured, machine-readable validation feedback |
 | Analysis | Elephant, NEAO ontology; Elephant Server (if the NEST Desktop proposal is funded) | MCP tool descriptions mapped to NEAO terms; minimal server wrapper as a fallback |
 | Visual environment | NEST Desktop (Vue/TypeScript views); MCP Apps extension and SDK for embedding UIs in MCP clients | Project/state API, `nest-mcp`, live sync and undo, assistant panel; **NEST Desktop views factored out as standalone components and delivered as MCP Apps (`ui://`) to other MCP clients**, also as an npm/web-component package |
 | MCP layer | Official MCP Python and TypeScript SDKs; **FastMCP** (generates MCP servers from OpenAPI 3.0/3.1 via `FastMCP.from_openapi()`). Version note: the applicants' prototype uses MCP Python SDK v2 (`mcp>=2,<3`, `from mcp.server.mcpserver import MCPServer`), where the SDK's built-in v1 `FastMCP` no longer exists; the standalone `fastmcp` package is separate, so check `from_openapi()` against the chosen SDK version **[verify]** | Domain-specific tool design, prompts and resources (generated tools are refined by hand) |
@@ -112,16 +112,16 @@ None of these lets an external AI host operate the visual model **with the user 
 AI hosts (Claude Code, Claude Desktop, Codex, Jupyter AI, VS Code, others)
         │  MCP (Streamable HTTP / stdio), OAuth via EBRAINS IAM
         ▼
-NEST AI MCP gateway ── nest-mcp ─────────► NEST Server (OpenAPI) ──► NEST
-   (FastMCP / MCP SDK) ─ nestml-mcp ────► NESTML Server (OpenAPI) ─► NESTML toolchain ─► NEST modules
+NEST AI MCP gateway ── nest-mcp ─────────► nest-codium ──► NEST (remote runs: NEST Server)
+   (FastMCP / MCP SDK) ─ nestml-mcp ────► nestml-codium ─► NESTML toolchain ─► NEST modules
                      ─ elephant-mcp ───► Elephant Server (OpenAPI, NEAO) ─► Elephant, Neo
                      ─ nest-mcp ► NEST Desktop project/state API ─► NEST Desktop (browser)
 NEST Desktop assistant panel ──► LLM backend (OpenAI-compatible: Blablador / KISSKI / local / commercial)
 ```
 
-Within one **session**, the NESTML Server compiles NESTML to C++ and builds a module in the session workspace. The session's NEST Server instance loads it (`/api/Install`) and keeps it until the session ends. `nest-mcp`, `nestml-mcp` and NEST Desktop use the same session id.
+Within one **session**, `nestml-codium` compiles NESTML to C++ and builds a module in the session workspace (compile step to build, D12). The session's NEST (the `nest-codium` instance, or a NEST Server for a remote run) loads it and keeps it until the session ends. `nest-mcp`, `nestml-mcp` and NEST Desktop use the same session id.
 
-`nest-mcp` and NEST Desktop share the **same NEST Server backend and API**. A simulation started by an AI host runs in the same NEST Server instance that NEST Desktop uses, so its results can be shown in the activity explorer. No second simulation path has to be built or maintained.
+`nest-mcp` (on `nest-codium`) and NEST Desktop (on NEST Server) are **two simulation paths**, joined per run (plan D11, option C; how they connect is open until the remote-host test). A model built by `nestml-mcp` is installed into the NEST of the same session, so both paths see it (D12).
 
 Critical external dependencies: MCP spec and SDKs (AAIF), FastMCP, the LLM services (an operational dependency, not a code dependency), EBRAINS hosting and IAM. All software dependencies are open source.
 
@@ -204,6 +204,7 @@ EBRAINS
 NEST ecosystem
 - NEST Server repository (source, README, pyproject) — <https://github.com/nest/nest-server>
 - NESTML Server prototype (source, README) — <https://github.com/babsey/nestml-server>
+- `nestml-codium` prototype (applicants' own, local: `prototypes/nestml-codium-workspace`; README and `packages/nestml-codium/PLAN.md`, read 2026-12-09)
 - NEST docs, NEST Server page (main) — <https://github.com/nest/nest-simulator/blob/main/doc/htmldoc/interface_nest/nest_server.rst>
 - NEST Server docs v3.6 — <https://nest-simulator.readthedocs.io/en/v3.6/_sources/connect_nest/nest_server.rst.txt>
 - Linssen et al. 2025, NESTML (Front. Neuroinform.) — <https://www.frontiersin.org/articles/10.3389/fninf.2025.1544143/full>
