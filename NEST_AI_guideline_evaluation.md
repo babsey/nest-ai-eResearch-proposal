@@ -1,12 +1,12 @@
 # Evaluation: NEST AI plan against the DFG e-Research Technologies guidelines
 
-*2026-11-10 (first version 2026-11-08, commit `4741ee4`) · evaluates [NEST_AI_proposal_plan.md](NEST_AI_proposal_plan.md) v3.4 (commit `b55a0b0`) against [DFG form 12.19](DFG_12-19_eResearch_guidelines.md) and the [call FAQ](DFG_e-Research-Technologien_Call.md). The needs analysis, environment analysis, questionnaires and example READMEs were not re-read for this update; their ratings follow the plan and the open-tasks list.*
+*2026-11-10 (first version 2026-11-08, commit `4741ee4`) · evaluates [NEST_AI_proposal_plan.md](NEST_AI_proposal_plan.md) v3.4 (commit `b55a0b0`) against [DFG form 12.19](calls/DFG_12-19_eResearch_guidelines.md) and the [call FAQ](calls/DFG_e-Research-Technologien_Call.md); **update 2026-12-10** against plan v3.11 (commit `b015fad`) for the new workflow, see below. The needs analysis, environment analysis, questionnaires and example READMEs were not re-read for this update; their ratings follow the plan and the open-tasks list.*
 
 Rating: ✅ covered · ◐ partly covered / planned but not done · ✗ missing or at risk
 
 ## Summary
 
-The technical concept is strong: reuse of existing, applicant-owned software (NEST Server, NESTML Server, NEST Desktop), open standards (OpenAPI, MCP under the Linux Foundation, NEAO, NESTML), a clear architecture and a detailed risk analysis. Real NEST/Elephant data back most figures.
+The technical concept is strong: reuse of existing, applicant-owned software (`nest-codium` and `nestml-codium` prototypes, NEST Server, NEST Desktop; the NESTML Server as source of the compile code), open standards (MCP under the Linux Foundation, OpenAPI for the hosted backends, NEAO, NESTML), a clear architecture and a detailed risk analysis. Real NEST/Elephant data back most figures.
 
 The proposal is **not yet fundable as planned**. Four points carry most of the risk:
 
@@ -14,6 +14,19 @@ The proposal is **not yet fundable as planned**. Four points carry most of the r
 2. **Programme fit and demarcation are not argued** (✗). Reviewers may assign the project to the DFG programme "Research Software Infrastructures" or see double funding with the NEST Desktop proposal (D1 is still open).
 3. **Scope vs. Phase 1, budget and page limit** (◐). The plan has grown to 9 work packages, 10+ new tools, a hosted gateway, HPC jobs, closed loop, a clinical twin and 12 examples, for about 3.5–4 FTE over 3 years and 15 + 10 pages.
 4. **No commitments yet** (◐). No letters from EBRAINS, JSC or the NEST Initiative; decisions D1–D9 are open; own contribution is not quantified.
+
+## Changes since 2026-11-10 (update 2026-12-10: new workflow)
+
+Plan v3.11 (commit `b015fad`) with D11 and D12 decided and the new workflow (§0 *Workflow*, [interface concept](NEST_AI_interface_concept.md), [servers doc](NEST_AI_servers.md)): each MCP server sits on a local `<name>-codium` engine (`nest-codium` and `nestml-codium` exist as prototypes, `elephant-codium` is planned); the servers deliver **ingredients, not code** (result, templates, model and use-case references, an MCP prompt, `ui://` component; docs are MCP resources); the LLM agent writes `session.py` and changes it only when the user asks; OpenAPI is kept only for the hosted backends (NEST Server for remote runs, Elephant Server). Only the ratings this touches were re-checked; **the four blockers above are unchanged**.
+
+1. **Reuse (✅, basis changed).** Reuse now rests on the applicants' `nest-codium` and `nestml-codium` prototypes plus NEST Server for remote runs; the NESTML Server is the source of the compile code, not a service (D12). Both prototypes are incomplete (no remote-host test of `nest-codium`, no NEST build in `nestml-codium`): say so as preliminary work, not as finished software.
+2. **Scope creep (✗, slightly eased).** The script is written by the agent from templates, so no server needs its own script writer, and JWT validation in a NESTML Server service falls away. New work instead: template and MCP-prompt catalogues per tool (WP0, WP4) and the replay check. Keep the replay check a proof of concept, as before.
+3. **Not a purely technical innovation (◐, better).** OpenAPI work is limited to the hosted backends, so less of WP1 reads as maintenance; the new part is the interface model (what servers deliver, agent writes, user confirms), which belongs to the WP0 specification.
+4. **Standards and open interfaces (✅).** The spec now also covers resources (templates, use cases), MCP prompts and the ingredients contract; OpenAPI 3.x stays for the hosted backends.
+5. **Process chain (✅).** The [workflow figure](figures/nest_ai_mcp_workflow.pdf) shows AI host, LLM agent, MCP clients, three MCP servers and their codium engines; the concept slides follow it (slides 1–8 and 18).
+6. **Human control and reproducibility (✅, sharper).** The agent writes from checked templates instead of from memory; the user decides every change to `session.py`; replay without the AI. Open: how the agent is bound to "change only on request" and where the file lives in hosts without file access ([open tasks](NEST_AI_open_tasks.md)).
+7. **Success criterion fixed (✓).** "All four MCP servers" now reads "all three MCP servers" (NEST Desktop tools are in `nest-mcp`).
+8. **File lengths (✓).** Plan 285 lines, servers doc 213, interface concept 132.
 
 ## Changes since 2026-11-08 (update 2026-11-10)
 
@@ -52,10 +65,10 @@ Counts corrected: 12 use cases (not 8 figures), 19 risks (not 17).
 |---|---|---|---|
 | **Needs analysis** (key element) | ◐ (updated 2026-11-11: [needs analysis v3](NEST_AI_needs_analysis.md), survey n = 16; the sample is small and NEST-friendly, and the data weaken the case for hosted access and a provenance viewer) | survey wish for an AI assistant; interviews on NESTML debugging, error messages, Elephant usability; 650+ students in courses | **Highest priority.** Run the AI-specific survey or workshop (plan step 2): which tasks, which AI hosts, acceptance, concerns about AI in research and teaching. Add use frequencies, user numbers and 3–6 letters of support. Use the proof-of-concept pilot (generic LLM vs. LLM + MCP on 5 tasks) as quantitative evidence. |
 | Environment analysis, reuse first, dependencies, why existing solutions don't suffice | ◐ | [NEST_AI_environment_analysis.md](NEST_AI_environment_analysis.md); clear gap (no MCP/AI interface for NEST tools) | 25 [verify] items open; search MCP registries and NEST/CNS abstracts; add demarcation to EBRAINS AI plans (Horizon call HORIZON-INFRA-2026-SERV-01-01) and to NFDI |
-| Reuse before new development | ✅ | nest-server 3.0, NESTML Server, FastMCP, MCP SDKs, EBRAINS IAM, academic LLM services | — |
+| Reuse before new development | ✅ | nest-server 3.0, `nest-codium`, `nestml-codium` (with the NESTML Server compile code), FastMCP, MCP SDKs, EBRAINS IAM, academic LLM services | — |
 | Acceptance by a research community; joint submission of infrastructure and community | ◐ | D5: researchers + infrastructure partner; Rotter lab use case | Decide D5; secure letters from user groups (courses, labs, NRP, HuMAM team) |
 | Technical compatibility, standards, open interfaces, PIDs, licences | ✅ | interface spec (WP0), OpenAPI 3.x, MCP, NEAO, NESTML, RO-Crate, Zenodo DOIs, open licences | Add PIDs for models (EBRAINS KG) and the spec version policy |
-| Integration into a plausible process chain | ✅ | workflow figure; NEST Desktop → notebook → HPC path | — |
+| Integration into a plausible process chain | ✅ | workflow figure (codium engines, agent writes `session.py` from server ingredients); NEST Desktop → notebook → HPC path | — |
 | Appropriateness of the legal framework | ◐ | MDR, GDPR, research use only (DBS example) | FAQ: legal questions that affect feasibility must be **resolved before submission**. Clarify: data protection of chat content sent to LLM providers, terms of commercial LLMs, licence of AI-generated code/models, MDR status of the clinical example. If not resolvable, keep the clinical twin as an outlook only. |
 | Research software: justification of relevance | ◐ | NEST, NESTML, Elephant, NEST Desktop are mature | Collect numbers: citations, downloads, EBRAINS usage, courses |
 | Version control, QA, development process, long-term accessibility and maintenance | ◐ | GitHub, CI, conformance tests, AI-specific QA, benchmark | State the development process (releases, code review, who maintains what after the project) |
@@ -121,3 +134,4 @@ Other mockups (model builder, Jupyter AI, HuMAM, DBS, robotics, structural plast
 4. **Commitments:** EBRAINS, JSC, NEST Initiative (operation, hosting, governance of the spec); quantify own contribution.
 5. **Legal questions:** LLM data protection and provider terms; MDR status if the clinical example stays.
 6. **Resolve the [verify] items** and replace X/Y in the success criteria.
+7. **Proof of concept on the new workflow:** one tool that returns ingredients (template, references, MCP prompt, `ui://`), an agent that writes `session.py`, replayed by `nest-codium`.
