@@ -2,7 +2,7 @@
 
 *2026-12-02. Part of plan [D11](NEST_AI_proposal_plan.md). Sources: [NEST_AI_servers.md](NEST_AI_servers.md)
 (NEST Server, checked 2026-11-08 against `nest/nest-server`), [NEST_AI_nest_codium_remote_evaluation.md](NEST_AI_nest_codium_remote_evaluation.md)
-(`nest-codium` checked 2026-12-02, code reading and a loopback test), slide 8 of the concept deck. The NEST Desktop
+(`nest-codium` checked 2026-12-02, code reading and a loopback test), slide 9 of the concept deck. The NEST Desktop
 column is taken from the plan and was **not re-checked against the app**; facts marked **[verify]** are unchecked.*
 
 ## In one sentence

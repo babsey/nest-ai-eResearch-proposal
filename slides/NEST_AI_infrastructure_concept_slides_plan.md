@@ -8,52 +8,53 @@ Sources: `NEST_AI_proposal_plan.md` (§0 core idea, NEST Desktop components, int
 ## Mockup graphs (already uploaded as deck assets)
 | Figure (`*.png`) | Folder | Used on slide |
 |---|---|---|
-| nest_ai_mcp_workflow | `figures/nest_ai_mcp_workflow` | Architecture (PDF page 5; **a deck, if rebuilt, needs the new PNG**) |
+| nest_ai_mcp_workflow | `figures/nest_ai_mcp_workflow` | Architecture (PDF page 6; **a deck, if rebuilt, needs the new PNG**) |
 | nest_ai_chat | `usecases/mcp-client-chat` | MCP Apps in a chat |
 | jupyter_ai_usecase | `usecases/jupyter_ai` | From chat to notebook |
 | nestml_model_builder | `ai-apps/nestml-model-builder` | NESTML model builder |
 | notation_usecase | `usecases/network-notation` | Network diagrams (Senk notation) |
 | humam, dbs_twin, robotics, sp, publication, spatial | `usecases/` | Use-case gallery |
 
-**Exported PDF (19 pages, current):** the outline below is the page order; page numbers in older notes are obsolete. Vector pages (Lato, 960 x 540 pt): 8 (comparison, six rows, closes with option C of D11), 9 (NEST Codium: graph, parameters, activity of a real NEST 3.10.0 run, screenshots of 2026-12-02), 15 (sessions), 16 (secure access); all other pages are rasters. The architecture figure is on page 5 (patched with the new figure on 2026-12-02; **a deck, if rebuilt, needs the new PNG**). The removed screenshot pages are in git history (`dcdf698`). The cover (page 1) was patched on 2026-12-09: title "NEST and AI", footer "plan v3.10" (IBM Plex Sans re-typeset, text layer updated).
+**Exported PDF (20 pages, current):** the outline below is the page order; page numbers in older notes are obsolete. Vector pages (Lato, 960 x 540 pt): 4 (MCP server: Tools, Resources incl. docs, Prompts, UI; added 2026-12-10), 9 (comparison, six rows, closes with option C of D11), 10 (NEST Codium: graph, parameters, activity of a real NEST 3.10.0 run, screenshots of 2026-12-02), 16 (sessions), 17 (secure access); all other pages are rasters. The architecture figure is on page 6 (patched with the new figure on 2026-12-02; **a deck, if rebuilt, needs the new PNG**). The removed screenshot pages are in git history (`dcdf698`). The cover (page 1) was patched on 2026-12-09: title "NEST and AI", footer "plan v3.10" (IBM Plex Sans re-typeset, text layer updated).
 
 Every figure gets a caption that says what is real and what is not. Example: "Mockup; data from a real NEST 3.10.0 / Elephant 1.2.1 simulation" or "illustrative", following the labels in the plan, as CLAUDE.md requires.
 
-## Deck outline (19 pages of the exported PDF, 16:9; restructured 2026-12-02)
+## Deck outline (20 pages of the exported PDF, 16:9; restructured 2026-12-02)
 The PDF has bookmarks for the six sections. The old 15-slide outline is replaced by this one.
 
 **1 Opening**
 1. **Cover:** NEST and AI, DFG e-Research-Technologien Phase 1.
 2. **Need:** survey numbers (n = 16): 81 % (13 of 16) use LLMs, 75 % strong interest, 69 % code generation, 54 % debugging.
 3. **Core idea** (accent slide): every tool gets an OpenAPI service and an MCP server, so any AI host can use it.
+4. **MCP server:** what the server gives the LLM agent: tools, resources (model catalogue, docs, session scripts and runs, use cases), prompts (instructions per step), UI components. In the deck's first section, as in the PDF bookmarks.
 
 **2 Concept**
-4. **Three tools, one interface:** NEST, NESTML, Elephant, each with a service and an MCP server.
-5. **Architecture:** the MCP workflow figure (nest-codium as backend of `nest-mcp`, D11) and the 6 steps of one session.
-6. **Top-level rule for the AI:** the hard-coded script is the source of truth; how the user reads and validates it.
-7. **NEST Desktop, three roles:** MCP server, provider of UI components (MCP Apps), MCP client.
+5. **Three tools, one interface:** NEST, NESTML, Elephant, each with a service and an MCP server.
+6. **Architecture:** the MCP workflow figure (nest-codium as backend of `nest-mcp`, D11) and the 6 steps of one session.
+7. **Top-level rule for the AI:** the hard-coded script is the source of truth; how the user reads and validates it.
+8. **NEST Desktop, three roles:** MCP server, provider of UI components (MCP Apps), MCP client.
 
 **3 Prototype: NEST Codium**
-8. **Comparison:** NEST Desktop + NEST Server vs. NEST Codium (six rows), closing with option C of D11.
-9. **NEST Codium:** network graph, parameter editor and the activity of a real run (screenshots of 2026-12-02).
+9. **Comparison:** NEST Desktop + NEST Server vs. NEST Codium (six rows), closing with option C of D11.
+10. **NEST Codium:** network graph, parameter editor and the activity of a real run (screenshots of 2026-12-02).
 
 **4 Apps and mockups**
-10. **MCP client in a chat:** network, activity and analysis inline.
-11. **Jupyter AI:** from exploration to a reproducible notebook.
-12. **Network diagrams as an MCP function:** Senk notation, `render_network_diagram`, `describe_network`.
-13. **NESTML model builder:** the mockup and its build loop.
-14. **NESTML Codium (prototype):** screenshot of 2026-12-09 (prototype of 2026-12-04): editor with `iaf_psc_alpha_neuron` and the Characterisation tab (synaptic response from NESTML's Python target, no NEST; real run, NESTML 9.x). `nestml-codium` is the engine of `nestml-mcp` (plan D12, decided 2026-12-09).
+11. **MCP client in a chat:** network, activity and analysis inline.
+12. **Jupyter AI:** from exploration to a reproducible notebook.
+13. **Network diagrams as an MCP function:** Senk notation, `render_network_diagram`, `describe_network`.
+14. **NESTML model builder:** the mockup and its build loop.
+15. **NESTML Codium (prototype):** screenshot of 2026-12-09 (prototype of 2026-12-04): editor with `iaf_psc_alpha_neuron` and the Characterisation tab (synaptic response from NESTML's Python target, no NEST; real run, NESTML 9.x). `nestml-codium` is the engine of `nestml-mcp` (plan D12, decided 2026-12-09).
 
 **5 Sessions, security, specification**
-15. **Sessions:** a compiled model stays with its session.
-16. **Secure access:** backend servers only through MCP, with OAuth.
-17. **Interface specification (WP0):** one standard before three servers.
+16. **Sessions:** a compiled model stays with its session.
+17. **Secure access:** backend servers only through MCP, with OAuth.
+18. **Interface specification (WP0):** one standard before three servers.
 
 **6 Use cases and summary**
-18. **Mockups of use cases:** gallery, each caption real or illustrative.
-19. **Summary.**
+19. **Mockups of use cases:** gallery, each caption real or illustrative.
+20. **Summary.**
 
-Page 15 was redrawn again on 2026-12-09 for D12 (validate exists in `nestml-codium`, compile still to build there). Pages 15 and 16 were redrawn on 2026-12-02 for option C of D11 (NEST workspace plus NEST Server for remote runs; one allow-list, two sandboxes). They are vector pages (Lato); the D8 and D11 details they mark as open are still open.
+Page 16 was redrawn again on 2026-12-09 for D12 (validate exists in `nestml-codium`, compile still to build there). Pages 16 and 17 were redrawn on 2026-12-02 for option C of D11 (NEST workspace plus NEST Server for remote runs; one allow-list, two sandboxes). They are vector pages (Lato); the D8 and D11 details they mark as open are still open.
 
 ## Design
 - Fonts: IBM Plex Sans for text, IBM Plex Mono for tool names.
@@ -74,4 +75,4 @@ I'll publish them to the existing deck url with `root` set to that folder: first
 - I'll only take screenshots if you ask for them.
 
 ## Deck artifact status
-Rebuilt on 2026-12-09 to the 19-page outline above (title "NEST and AI – Concept", cover plan v3.10). Pages 9 (NEST Codium) and 14 (NESTML Codium) are page images from the PDF; pages 8, 15 and 16 are native slides retyped from the PDF text (IBM Plex Sans, not Lato). The nine Claude Desktop pilot slides were removed.
+Rebuilt on 2026-12-09 to the outline above (title "NEST and AI – Concept", cover plan v3.10); slide 4 (MCP server) was added later and exported to the PDF on 2026-12-10, so deck and PDF both have 20 pages. Pages 10 (NEST Codium) and 15 (NESTML Codium) are page images from the PDF; pages 9, 16 and 17 are native slides retyped from the PDF text (IBM Plex Sans, not Lato). The nine Claude Desktop pilot slides were removed.
