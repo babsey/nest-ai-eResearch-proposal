@@ -26,7 +26,7 @@ The PDF has bookmarks for the six sections. The old 15-slide outline is replaced
 1. **Cover:** NEST and AI, DFG e-Research-Technologien Phase 1.
 2. **Need:** survey numbers (n = 16): 81 % (13 of 16) use LLMs, 75 % strong interest, 69 % code generation, 54 % debugging.
 3. **Core idea** (accent slide): every tool gets an OpenAPI service and an MCP server, so any AI host can use it.
-4. **MCP server:** what the server gives the LLM agent: tools, resources (model catalogue, docs, session scripts and runs, use cases), prompts (instructions per step), UI components. In the deck's first section, as in the PDF bookmarks.
+4. **MCP server:** what the server gives the LLM agent: tools, resources (templates, use cases, models, docs, session scripts and runs), prompts (instructions per step), UI components the user opens on the agent's request (network graph, activity explorer, parameter editor); banner: the agent writes `session.py`, the server supplies the ingredients; footer: each server on a local codium engine. In the deck's first section, as in the PDF bookmarks.
 
 **2 Concept**
 5. **Three tools, one interface:** NEST, NESTML, Elephant, each with an MCP server (`nest-mcp`, `nestml-mcp`, `elephant-mcp`) on its local codium engine (NEST Codium and NESTML Codium prototypes, Elephant Codium planned); banner: the server delivers the ingredients, the LLM agent writes the script.
