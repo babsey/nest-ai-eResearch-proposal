@@ -12,8 +12,10 @@ Write a proposal about NEST AI infrastructure containing these elements:
 
 IDEA: NEST AI infrastructure provides openAPIs that contains mcp servers and mcp client for various mcp host.
 
+WORKFLOW (plan v3.11 §0 *Workflow*, figure `figures/nest_ai_mcp_workflow.svg`): each MCP server sits on a local `<name>-codium` engine and returns **ingredients, not code** with each tool result (result, templates, model/use-case references, an MCP prompt, `ui://` components); docs are MCP resources; the LLM agent in the AI host writes `session.py` (and `.nestml` files) and changes it only when the user asks; the engines validate, run and replay it. OpenAPI is kept only for the hosted backends (NEST Server for remote runs, Elephant Server).
+
 ## Files
-- `NEST_AI_proposal_plan.md` - main plan (architecture, WP0–WP8, milestones, risks); keep it consistent when adding ideas
+- `NEST_AI_proposal_plan.md` - main plan (architecture, §0 Workflow, WP0–WP8, milestones, risks); keep it consistent when adding ideas; the other `NEST_AI_*.md` docs and the deck were updated to the workflow on 2026-12-10
 - `NEST_AI_interface_concept.md` - §0 details split from the plan: NEST Desktop UI components for MCP clients (MCP Apps), standard AI/MCP interface concept (WP0), session script
 - `NEST_AI_nest_codium_remote_evaluation.md` - evaluation of nest-codium on a remote machine (D11; loopback test only, options A/B/C)
 - `NEST_AI_desktop_server_vs_codium.md` - difference between NEST Desktop + NEST Server and NEST Codium (same content as deck page 9)
@@ -31,7 +33,7 @@ IDEA: NEST AI infrastructure provides openAPIs that contains mcp servers and mcp
 - Names: "NESTML model builder" (not neuron builder); AI hosts = Claude Code, Claude Desktop, Codex, Jupyter AI, VS Code, others; NEST Desktop assistant panel and model builder appear only as graphics in figures
 - "NEST workspace" = the session's `nest-codium` instance (folder names `nest-codium-workspace` stay); never label a session with the letter "S" (write "the session", `<session>`); session folder mirrors `~/.local/share`: `nestml/{docs,library,models}`, `nest/{docs,scripts,runs,modules}`; NESTML builds in `/tmp`, only the module goes to `nest/modules`
 - Terminology: "use case" (`usecases/`, `*_usecase.*`, `make_*_usecase.py`), never "example"; apps/UI mockups live in `ai-apps/`. "NEST example", "FAQ examples" mean other things, keep them
-- `nest-mcp` tools: `create_network`, `simulate`, `get_activity` (not `build_network`/`simulate_network`); the proof of concept `../../prototypes/nest-mcp-server_v1` is a separate git repo with finer tools (`create_population`, `connect`, `record_spikes`, `get_spikes`)
+- `nest-mcp` tools: `create_network`, `simulate`, `get_activity` (not `build_network`/`simulate_network`); MCP prompt names in the docs: `balanced_ei_network`, `stdp_synapse`, `explain_raster`; the `nest-codium` prototype already serves the prompts `build_network` (a prompt, not a tool) and `debug_simulation` plus docs/examples/scripts resources, but no script templates yet (checked 2026-12-10, `5d4d5e3`); the proof of concept `../../prototypes/nest-mcp-server_v1` is a separate git repo with finer tools (`create_population`, `connect`, `record_spikes`, `get_spikes`)
 - Workflow figure `figures/nest_ai_mcp_workflow.svg`: three MCP servers, colours purple `nestml-mcp`, orange `nest-mcp` (incl. NEST Desktop tools), green `elephant-mcp`; a `<name>-codium` engine box under each (same colour, `elephant-codium` marked planned); the AI host box shows the NEST Desktop "student app" graphic
 - `survey/materials/raw/` holds the raw personal survey answers (`results-survey*.xlsx`/`.csv`): gitignored, report only aggregates, ask before reading them
 - Figures: label every plot as real (name NEST/Elephant version) or illustrative/synthetic; never present invented numbers as results
