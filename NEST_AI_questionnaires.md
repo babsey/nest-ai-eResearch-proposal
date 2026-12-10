@@ -1,6 +1,6 @@
 # Questionnaires for the NEST AI needs analysis
 
-*Draft v1, 2026-11-08. Feeds [NEST_AI_needs_analysis.md](NEST_AI_needs_analysis.md) §5 (remaining data collection). Language: English (a German version can be added for national channels).*
+*Draft v1.1, 2026-12-10 (v1.1: D2, Q2, Q3 and Q4 follow the new workflow of plan v3.11: the MCP servers deliver templates, references and prompts, the AI writes the script; v1: 2026-11-08). Feeds [NEST_AI_needs_analysis.md](NEST_AI_needs_analysis.md) §5 (remaining data collection). Language: English (a German version can be added for national channels).*
 
 | Instrument | Target group | Format | Length | Feeds |
 |---|---|---|---|---|
@@ -60,7 +60,7 @@ Codes: `SC` single choice · `MC` multiple choice · `L5`/`L7` Likert scale (5 o
 | Code | Question | Type | Options / notes |
 |---|---|---|---|
 | D1* | How do you currently check that simulation code (yours or AI-generated) does what you intend? | MC | Read the code · Plot the network/connectivity · Plot activity and compare with expectations · Unit tests · Compare with a reference model · Ask a colleague · I rarely check · Other (T) |
-| D2* | How important would these features be for you to trust AI-assisted results? | MX × L5 | Rows: AI changes shown in a graphical network view (A3) · every AI change can be undone (A3) · AI only uses validated tools, no free code (A2) · structured error messages (A2) · automatic provenance record (A6) · export of the full script/model (A6) · the AI cites documentation/sources (A8). Scale: Not important (1) … Essential (5) |
+| D2* | How important would these features be for you to trust AI-assisted results? | MX × L5 | Rows: AI changes shown in a graphical network view (A3) · every AI change can be undone (A3) · AI only uses validated tools, no free code (A2) · structured error messages (A2) · automatic provenance record (A6) · export of the full script/model (A6) · the AI writes code from checked templates and instructions supplied by the tools, not from memory (A2, A8) · the AI changes the script only when you ask (A3) · the AI cites documentation/sources (A8). Scale: Not important (1) … Essential (5) |
 | D3* | How much should the AI do on its own? | SC | Only suggest; I do everything · Prepare changes; I confirm each one · Act on its own for small steps, ask for large ones · Act on its own; I check the result |
 | D4 | Would AI-assisted modelling change how you or your students learn modelling? | L5 + T | Mostly harmful (1) … Mostly helpful (5), comment |
 
@@ -111,14 +111,14 @@ Codes: `SC` single choice · `MC` multiple choice · `L5`/`L7` Likert scale (5 o
 
 ## Q2 · Pilot test feedback form
 
-**Setting.** Each participant solves the same tasks twice: with a generic AI assistant (condition G) and with the AI assistant connected to the NEST AI proof-of-concept MCP servers (condition N). Order is balanced (half start with G). The observer records time and outcome; the participant fills in the form after each task.
+**Setting.** Each participant solves the same tasks twice: with a generic AI assistant (condition G) and with the AI assistant connected to the NEST AI proof-of-concept MCP servers (condition N: the servers return templates, references, a prompt and UI components with each result, and the assistant writes `session.py`). Order is balanced (half start with G). The observer records time and outcome; the participant fills in the form after each task.
 
 **Tasks** (same as the benchmark in the plan):
 1. Build a balanced E/I network (400 E, 100 I), simulate 1 s, show a raster plot.
 2. Write an STDP synapse (or adaptive neuron) in NESTML and test it.
 3. Compute pairwise spike correlations with Elephant and report the mean.
 4. Find and fix a planted parameter error in a given network (e.g. wrong sign of an inhibitory weight).
-5. Export the full simulation as a script that runs without the AI.
+5. Hand over the full simulation as a script that runs without the AI (condition N: the `session.py` the assistant wrote; condition G: an export).
 
 ### After each task (participant)
 
@@ -138,6 +138,7 @@ Codes: `SC` single choice · `MC` multiple choice · `L5`/`L7` Likert scale (5 o
 | O2 | Output valid? (runs; model matches the task; checked by the observer) | SC: valid · runs but wrong · does not run |
 | O3 | Number of AI tool calls / prompts | N |
 | O4 | Errors introduced by the AI (wrong function, parameter, unit) | N + T |
+| O5 | Script changes the AI made without being asked (condition N: changes to `session.py`) | N + T |
 
 ### At the end (participant)
 
@@ -158,7 +159,7 @@ Codes: `SC` single choice · `MC` multiple choice · `L5`/`L7` Likert scale (5 o
 | P6 | Which condition would you use for your own work? | SC: generic AI · AI + NEST AI · neither |
 | P7 | What should be improved first? | LT |
 
-**Analysis:** completion rate and valid outputs per condition (→ success criterion X), time to valid result (→ Y), confidence and checkability (P2, P3), SUS score (target ≥ 70). With 6–10 participants, report descriptive statistics and paired differences; no significance claims.
+**Analysis:** completion rate and valid outputs per condition (→ success criterion X), time to valid result (→ Y), confidence and checkability (P2, P3), unrequested script changes (O5; plan risk "agent changes `session.py` without being asked"), SUS score (target ≥ 70). With 6–10 participants, report descriptive statistics and paired differences; no significance claims.
 
 ---
 
@@ -168,7 +169,7 @@ Codes: `SC` single choice · `MC` multiple choice · `L5`/`L7` Likert scale (5 o
 
 1. **Warm-up (3 min).** Your role and the simulations you work with.
 2. **Current practice (5 min).** Do you or your students use AI for modelling? Show me a recent example. What went well, what went wrong?
-3. **Verification (7 min).** How do you know an AI-generated model is correct? What would you need to see? *Show the [chat example](usecases/mcp-client-chat/nest_ai_chat.svg) and the [NESTML model builder](ai-apps/nestml-model-builder/nestml_model_builder.svg) mockups:* would this help you check the result? What is missing?
+3. **Verification (7 min).** How do you know an AI-generated model is correct? What would you need to see? *Show the [chat example](usecases/mcp-client-chat/nest_ai_chat.svg), the [NESTML model builder](ai-apps/nestml-model-builder/nestml_model_builder.svg) mockups and the [workflow](figures/nest_ai_mcp_workflow.pdf):* would this help you check the result? Would you read and trust a script the AI writes from the tools' templates, and keep it as your record? What is missing?
 4. **Autonomy and responsibility (5 min).** How much should the AI do on its own? Who is responsible for an error in an AI-built model in a publication?
 5. **Data and privacy (4 min).** What may leave your computer or institute? Which AI services are allowed for you? Would you accept an academic open model?
 6. **Teaching (if relevant, 3 min).** Should students use AI when they learn modelling? How should a tool support learning rather than replace it?
@@ -184,7 +185,7 @@ Codes: `SC` single choice · `MC` multiple choice · `L5`/`L7` Likert scale (5 o
 
 | Code | Question | Type |
 |---|---|---|
-| R1 | Can you host containerised services (MCP gateway, NEST Server and NESTML Server instances per session) for the project? Expected capacity (concurrent sessions, CPU/RAM per session)? | LT |
+| R1 | Can you host containerised services (MCP gateway, one NEST workspace per session with `nest-codium` and `nestml-codium`, NEST Server for remote runs) for the project? Expected capacity (concurrent sessions, CPU/RAM per session)? | LT |
 | R2 | Which authentication can services use (EBRAINS IAM, Helmholtz AAI, institutional SSO)? Can an OAuth client be registered for the project? | LT |
 | R3 | Can users submit NEST jobs to your HPC systems through a service on their behalf? Under which allocation/budget model? | LT |
 | R4 | Can the project use your LLM inference service (models, rate limits, API access for a service account, data protection terms, costs)? | LT |
