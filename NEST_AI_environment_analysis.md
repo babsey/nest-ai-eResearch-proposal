@@ -1,6 +1,6 @@
 # Environment analysis (Umfeldanalyse): NEST AI infrastructure
 
-*Draft v1.1, 2026-12-09 (v1.1: sections 2, 5 and 6 follow plan D11 and D12; the rest is the desk research of 2026-11-08). For proposal section 1.2 and the Part C attachment "Environment analysis". Related: [NEST_AI_proposal_plan.md](NEST_AI_proposal_plan.md).*
+*Draft v1.2, 2026-12-10 (v1.2: sections 1, 3, 4.1, 5, 6 and 8 follow the new workflow of plan v3.11: the MCP servers deliver ingredients, the LLM agent writes the script; OpenAPI only for hosted backends) · v1.1, 2026-12-09 (v1.1: sections 2, 5 and 6 follow plan D11 and D12; the rest is the desk research of 2026-11-08). For proposal section 1.2 and the Part C attachment "Environment analysis". Related: [NEST_AI_proposal_plan.md](NEST_AI_proposal_plan.md).*
 
 > **Status:** desk research from web searches on 2026-11-08. Items marked **[verify]** come from secondary sources or need checking against the primary source before they go into the proposal. Sources are listed in section 9.
 
@@ -16,9 +16,9 @@ What the DFG asks for (12.19 §2.2.1, FAQ "Was ist eine Umfeldanalyse?"):
 
 The NEST ecosystem provides mature, widely used, open-source tools for spiking network simulation (NEST), model description and code generation (NESTML), activity analysis (Elephant) and visual exploration (NEST Desktop). All four are part of the EBRAINS research infrastructure. Their interfaces, however, are built for human programmers (Python APIs) or human users (GUI). They are not built for the AI assistants that researchers and students increasingly use.
 
-The Model Context Protocol (MCP) has become the open, vendor-neutral standard for connecting AI applications to tools and data. Since December 2025 it has been governed by the Agentic AI Foundation under the Linux Foundation. MCP servers already exist for neighbouring domains, for example biomedical databases (BioMCP), large scientific tool hubs (ToolUniverse) and notebook environments (Jupyter AI and Jupyter MCP servers). Our search found **no MCP server or comparable standardised AI interface for NEST, NESTML, Elephant or any other spiking network simulator**, and **no benchmark for AI-assisted computational neuroscience modelling**. Generic coding assistants can write NEST scripts, but they cannot validate models against the NESTML toolchain, run them on a managed simulation backend, or show the results in a visual environment the user controls.
+The Model Context Protocol (MCP) has become the open, vendor-neutral standard for connecting AI applications to tools and data. Since December 2025 it has been governed by the Agentic AI Foundation under the Linux Foundation. MCP servers already exist for neighbouring domains, for example biomedical databases (BioMCP), large scientific tool hubs (ToolUniverse) and notebook environments (Jupyter AI and Jupyter MCP servers). Our search found **no MCP server or comparable standardised AI interface for NEST, NESTML, Elephant or any other spiking network simulator**, and **no benchmark for AI-assisted computational neuroscience modelling**. Generic coding assistants can write NEST scripts, but they write them from memory, cannot validate models against the NESTML toolchain, run them on a managed simulation backend, or show the results in a visual environment the user controls.
 
-NEST AI infrastructure closes this gap by **reusing** existing components wherever possible: the `nest-codium` engine (the backend of the NEST MCP server; NEST Server runs simulations on a remote machine, as it already does for NEST Desktop), the `nestml-codium` engine (the backend of the NESTML MCP server), the NESTML toolchain, Elephant and its NEAO ontology, NEST Desktop, the official MCP SDKs and OpenAPI-to-MCP generators, EBRAINS IAM and German academic LLM services. New development is limited to the domain-specific layer: OpenAPI specifications, MCP tool design, a NEST Desktop project/state API with live synchronisation, grounding resources and a task benchmark. This layer is what generic tools cannot provide.
+NEST AI infrastructure closes this gap by **reusing** existing components wherever possible: the `nest-codium` engine (the backend of the NEST MCP server; NEST Server runs simulations on a remote machine, as it already does for NEST Desktop), the `nestml-codium` engine (the backend of the NESTML MCP server), the NESTML toolchain, Elephant and its NEAO ontology, NEST Desktop, the official MCP SDKs and OpenAPI-to-MCP generators, EBRAINS IAM and German academic LLM services. New development is limited to the domain-specific layer: MCP tool design together with the **ingredients** each tool returns (script templates, references to models and use cases, MCP prompts, `ui://` components), so the assistant writes a replayable script instead of guessing code; OpenAPI specifications for the hosted backends, a NEST Desktop project/state API with live synchronisation, grounding resources and a task benchmark. This layer is what generic tools cannot provide.
 
 ---
 
@@ -39,9 +39,9 @@ NEST AI infrastructure closes this gap by **reusing** existing components wherev
 
 | Standard / technology | Status | Use in NEST AI | Assessment |
 |---|---|---|---|
-| **Model Context Protocol (MCP)** | Open spec; donated by Anthropic to the **Agentic AI Foundation (AAIF)** under the Linux Foundation in Dec 2025 (co-founders Anthropic, Block, OpenAI; supported by Google, Microsoft, AWS and others). Versioned spec releases (2025-03-26, Nov 2025) **[verify current version]**. OAuth-based authorisation in the spec. | Protocol between AI hosts and the NEST AI servers | **Reuse.** Vendor-neutral, broad adoption, open governance. Matches the DFG's requirement for open interfaces and international standards. |
+| **Model Context Protocol (MCP)** | Open spec; donated by Anthropic to the **Agentic AI Foundation (AAIF)** under the Linux Foundation in Dec 2025 (co-founders Anthropic, Block, OpenAI; supported by Google, Microsoft, AWS and others). Versioned spec releases (2025-03-26, Nov 2025) **[verify current version]**. OAuth-based authorisation in the spec. | Protocol between AI hosts and the NEST AI servers; tools, resources (templates, docs, use cases) and prompts are all MCP primitives | **Reuse.** Vendor-neutral, broad adoption, open governance. Matches the DFG's requirement for open interfaces and international standards. |
 | **MCP Apps** (extension `io.modelcontextprotocol/ui`, SEP-1865, Nov 2025) | Official MCP extension for interactive UIs, built on MCP-UI and the OpenAI Apps SDK. Servers declare `ui://` HTML resources; tools link to them; clients render them in sandboxed iframes and fall back to text if unsupported. Reported clients: Claude, ChatGPT, VS Code/Copilot, Goose, Postman **[verify]**. Checked by the applicants (nest-codium editor, 2026-11-17): Claude Desktop renders it inline, Claude Code gets only a link, no other host was tried; the widget is one file of about 1 MB, which a host may refuse; a local stdio server gets no app tools in Desktop | Delivers NEST Desktop components (network graph, parameter editor, activity explorer, NESTML editor) inside any supporting MCP client | **Reuse.** Standard way to show NEST Desktop views outside NEST Desktop, with no client-specific code. |
-| **OpenAPI 3.x** | Established standard for REST APIs | Contract for all four services; source for MCP generation | **Reuse.** Keeps the core independent of MCP if the protocol changes. |
+| **OpenAPI 3.x** | Established standard for REST APIs | Contract for the hosted backends (NEST Server for remote runs, Elephant Server); the MCP servers themselves sit on local `<name>-codium` engines through their Python API | **Reuse.** Keeps the hosted services independent of MCP if the protocol changes. |
 | **Agent Client Protocol (ACP)** | Protocol connecting editors and notebooks to coding agents (used by Jupyter AI v3) **[verify]** | Not needed; relevant only for host integration | **Watch.** It complements MCP rather than replacing it. |
 | **OpenAI-compatible chat API** | De-facto API for LLM backends (also used by Blablador and KISSKI) | Connects the NEST Desktop MCP client to LLM backends | **Reuse.** Allows switching models without changing code. |
 | **OIDC / OAuth 2.0** | EBRAINS IAM (Keycloak), Helmholtz AAI | Authentication for the hosted MCP gateway | **Reuse.** |
@@ -56,7 +56,7 @@ NEST AI infrastructure closes this gap by **reusing** existing components wherev
 |---|---|---|
 | **ToolUniverse** (Zitnik Lab, Harvard) | Hub with hundreds to over a thousand scientific tools behind MCP ("Scientific MCP", SMCP); used for "AI scientist" agents | Focus is biomedical and drug discovery. No spiking network simulation or neuron model compilation. **Shows the pattern works** and is a possible horizontal integration target. |
 | **BioMCP** (GenomOncology, and others) | MCP access to biomedical databases (trials, literature, variants) | Data access, not simulation. Not neuroscience modelling. |
-| **LLM agent for chemical process simulation** (arXiv 2601.11650) | FastMCP server wraps a process simulator's Python API as fixed tools, connected to an AI desktop host | **Closest architectural analogue** (simulator → MCP tools → any host) in another domain. It supports our approach. |
+| **LLM agent for chemical process simulation** (arXiv 2601.11650) | FastMCP server wraps a process simulator's Python API as fixed tools, connected to an AI desktop host | **Closest architectural analogue** (simulator → MCP tools → any host) in another domain. It supports our approach. Difference: its tools return results only; NEST AI tools also return templates and prompts, so the agent writes a script the researcher can replay without the AI. |
 | **Domain simulation benchmarks** (CFDLLMBench, MooseAgent, PHITSBench, LAMMPS evaluations) **[verify individually]** | Measure whether LLMs produce valid simulation input in physics and engineering | There is no equivalent for computational neuroscience. This motivates the NEST AI benchmark (WP6). |
 
 ### 4.2 Notebook and IDE AI integrations
@@ -97,11 +97,11 @@ None of these lets an external AI host operate the visual model **with the user 
 | Model compilation | NESTML toolchain (`generate_nest_target`), **`nestml-codium` as the engine of `nestml-mcp`** (D12, decided 2026-12-09: validation, generation check, library, docs and characterisation exist; the compile step is built into it from the NESTML Server code), NEST `Install` (local, or via NEST Server `/api/Install` for remote runs) | **Session concept**: per-session workspace and NEST, module installed into the session's NEST and held for the session, compile cache by source hash, cleanup; structured, machine-readable validation feedback |
 | Analysis | Elephant, NEAO ontology; Elephant Server (if the NEST Desktop proposal is funded) | MCP tool descriptions mapped to NEAO terms; minimal server wrapper as a fallback |
 | Visual environment | NEST Desktop (Vue/TypeScript views); MCP Apps extension and SDK for embedding UIs in MCP clients | Project/state API, `nest-mcp`, live sync and undo, assistant panel; **NEST Desktop views factored out as standalone components and delivered as MCP Apps (`ui://`) to other MCP clients**, also as an npm/web-component package |
-| MCP layer | Official MCP Python and TypeScript SDKs; **FastMCP** (generates MCP servers from OpenAPI 3.0/3.1 via `FastMCP.from_openapi()`). Version note: the applicants' prototype uses MCP Python SDK v2 (`mcp>=2,<3`, `from mcp.server.mcpserver import MCPServer`), where the SDK's built-in v1 `FastMCP` no longer exists; the standalone `fastmcp` package is separate, so check `from_openapi()` against the chosen SDK version **[verify]** | Domain-specific tool design, prompts and resources (generated tools are refined by hand) |
+| MCP layer | Official MCP Python and TypeScript SDKs; **FastMCP** (generates MCP servers from OpenAPI 3.0/3.1 via `FastMCP.from_openapi()`). Version note: the applicants' prototype uses MCP Python SDK v2 (`mcp>=2,<3`, `from mcp.server.mcpserver import MCPServer`), where the SDK's built-in v1 `FastMCP` no longer exists; the standalone `fastmcp` package is separate, so check `from_openapi()` against the chosen SDK version **[verify]** | Domain-specific tool design and the ingredients each tool returns (script templates, references, MCP prompts per tool step, `ui://` components); generated tools are refined by hand |
 | Hosts | Claude Code, Claude Desktop, Codex, Jupyter AI, VS Code and other MCP clients | None (integration and testing only) |
 | LLM backend | **Helmholtz Blablador** (JSC; OpenAI-compatible API; access conditions **[verify]**); **GWDG/KISSKI Chat AI** (self-hosted open models such as Llama 3.3 70B, Qwen3 32B, Gemma 3 27B; OpenAI-compatible API at `chat-ai.academiccloud.de/v1`; API access on application) **[verify current models/terms]** | None. NEST AI does **not** train or host its own foundation model. |
 | Authentication | EBRAINS IAM (Keycloak, OIDC/OAuth 2.0, scopes, groups); Helmholtz AAI **[verify]** | OAuth client registration for the MCP gateway |
-| Grounding | NEST, NESTML and Elephant docs, tutorials, NESTML model library, EBRAINS Knowledge Graph | Curated, versioned MCP resources plus a citation/provenance format |
+| Grounding | NEST, NESTML and Elephant docs, tutorials, NESTML model library, EBRAINS Knowledge Graph | Curated, versioned MCP resources (incl. script templates and use cases as starting points), MCP prompts, a citation/provenance format |
 | Evaluation | Generic agent benchmark methods (e.g. ScienceAgentBench) | **First** task benchmark for AI-assisted spiking network modelling |
 
 ---
@@ -109,15 +109,17 @@ None of these lets an external AI host operate the visual model **with the user 
 ## 6 Software dependencies
 
 ```
-AI hosts (Claude Code, Claude Desktop, Codex, Jupyter AI, VS Code, others)
+AI hosts (Claude Code, Claude Desktop, Codex, Jupyter AI, VS Code, others): LLM agent writes session.py
         │  MCP (Streamable HTTP / stdio), OAuth via EBRAINS IAM
         ▼
 NEST AI MCP gateway ── nest-mcp ─────────► nest-codium ──► NEST (remote runs: NEST Server)
    (FastMCP / MCP SDK) ─ nestml-mcp ────► nestml-codium ─► NESTML toolchain ─► NEST modules
-                     ─ elephant-mcp ───► Elephant Server (OpenAPI, NEAO) ─► Elephant, Neo
+                     ─ elephant-mcp ───► elephant-codium (planned) ─► Elephant, Neo (hosted: Elephant Server, OpenAPI, NEAO)
                      ─ nest-mcp ► NEST Desktop project/state API ─► NEST Desktop (browser)
 NEST Desktop assistant panel ──► LLM backend (OpenAI-compatible: Blablador / KISSKI / local / commercial)
 ```
+
+Every tool call returns the result and the ingredients for that step (templates, references, an MCP prompt, where useful a `ui://` component); the LLM agent writes `session.py` (and `.nestml` files) in the AI host from them, and the engines validate, run and replay it.
 
 Within one **session**, `nestml-codium` compiles NESTML to C++ and builds a module in the session workspace (compile step to build, D12). The session's NEST (the `nest-codium` instance, or a NEST Server for a remote run) loads it and keeps it until the session ends. `nest-mcp`, `nestml-mcp` and NEST Desktop use the same session id.
 
@@ -148,7 +150,7 @@ Critical external dependencies: MCP spec and SDKs (AAIF), FastMCP, the LLM servi
 ## 8 Conclusions for the proposal
 
 1. **Gap confirmed (preliminary):** no standardised AI/MCP interface exists for NEST, NESTML, Elephant or NEST Desktop, and there is no neuroscience modelling benchmark for AI assistants.
-2. **Strong reuse story:** the new code is a thin, domain-specific layer on existing open standards and services. This addresses the DFG's priority on reuse.
+2. **Strong reuse story:** the new code is a thin, domain-specific layer on existing open standards and services, plus the ingredient model (templates, references, prompts) that lets the agent write a replayable script instead of guessing code. This addresses the DFG's priority on reuse.
 3. **Timing:** MCP governance is now stable (Linux Foundation), and EBRAINS is planning AI integration, so a national infrastructure project now can shape the European service.
 4. **Risk to address:** overlap with possible EBRAINS-funded AI work. Clarify with EBRAINS early and state the boundary.
 5. **Next research steps:**
