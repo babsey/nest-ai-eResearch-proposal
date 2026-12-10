@@ -2,6 +2,8 @@
 
 One folder per use case: `README.md` (what it shows, data and provenance, how to reproduce), data script, drawing script (`make_*.py`), figure (SVG, PDF, PNG). Summary and consequences for the plan: [Use cases](../NEST_AI_proposal_plan.md#use-cases). Run scripts inside the folder with the `.venv-nest` environment (see `CLAUDE.md`).
 
+**Workflow** ([figure](../figures/nest_ai_mcp_workflow.pdf), plan §0 *Workflow*): in every use case the MCP servers return the result and the ingredients for the step (templates, references to models and use cases, an MCP prompt, `ui://` components); the LLM agent in the AI host writes the session script `session.py` from them and changes it only when the user asks. Each use case is also a **reference** the servers can offer as a starting point. The figures are mockups of what the user sees; tool names in them are the proposal's, not the prototype's.
+
 | Folder | Use case |
 |---|---|
 | [mcp-client-chat](mcp-client-chat/README.md) | MCP client chat: balanced E/I network with NEST Desktop components |

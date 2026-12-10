@@ -7,7 +7,7 @@ Part of the NEST AI proposal; summary and consequences for the plan: [NEST_AI_pr
 ![NEST AI reproduces the four states of Brunel (2000)](publication_usecase.svg)
 
 Reproducibility as a use case: the user gives a paper; the AI finds an existing implementation, extracts the parameters with their source in the paper, lets the user confirm them, runs the published parameter sets and compares the activity with the paper's description.
-- **From publication to model:** paper card, a new tool **`nest-mcp.find_model`** (DOI → NEST example `brunel_delta_nest.py`; later EBRAINS KG, ModelDB, Open Source Brain), a parameter table with source and confirmation, and a flagged deviation (down-scaling).
+- **From publication to model:** paper card, a new tool **`nest-mcp.find_model`** (DOI → NEST example `brunel_delta_nest.py`; later EBRAINS KG, ModelDB, Open Source Brain), a parameter table with source and confirmation, and a flagged deviation (down-scaling). In the workflow `find_model` returns **references** (the NEST example as a template, the paper's parameters with source) and an MCP prompt; the agent writes `session.py` from them, so the reproduction is a script the user can replay without the AI.
 - **Four states, simulated:** the paper's state diagram (g vs. ν_ext/ν_thr) with the four example points and rasters of each state.
 - **Paper vs. simulation:** expected behaviour from the paper vs. measured rate, CV, synchrony (Fano factor of the population count) and population spectrum peak; ✓/~ per state; reproduction report with provenance.
 
