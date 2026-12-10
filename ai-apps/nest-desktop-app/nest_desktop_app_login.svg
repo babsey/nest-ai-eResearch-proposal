@@ -39,9 +39,9 @@
 <text x="1000.0" y="120.0" font-size="13" fill="#c2410c" font-weight="bold" text-anchor="middle">nest-mcp</text>
 <text x="1000.0" y="136.0" font-size="10" fill="#6b7280" font-weight="normal" text-anchor="middle">gateway + session manager</text>
 <line x1="1000.0" y1="146.0" x2="1000.0" y2="800.0" stroke="#c2410c" stroke-width="1.2" stroke-dasharray="5 4"/>
-<rect x="1160.0" y="100.0" width="160.0" height="46.0" rx="8" fill="#ffffff" stroke="#374151" stroke-width="1.6" />
-<text x="1240.0" y="120.0" font-size="13" fill="#374151" font-weight="bold" text-anchor="middle">NEST Server</text>
-<text x="1240.0" y="136.0" font-size="10" fill="#6b7280" font-weight="normal" text-anchor="middle">one per session</text>
+<rect x="1135.0" y="100.0" width="210.0" height="46.0" rx="8" fill="#ffffff" stroke="#374151" stroke-width="1.6" />
+<text x="1240.0" y="120.0" font-size="13" fill="#374151" font-weight="bold" text-anchor="middle">NEST workspace</text>
+<text x="1240.0" y="136.0" font-size="10" fill="#6b7280" font-weight="normal" text-anchor="middle">nest-codium · remote runs: NEST Server</text>
 <line x1="1240.0" y1="146.0" x2="1240.0" y2="800.0" stroke="#374151" stroke-width="1.2" stroke-dasharray="5 4"/>
 <line x1="530.0" y1="200.0" x2="757.0" y2="200.0" stroke="#374151" stroke-width="1.8" marker-end="url(#m)"/>
 <circle cx="520" cy="200" r="10" fill="#111"/>
@@ -100,5 +100,6 @@
 <text x="520.0" y="818.0" font-size="10.5" fill="#166534" font-weight="normal" text-anchor="middle">session brunel-2000 running</text>
 <path d="M 316,358 C 430,358 430,196 508,200" fill="none" stroke="#1d4ed8" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#m)"/>
 <text x="326.0" y="382.0" font-size="10.5" fill="#1d4ed8" font-weight="normal" text-anchor="start">click</text>
-<text x="40.0" y="862.0" font-size="10.5" fill="#6b7280" font-weight="normal" text-anchor="start">Source: NEST_AI_proposal_plan.md, section &quot;Access to NEST Server only through the MCP server, with OAuth&quot; (steps 1-5 of the plan, the login steps in between are the standard authorization code flow).</text>
+<text x="40.0" y="846.0" font-size="10.5" fill="#6b7280" font-weight="normal" text-anchor="start">Source: NEST_AI_servers.md, section &quot;Access to the backends only through the MCP server, with OAuth&quot; (steps 1-5 there; the login steps in between are the standard authorization code flow).</text>
+<text x="40.0" y="862.0" font-size="10.5" fill="#6b7280" font-weight="normal" text-anchor="start">Session backend (plan D11): the session&#x27;s NEST workspace (nest-codium); for a run on a remote machine the same session token goes to a NEST Server instead.</text>
 </svg>

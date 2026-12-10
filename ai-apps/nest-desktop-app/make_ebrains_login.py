@@ -1,7 +1,8 @@
 """Illustration: login of the NEST Desktop student environment with EBRAINS to get
 authorization (OAuth 2.1, authorization code + PKCE; token validation at nest-mcp;
-token exchange to a short-lived per-session token for the NEST Server), as described
-in NEST_AI_proposal_plan.md (section "Access to NEST Server only through the MCP
+token exchange to a short-lived per-session token for the session backend: the NEST
+workspace (nest-codium), or NEST Server for runs on a remote machine, plan D11), as
+described in NEST_AI_servers.md (section "Access to the backends only through the MCP
 server, with OAuth"). Illustrative: no real tokens, no real EBRAINS screens. Usage:
     python make_ebrains_login.py nest_desktop_app_login.svg
 """
@@ -52,10 +53,11 @@ tx(wx+ww/2, wy+488, "(see the session overview)", 11, "#6b7280", anchor="middle"
 
 # right: sequence diagram
 parts = [("NEST Desktop", "in the browser", "#1d4ed8", 520), ("EBRAINS IAM", "Keycloak", "#7c3aed", 760),
-         ("nest-mcp", "gateway + session manager", "#c2410c", 1000), ("NEST Server", "one per session", "#374151", 1240)]
+         ("nest-mcp", "gateway + session manager", "#c2410c", 1000), ("NEST workspace", "nest-codium · remote runs: NEST Server", "#374151", 1240)]
 bottom = 800
 for nm, sub, col, x in parts:
-    rc(x-80, 100, 160, 46, "#ffffff", col, 8, 1.6)
+    bw = 210 if x == 1240 else 160
+    rc(x-bw/2, 100, bw, 46, "#ffffff", col, 8, 1.6)
     tx(x, 120, nm, 13, col, "bold", "middle"); tx(x, 136, sub, 10, "#6b7280", anchor="middle")
     ln(x, 146, x, bottom, col, 1.2, 'stroke-dasharray="5 4"')
 X = {i: parts[i][3] for i in range(4)}
@@ -93,7 +95,8 @@ tx(X[0], yr+33, "signed in", 12, "#166534", "bold", "middle"); tx(X[0], yr+48, "
 o.append(f'<path d="M {wx+ww-54},{wy+248} C {wx+ww+60},{wy+248} {X[0]-90},{y0-4} {X[0]-12},{y0}" fill="none" stroke="#1d4ed8" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#m)"/>')
 tx(wx+ww-44, wy+272, "click", 10.5, "#1d4ed8")
 # footer
-tx(40, 862, "Source: NEST_AI_proposal_plan.md, section \"Access to NEST Server only through the MCP server, with OAuth\" (steps 1-5 of the plan, the login steps in between are the standard authorization code flow).", 10.5, "#6b7280")
+tx(40, 846, "Source: NEST_AI_servers.md, section \"Access to the backends only through the MCP server, with OAuth\" (steps 1-5 there; the login steps in between are the standard authorization code flow).", 10.5, "#6b7280")
+tx(40, 862, "Session backend (plan D11): the session's NEST workspace (nest-codium); for a run on a remote machine the same session token goes to a NEST Server instead.", 10.5, "#6b7280")
 o.append("</svg>")
 with open(out, "w", encoding="utf-8") as f:
     f.write("\n".join(o)); print("written", out)

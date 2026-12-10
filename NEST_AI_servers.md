@@ -80,7 +80,7 @@ AI host / NEST Desktop ──(1) OAuth 2.1 login (authorization code + PKCE)─�
  nest-codium / NEST Server of the session (per session, private container network) ── (5) check token and session id; no public port
 ```
 
-Figure: [login with EBRAINS](ai-apps/nest-desktop-app/nest_desktop_app_login.svg) (NEST Desktop login screen and the sequence NEST Desktop, EBRAINS IAM, `nest-mcp`, NEST Server).
+Figure: [login with EBRAINS](ai-apps/nest-desktop-app/nest_desktop_app_login.svg) (NEST Desktop login screen and the sequence NEST Desktop, EBRAINS IAM, `nest-mcp`, NEST workspace; NEST Server for remote runs in the footer).
 
 | Layer | Rule |
 |---|---|
