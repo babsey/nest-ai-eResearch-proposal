@@ -8,12 +8,15 @@
 
 A **NEST workspace** is the session's `nest-codium` instance with its own scripts, versions and runs.
 
+**What `nest-mcp` returns (workflow, [figure](figures/nest_ai_mcp_workflow.pdf)):** with the result of every call (`create_network`, `simulate`, `get_activity`, graph and parameter tools) the server delivers the **ingredients** for that step of the script, **not code**: PyNEST **templates** with the allowed calls, **references** to models and use cases (`nest/scripts`, use-case folders), an **MCP prompt** for writing the step (which values to fill in, what to ask, which rules apply) and, where useful, a `ui://` component (graph editor, parameter editor, activity explorer). Documentation (`nest/docs`) is an MCP resource the agent reads when needed. The LLM agent writes the step into `session.py` in the AI host and changes the file only when the user asks; `nest-codium` validates the script statically against the installed NEST, runs it in isolation and replays it ([session script](NEST_AI_interface_concept.md#transparency-and-reproducibility-the-session-script-human-on-the-loop)).
+
 **Correction 2026-12-02:** earlier versions named the NEST Server REST API as the backend of `nest-mcp`. The backend is `nest-codium`. **NEST Server stays in the picture as the way to run a simulation on a remote machine** (a server or HPC node reached over REST, as NEST Desktop does today). Direction chosen 2026-12-02: both paths, per run (`nest-codium` on the session's machine, NEST Server for runs on a remote machine); the details are open until `nest-codium` has been tested on a real remote host ([evaluation](NEST_AI_nest_codium_remote_evaluation.md), plan D11). The NEST Server notes below (routes, security settings, tool-to-route table) therefore describe the remote-execution path. Passages that still say "NEST Server" for the session instance, OAuth audience or module install need to be re-read for `nest-codium` plus remote NEST Server (see the open tasks).
 
 ```
 AI host ──MCP (+ OAuth)──► nest-mcp (──Python API──► nest-codium ──► PyNEST worker ──► NEST kernel ──► results)
                             ▲                                   (local process or session container, no public route)
 NEST Desktop (GUI) ─────────┘   MCP + OAuth (hosted mode: NEST Desktop is an MCP client of the gateway)
+AI host ◄── result + ingredients (templates, refs, MCP prompt, ui://) ── nest-mcp; the LLM agent writes session.py
 ```
 
 **NEST Server facts (remote execution of simulations, not the backend of `nest-mcp`; checked 2026-11-08 against the source of [github.com/nest/nest-server](https://github.com/nest/nest-server), `main`):**
@@ -102,6 +105,8 @@ Why this design (2026-12-02: `nest-codium` is the backend; NEST Server runs simu
 
 `nestml-mcp` is a thin MCP layer over the **`nestml-codium` engine** (`prototypes/nestml-codium-workspace`, packages `nestml-codium` and `nestml-mcp-server`, 115 commits, last 2026-12-04), the same pattern as `nest-mcp` on `nest-codium` (plan **D12**, decided by the user 2026-12-09). The engine never imports `mcp` (a boundary test enforces it); `nestml-mcp-server` is stdio glue over the same `WorkbenchCore` as the browser editor.
 
+In the workflow `nestml-mcp` works like `nest-mcp`: with each result (validation errors, generation check, library model) it delivers ingredients, not code: library models as **templates**, **references** to models and docs, an **MCP prompt** for the step (e.g. adding spike-frequency adaptation) and the editor as a `ui://` component. The LLM agent writes the `.nestml` file in the session; nothing is compiled without the user's confirmation.
+
 **State of the prototype (read from its README and plans, 2026-12-09; tests as it reports them, not re-run here):**
 
 | Area | Done | Not built |
@@ -171,7 +176,7 @@ Besides the general assistant panel, NEST Desktop gets a **dedicated MCP client 
 How it works:
 - **Where:** a side panel in the NESTML editor of NEST Desktop, next to the text editor and the visual editor. It is also available as a standalone web component (like the other NEST Desktop components).
 - **Connected servers:** `nestml-mcp` (validate, compile), `nest-mcp` (test simulations in the session's NEST), optionally `elephant-mcp` (e.g. firing statistics).
-- **Grounding:** NESTML language docs, the NESTML model library and validated example models (WP4) as MCP resources, plus prompt templates such as "adaptive exponential neuron", "add spike-frequency adaptation", "add a conductance-based synapse".
+- **Grounding:** NESTML language docs, the NESTML model library and validated example models (WP4) as MCP resources (library models serve as **templates**), plus **MCP prompts** returned with each step, e.g. for "adaptive exponential neuron", "add spike-frequency adaptation", "add a conductance-based synapse".
 - **Context:** the client always sends the current NESTML source, the latest validation errors and the latest test results, so the AI works on the model the user sees.
 
 Build loop:
@@ -179,7 +184,7 @@ Build loop:
 | Step | Who / what | Tool(s) |
 |---|---|---|
 | 1. Describe | User describes the neuron in words or equations, or picks a base model to modify | — |
-| 2. Draft | AI writes or changes the NESTML code; shown as a **diff** in the editor | `get_model_source`, NESTML resources |
+| 2. Draft | AI writes or changes the NESTML code from a template and the server's MCP prompt; shown as a **diff** in the editor | `get_model_source`, NESTML resources (templates), MCP prompt |
 | 3. Check | NESTML parser validates; structured errors go back to the AI, which fixes them (limited number of rounds) | `nestml-mcp.validate_model` |
 | 4. Confirm | User accepts or rejects the change (nothing compiles without confirmation) | — |
 | 5. Compile | NESTML → C++ → module, installed into the session's NEST and held for the session | `nestml-mcp.compile_model` |
