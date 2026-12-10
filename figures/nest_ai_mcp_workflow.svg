@@ -154,8 +154,9 @@
     <text x="561" y="566" fill="#7c2d12">submit_hpc_job · get_job_status</text>
     <text x="561" y="580" fill="#7c2d12">get / set graph · parameters</text>
     <text x="561" y="594" fill="#7c2d12">render_network_diagram · describe_network</text>
-    <text x="561" y="614" font-weight="bold" fill="#7c2d12">Resources</text>
-    <text x="561" y="630" fill="#7c2d12">templates · use cases · models · docs</text>
+    <text x="561" y="610" font-weight="bold" fill="#7c2d12">Resources</text>
+    <text x="561" y="624" fill="#7c2d12">templates · use cases · models · docs</text>
+    <text x="561" y="638" fill="#7c2d12"><tspan font-weight="bold">Prompts</tspan> · instructions per tool step</text>
 
     <rect x="860" y="472" width="290" height="172" rx="8" fill="#f0fdf4" stroke="#15803d" stroke-width="1.6"/>
     <text x="1005" y="498" font-size="15" font-weight="bold" text-anchor="middle" fill="#14532d">elephant-mcp</text>
@@ -192,7 +193,7 @@
     <text x="1267" y="367">MCP client calls</text><text x="1267" y="382">the server:</text><text x="1267" y="397">create_network,</text><text x="1267" y="412">simulate, get_activity</text>
 
     <circle cx="1250" cy="445" r="10" fill="#111"/><text x="1250" y="449" fill="#fff" font-weight="bold" text-anchor="middle">4</text>
-    <text x="1267" y="442">Server returns</text><text x="1267" y="457">result, templates,</text><text x="1267" y="472">model and use case</text><text x="1267" y="487">refs, ui:// resource</text>
+    <text x="1267" y="442">Server returns</text><text x="1267" y="457">result, templates,</text><text x="1267" y="472">refs, a prompt,</text><text x="1267" y="487">ui:// resource</text>
 
     <circle cx="1250" cy="520" r="10" fill="#111"/><text x="1250" y="524" fill="#fff" font-weight="bold" text-anchor="middle">5</text>
     <text x="1267" y="517">Agent generates the</text><text x="1267" y="532">script into session.py</text><text x="1267" y="547">and asks the user</text><text x="1267" y="562">to open the</text><text x="1267" y="577">graph editor</text>
@@ -230,7 +231,7 @@
 
   <!-- footer -->
   <text x="40" y="790" font-size="11" fill="#6b7280">Colours: purple NESTML · orange NEST (incl. NEST Desktop tools) · green Elephant. Solid grey: tool calls · dashed orange: results with interactive UI components (MCP Apps).</text>
-  <text x="40" y="806" font-size="11" fill="#6b7280">The agent changes session.py only when the user asks; the servers deliver templates and references, not code.</text>
+  <text x="40" y="806" font-size="11" fill="#6b7280">The agent changes session.py only when the user asks; the servers deliver templates, references and prompts, not code; docs are MCP resources.</text>
   <text x="40" y="822" font-size="11" fill="#6b7280">Each MCP server may sit on a local &lt;name&gt;-codium engine (nest-codium and nestml-codium exist as prototypes); the hosted backend services (NEST Server, NESTML Server, Elephant Server) are not shown.</text>
   <text x="40" y="838" font-size="11" fill="#6b7280">nest-mcp backend (plan D11): the nest-codium engine (PyNEST worker, script workspace, validation); NEST Server runs simulations on a remote machine.</text>
 </svg>
