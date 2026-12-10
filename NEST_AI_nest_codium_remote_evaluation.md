@@ -3,7 +3,8 @@
 *2026-12-02. Part of plan [D11](NEST_AI_proposal_plan.md#1-strategic-decisions-to-make-first-blocking).
 Prototype: `../../prototypes/nest-codium-workspace` (MCP SDK 2.3.0, Python 3.14). Method: code and docs
 reading plus one local test. **No real remote machine was used**: the HTTP test ran on loopback
-(`127.0.0.1`) as a stand-in, so network, firewall, latency and multi-host behaviour are untested.*
+(`127.0.0.1`) as a stand-in, so network, firewall, latency and multi-host behaviour are untested.
+Updated 2026-12-10 for the new workflow (section below); the test results are unchanged.*
 
 ## Result in one paragraph
 
@@ -44,7 +45,9 @@ relate (open question below).
 7. **No NEST Server code.** A search of the packages finds no use of NEST Server (only a test image
    name in a plan file).
 8. **Tools are script-centric** (`save_script`, `validate_script`, `run_simulation`, `get_spikes`), not
-   `create_network`, `simulate`, `get_activity`; the tool names of WP0 are not served yet.
+   `create_network`, `simulate`, `get_activity`; the tool names of WP0 are not served yet. Checked again
+   2026-12-10 (`5d4d5e3`, code reading): the server already has MCP prompts (`build_network`, `debug_simulation`)
+   and resources for docs, examples and scripts; script templates as resources do not exist yet.
 
 ## What this means for the open question
 
@@ -58,6 +61,22 @@ Three ways to connect the two; none is built or tested:
 
 **Direction chosen 2026-12-02 (user): C.** The details below are still to be worked out.
 
+## The new workflow and the remote question (2026-12-10)
+
+In the workflow of plan v3.11 ([figure](figures/nest_ai_mcp_workflow.pdf)) `nest-mcp` returns the ingredients with each
+tool result (templates, references, an MCP prompt, a `ui://` component) and the LLM agent writes `session.py` **in the
+AI host**; the engine validates, runs and replays that file. For the options this means:
+
+- **A (`nest-codium` remote):** the script written in the host has to reach the remote workspace with each change
+  (as a tool argument or a file sync), and results come back over MCP. Templates, prompts and docs are small; the
+  1.29 MB `ui://` editor stays the transfer risk.
+- **B (runs on NEST Server):** the agent's script must stay within what NEST Server accepts (`/exec` off,
+  RestrictedPython). Writing from server templates with the allowed calls helps here; local validation in
+  `nest-codium` checks the script before it is sent.
+- **C (both):** one `session.py` for both paths; the per-run choice must not change the script, only where it runs.
+
+Not tested: none of this was run; it follows from the workflow and the findings above.
+
 ## Next steps to settle it
 
 1. Run the same test on a real remote host (SSH, then a container on EBRAINS/JSC): start with HTTP and
@@ -65,4 +84,8 @@ Three ways to connect the two; none is built or tested:
 2. Add an HTTP option to `nest-mcp-server` and split or lazily load `app.html` (below 1 MiB per event).
 3. Prototype a NEST Server runner behind the `Runner` interface (`execution/runner.py`) and compare it
    with A on one Brunel run and one larger run (time, result transfer, errors).
-4. Update WP1, WP5, D3 and D8 for option C (two paths, two safety models, one `nest-mcp` interface).
+4. ~~Update WP1, WP5, D3 and D8 for option C~~ (done 2026-12-02: two paths, two safety models, one `nest-mcp`
+   interface).
+5. On the remote host, run one workflow end to end: the agent writes `session.py` in the host, the remote
+   `nest-codium` validates and runs it (A), then the same file on a NEST Server (B); note what has to be
+   transferred per change and whether the script needs changes for B.
