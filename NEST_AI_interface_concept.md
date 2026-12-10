@@ -36,14 +36,14 @@ Why this matters:
 
 The **infrastructure** part is a hosted, authenticated set of MCP servers (an MCP gateway) on EBRAINS/JSC. Users get it without installing anything, and the same servers can also run locally.
 
-| Component | OpenAPI service | MCP server exposes | Role |
+| Component | Engine (local) and hosted backend | MCP server exposes | Role |
 |---|---|---|---|
-| NEST | `nest-codium` (prototype exists) – **backend of `nest-mcp`**; NEST Server for remote runs | create/connect/simulate, model catalogue, status | Simulation |
-| NESTML | NESTML Server (prototype) – **compiles NESTML → C++ → NEST module, held per session** | validate, generate, compile, install models; language docs | Model development |
-| Elephant | Elephant Server (planned, NEAO-described) | spike-train and signal analyses, NEAO terms | Analysis |
-| NEST Desktop | no service of its own: its tools run in `nest-mcp` on the session's NEST Server | via `nest-mcp`: network graph (nodes, connections), parameter editor, activity explorer, simulation script view, project load/save, code export; **UI components (`ui://` MCP Apps) for other MCP clients** | Visual exploration and human control; component provider; MCP App |
+| NEST | `nest-codium` (prototype exists) – **engine and backend of `nest-mcp`** (D11); NEST Server (REST/OpenAPI) for remote runs | create/connect/simulate, model catalogue, status | Simulation |
+| NESTML | `nestml-codium` (prototype exists) – **engine of `nestml-mcp`** (D12): validates and, once built in, **compiles NESTML → C++ → NEST module, held per session** (compile code from the NESTML Server prototype) | validate, generate, compile, install models; language docs | Model development |
+| Elephant | `elephant-codium` (planned); Elephant Server (planned, NEAO-described, OpenAPI) for hosted analyses | spike-train and signal analyses, NEAO terms | Analysis |
+| NEST Desktop | no service of its own: its tools run in `nest-mcp` on the session's NEST workspace (`nest-codium`) | via `nest-mcp`: network graph (nodes, connections), parameter editor, activity explorer, simulation script view, project load/save, code export; **UI components (`ui://` MCP Apps) for other MCP clients** | Visual exploration and human control; component provider; MCP App |
 
-**Workflow of one session** (figure for the proposal: [SVG](figures/nest_ai_mcp_workflow.svg) · [PDF for LaTeX](figures/nest_ai_mcp_workflow.pdf) · [PNG](figures/nest_ai_mcp_workflow.png); backend servers are not shown, they are reachable only through the MCP servers):
+**Workflow of one session** (figure for the proposal: [SVG](figures/nest_ai_mcp_workflow.svg) · [PDF for LaTeX](figures/nest_ai_mcp_workflow.pdf) · [PNG](figures/nest_ai_mcp_workflow.png); a local `<name>-codium` engine under each MCP server; hosted backends are not shown, they are reachable only through the MCP servers):
 
 ![NEST AI infrastructure – AI host, MCP clients and MCP servers](figures/nest_ai_mcp_workflow.svg)
 
@@ -53,19 +53,22 @@ The **infrastructure** part is a hosted, authenticated set of MCP servers (an MC
 
 ```
  AI hosts: Claude Code · Claude Desktop · Codex · Jupyter AI · VS Code · others   ◄── NEST Desktop UI components (MCP Apps, ui://)
-                │ MCP (OAuth via EBRAINS IAM)
-                ▼
+   LLM agent writes session.py from the ingredients; one MCP client per server
+                │ MCP (OAuth via EBRAINS IAM)            ▲ result, templates, refs, prompt, ui://
+                ▼                                        │
  ┌────────────────── NEST AI MCP gateway + session manager (WP5) ─────────────────┐
  │     nestml-mcp   nest-mcp (NEST + NEST Desktop tools)      elephant-mcp        │  (WP2, WP3)
  └──────────┬─────────────────────────┬─────────────────────────────┬─────────────┘
-            │ REST/OpenAPI + short-lived session token (private network)  (WP1)
+            │ local engine, no MCP in it (D11, D12)                 │
             ▼                         ▼                             ▼
-      NESTML Server─────►        NEST Server                 Elephant Server
-                                (per session)
-  NESTML Server compiles models to C++ modules and installs them into the session's NEST Server
+      nestml-codium ─module──►    nest-codium                elephant-codium
+   validate, compile (D12)    PyNEST worker, workspace,         (planned)
+                              validation, runs (per session)
+                                      │ REST/OpenAPI + short-lived session token (private network)  (WP1)
+                                      ▼
+                       NEST Server (remote runs, per run; D11 option C) · Elephant Server (hosted analyses)
   backend servers have no public route: only the MCP servers can reach them
-                                      │
-                                      └─ NEST Desktop uses the same session id and the same NEST kernel (through nest-mcp) → visible in the GUI
+  NEST Desktop uses the same session id and the same NEST workspace (through nest-mcp) → visible in the GUI
  NEST Desktop assistant (not in the student environment) ──► LLM backend (Blablador / KISSKI / local / commercial)
 ```
 
@@ -79,12 +82,12 @@ What the concept must define:
 
 | Topic | Questions to answer |
 |---|---|
-| **Layering** | What belongs in the OpenAPI service layer (stable, human- and machine-usable) and what belongs in the MCP layer (AI-oriented tools, resources, prompts)? Rule: MCP is a thin layer over OpenAPI. |
+| **Layering** | What runs in the local engine (`<name>-codium`: validation, runs, workspace), what in the hosted backends with OpenAPI interfaces (NEST Server for remote runs, Elephant Server), and what in the MCP layer (AI-oriented tools, resources, prompts, `ui://` components)? Rules: the MCP server is a thin layer over its engine; it delivers ingredients, not code; the LLM agent writes the script. |
 | **Tool design** | Granularity (one `simulate` tool vs. many PyNEST-like calls), naming conventions, required vs. optional parameters, units, defaults, idempotency, which tools change state and need user confirmation (bind the confirmation to what is approved, e.g. the hash of the script or job passed back by the user: an agent client can answer a confirmation request by itself, so the answer alone is no proof that a person approved) |
 | **Data model and schemas** | Shared JSON schemas for network descriptions, rendered by the MCP function `render_network_diagram` (nodes, connections, connectivity notation after Senk et al. 2022), models and parameters, activity data (spikes, analog signals; Neo-compatible), analysis results (NEAO terms) |
-| **Resources** | Which documentation, model catalogues, example networks and tutorials are exposed as MCP resources; their URIs and versions |
+| **Resources** | Which script templates, use cases (starting points), model catalogues, documentation, example networks and tutorials are exposed as MCP resources; their URIs and versions |
 | **UI components** | Which NEST Desktop components exist as MCP Apps (`ui://` resources); which tool links to which component; data contract between tool result and component; what user actions in a component may call tools; text fallback for clients without MCP Apps |
-| **Prompts** | Reusable prompt templates (e.g. "build a balanced E/I network", "write an STDP synapse in NESTML", "explain this raster plot") |
+| **Prompts** | MCP prompts returned with each tool step: how to write that step from a template (which values to fill in, what to ask the user, which rules apply), e.g. `balanced_ei_network`, `stdp_synapse`, `explain_raster` |
 | **Sessions and state** | One session id across all servers; lifetime, ownership, what is held per session (NEST kernel, NESTML modules, NEST Desktop project), export before cleanup |
 | **Errors and feedback** | Structured error format (type, location in NESTML source, message, hint), so the AI can correct itself |
 | **Provenance and reproducibility** | Every AI action recorded (tool, arguments, versions, model hash); **session script** written by the LLM agent from templates, references and prompts delivered by the MCP servers, kept as a hard-coded file during the session, replayable as validation under human-on-the-loop control (see below); export as script, NESTML files and project (RO-Crate) |
@@ -97,7 +100,7 @@ What the concept must define:
 
 How we will develop it:
 1. **Requirements** from the needs analysis and the benchmark tasks (which tasks must the AI be able to do?).
-2. **Review of existing patterns:** MCP spec and best practices, ToolUniverse/SMCP, Jupyter MCP, FastMCP OpenAPI mapping, the NEST Server and NESTML Server APIs.
+2. **Review of existing patterns:** MCP spec and best practices, ToolUniverse/SMCP, Jupyter MCP, FastMCP OpenAPI mapping, the `nest-codium` and `nestml-codium` prototypes, the NEST Server API and the NESTML Server compile code.
 3. **Draft spec v0.1** (month 6), validated with the proof-of-concept servers.
 4. **Community review** at a workshop (NEST Conference, module 52.06) and as a public GitHub discussion.
 5. **Spec v1.0** (month 12), then implemented by all three MCP servers. Updates are driven by the evaluation (WP6) until month 36.
