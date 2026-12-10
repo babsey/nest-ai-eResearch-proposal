@@ -10,7 +10,7 @@ Sources: `NEST_AI_proposal_plan.md` (§0 core idea, NEST Desktop components, int
 |---|---|---|
 | nest_ai_mcp_workflow | `figures/nest_ai_mcp_workflow` | Architecture (PDF page 6 and deck slide 6, both updated 2026-12-10 with the prompts version) |
 | nest_ai_chat | `usecases/mcp-client-chat` | MCP Apps in a chat |
-| jupyter_ai_usecase | `usecases/jupyter_ai` | From chat to notebook |
+| jupyter_ai_usecase | `usecases/jupyter-ai` | From chat to notebook |
 | nestml_model_builder | `ai-apps/nestml-model-builder` | NESTML model builder |
 | notation_usecase | `usecases/network-notation` | Network diagrams (Senk notation) |
 | humam, dbs_twin, robotics, sp, publication, spatial | `usecases/` | Use-case gallery |
@@ -39,22 +39,22 @@ The PDF has bookmarks for the six sections. The old 15-slide outline is replaced
 10. **NEST Codium:** network graph, parameter editor and the activity of a real run (screenshots of 2026-12-02).
 
 **4 Apps and mockups**
-11. **MCP client in a chat:** network, activity and analysis inline.
-12. **Jupyter AI:** from exploration to a reproducible notebook.
+11. **MCP client in a chat:** network, activity and analysis inline; the note says the script view shows the agent's `session.py`.
+12. **Jupyter AI:** from exploration to a reproducible notebook; Jupyter AI takes `session.py` (the agent's script), the server generates no new code.
 13. **Network diagrams as an MCP function:** Senk notation, `render_network_diagram`, `describe_network`.
-14. **NESTML model builder:** the mockup and its build loop.
+14. **NESTML model builder:** the mockup and its build loop; Draft: the AI writes NESTML from a template (library model) and the server's prompt.
 15. **NESTML Codium (prototype):** screenshot of 2026-12-09 (prototype of 2026-12-04): editor with `iaf_psc_alpha_neuron` and the Characterisation tab (synaptic response from NESTML's Python target, no NEST; real run, NESTML 9.x). `nestml-codium` is the engine of `nestml-mcp` (plan D12, decided 2026-12-09).
 
 **5 Sessions, security, specification**
 16. **Sessions:** a compiled model stays with its session.
-17. **Secure access:** backend servers only through MCP, with OAuth.
+17. **Secure access:** backend servers only through MCP, with OAuth; same pattern for `nestml-codium` and the Elephant Server (no NESTML Server after D12).
 18. **Interface specification (WP0):** one standard before three servers; layering: MCP servers on local codium engines, NEST Server for remote runs; resources: templates, use cases, models, docs; prompts: instructions for each tool step.
 
 **6 Use cases and summary**
-19. **Mockups of use cases:** gallery, each caption real or illustrative.
+19. **Mockups of use cases:** gallery, each caption real or illustrative; the note says each use case is also a reference the servers offer as a starting point.
 20. **Summary.**
 
-Page 16 was redrawn again on 2026-12-09 for D12 (validate exists in `nestml-codium`, compile still to build there). Pages 16 and 17 were redrawn on 2026-12-02 for option C of D11 (NEST workspace plus NEST Server for remote runs; one allow-list, two sandboxes). They are vector pages (Lato); the D8 and D11 details they mark as open are still open.
+Pages 12, 14 and 17 were patched on 2026-12-10 for the new workflow: on the raster pages 12 and 14 only the changed text block was re-rendered (IBM Plex, headless Chrome) and pasted, and the invisible text layer was edited; on the vector page 17 the footer line was edited in place. Page 16 was redrawn again on 2026-12-09 for D12 (validate exists in `nestml-codium`, compile still to build there). Pages 16 and 17 were redrawn on 2026-12-02 for option C of D11 (NEST workspace plus NEST Server for remote runs; one allow-list, two sandboxes). They are vector pages (Lato); the D8 and D11 details they mark as open are still open.
 
 ## Design
 - Fonts: IBM Plex Sans for text, IBM Plex Mono for tool names.
