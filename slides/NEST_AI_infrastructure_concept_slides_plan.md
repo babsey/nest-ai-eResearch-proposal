@@ -15,7 +15,7 @@ Sources: `NEST_AI_proposal_plan.md` (§0 core idea, NEST Desktop components, int
 | notation_usecase | `usecases/network-notation` | Network diagrams (Senk notation) |
 | humam, dbs_twin, robotics, sp, publication, spatial | `usecases/` | Use-case gallery |
 
-**Exported PDF (20 pages, current):** the outline below is the page order; page numbers in older notes are obsolete. Vector pages (Lato, 960 x 540 pt): 1 (cover; rebuilt 2026-12-10), 2 (need: survey numbers unchanged, closing line "The missing piece: ingredients and checks from the tools themselves"; rebuilt 2026-12-10), 3 (core idea, orange accent page; rebuilt 2026-12-10), 4 (MCP server: Tools, Resources incl. docs, Prompts, UI; added 2026-12-10), 5 (three tools: MCP server on its local codium engine, banner on ingredients; rebuilt 2026-12-10), 6 (architecture: workflow figure merged in as vector, six steps of the current workflow; rebuilt 2026-12-10), 9 (comparison, six rows, closes with option C of D11), 10 (NEST Codium: graph, parameters, activity of a real NEST 3.10.0 run, screenshots of 2026-12-02), 16 (sessions), 17 (secure access); all other pages are rasters. The architecture figure is on page 6 (rebuilt on 2026-12-10 with the current figure: codium engines, Prompts line; the deck slide got the same figure as a 2x PNG asset). The removed screenshot pages are in git history (`dcdf698`). The cover (page 1) was patched on 2026-12-09: title "NEST and AI", footer "plan v3.10" (IBM Plex Sans re-typeset, text layer updated).
+**Exported PDF (20 pages, current):** the outline below is the page order; page numbers in older notes are obsolete. Vector pages (Lato, 960 x 540 pt): 1 (cover; rebuilt 2026-12-10), 2 (need: survey numbers unchanged, closing line "The missing piece: ingredients and checks from the tools themselves"; rebuilt 2026-12-10), 3 (core idea, orange accent page; rebuilt 2026-12-10), 4 (MCP server: Tools, Resources incl. docs, Prompts, UI; added 2026-12-10), 5 (three tools: MCP server on its local codium engine, banner on ingredients; rebuilt 2026-12-10), 6 (architecture: workflow figure merged in as vector, six steps of the current workflow; rebuilt 2026-12-10), 9 (comparison, six rows, closes with option C of D11), 10 (NEST Codium: graph, parameters, activity of a real NEST 3.10.0 run, screenshots of 2026-12-02), 16 (sessions), 17 (secure access), 8 (three roles; icons cropped from the old raster) and 18 (interface specification), both rebuilt 2026-12-10; all other pages are rasters. The architecture figure is on page 6 (rebuilt on 2026-12-10 with the current figure: codium engines, Prompts line; the deck slide got the same figure as a 2x PNG asset). The removed screenshot pages are in git history (`dcdf698`). The cover (page 1) was patched on 2026-12-09: title "NEST and AI", footer "plan v3.10" (IBM Plex Sans re-typeset, text layer updated).
 
 Every figure gets a caption that says what is real and what is not. Example: "Mockup; data from a real NEST 3.10.0 / Elephant 1.2.1 simulation" or "illustrative", following the labels in the plan, as CLAUDE.md requires.
 
@@ -32,7 +32,7 @@ The PDF has bookmarks for the six sections. The old 15-slide outline is replaced
 5. **Three tools, one interface:** NEST, NESTML, Elephant, each with an MCP server (`nest-mcp`, `nestml-mcp`, `elephant-mcp`) on its local codium engine (NEST Codium and NESTML Codium prototypes, Elephant Codium planned); banner: the server delivers the ingredients, the LLM agent writes the script.
 6. **Architecture:** the MCP workflow figure (codium engine under each MCP server, nest-codium as backend of `nest-mcp`, D11) and the 6 steps of one session: the server returns result, templates, references, a prompt and a ui:// component; the agent writes `session.py`.
 7. **Top-level rule for the AI:** the hard-coded script is the source of truth; how the user reads and validates it.
-8. **NEST Desktop, three roles:** MCP server, provider of UI components (MCP Apps), MCP client.
+8. **NEST Desktop, three roles:** MCP server (the agent writes the script from the server's templates; the server validates, draws and runs it; tools `create_network`, `simulate`, `get_activity`, get / set graph · parameters), provider of UI components (MCP Apps), non-AI tools (NEST, NESTML, Elephant Codium).
 
 **3 Prototype: NEST Codium**
 9. **Comparison:** NEST Desktop + NEST Server vs. NEST Codium (six rows), closing with option C of D11.
@@ -48,7 +48,7 @@ The PDF has bookmarks for the six sections. The old 15-slide outline is replaced
 **5 Sessions, security, specification**
 16. **Sessions:** a compiled model stays with its session.
 17. **Secure access:** backend servers only through MCP, with OAuth.
-18. **Interface specification (WP0):** one standard before three servers.
+18. **Interface specification (WP0):** one standard before three servers; layering: MCP servers on local codium engines, NEST Server for remote runs; resources: templates, use cases, models, docs; prompts: instructions for each tool step.
 
 **6 Use cases and summary**
 19. **Mockups of use cases:** gallery, each caption real or illustrative.
