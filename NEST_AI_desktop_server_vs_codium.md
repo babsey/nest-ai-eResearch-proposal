@@ -1,6 +1,7 @@
 # NEST Desktop + NEST Server and NEST Codium: what is different
 
-*2026-12-02. Part of plan [D11](NEST_AI_proposal_plan.md). Sources: [NEST_AI_servers.md](NEST_AI_servers.md)
+*2026-12-02, updated 2026-12-10 for the new workflow (plan v3.11). Part of plan [D11](NEST_AI_proposal_plan.md).
+Sources: [NEST_AI_servers.md](NEST_AI_servers.md)
 (NEST Server, checked 2026-11-08 against `nest/nest-server`), [NEST_AI_nest_codium_remote_evaluation.md](NEST_AI_nest_codium_remote_evaluation.md)
 (`nest-codium` checked 2026-12-02, code reading and a loopback test), slide 9 of the concept deck. The NEST Desktop
 column is taken from the plan and was **not re-checked against the app**; facts marked **[verify]** are unchecked.*
@@ -9,7 +10,8 @@ column is taken from the plan and was **not re-checked against the app**; facts 
 
 **NEST Desktop + NEST Server** is a web GUI on top of a stateless REST service that runs NEST, usually on another
 machine. **NEST Codium** is a local, script-centred workbench that writes files and runs NEST itself; an MCP server
-sits on top of it.
+sits on top of it. In the NEST AI workflow Codium is the engine under `nest-mcp`: the server delivers the ingredients,
+the LLM agent writes the script, Codium checks and runs it.
 
 ## Comparison
 
@@ -33,6 +35,19 @@ sits on top of it.
   remote and large runs.
 - Plan D11 (decided 2026-12-02): `nest-codium` is the backend of `nest-mcp`; NEST Server runs simulations on a remote
   machine. Option C: both, chosen per run.
+- **Fit with the workflow** ([figure](figures/nest_ai_mcp_workflow.pdf), plan §0 *Workflow*): Codium's script-centred
+  design is what the workflow needs. With each tool result `nest-mcp` delivers templates, references to models and
+  use cases, an MCP prompt and a `ui://` component; the LLM agent writes `session.py`, and Codium validates it against
+  the installed NEST, runs it in isolation and replays it. NEST Desktop supplies the graph editor, parameter editor
+  and activity explorer the agent offers; NEST Server runs the same script on a remote machine.
+- Already there for the workflow (prototype `5d4d5e3`, 2026-12-10, code reading): two MCP prompts (`build_network`,
+  a guided network-building workflow, and `debug_simulation`) and resources for docs (`nest://docs/api`,
+  `nest://docs/models`, `nest://docs/references`), examples as starting points (`nest://examples/{name}`) and the
+  session's scripts, versions, runs and graphs.
+- Still to build: script templates as resources, the ingredients returned with each tool result (the prompts and
+  resources exist on their own; whether tool results point to them was not checked), and the mapping of the 43
+  script-centric tools to `create_network`, `simulate`, `get_activity` (proof of concept,
+  [open tasks](NEST_AI_open_tasks.md)).
 - Differences that need work: sessions (neither has them), authentication for Codium over HTTP, the safety models (docker
   versus RestrictedPython), and a runner that hands a Codium run to a NEST Server.
 
