@@ -1,6 +1,6 @@
 # What is missing: open tasks for the NEST AI proposal
 
-*State 2026-12-02 (commit `2e6ebfc`). Collects the gaps from the [plan](NEST_AI_proposal_plan.md) §7, the [guideline evaluation](NEST_AI_guideline_evaluation.md) and the [needs analysis](NEST_AI_needs_analysis.md) §5–6.*
+*State 2026-12-10 (plan v3.11, new workflow). Collects the gaps from the [plan](NEST_AI_proposal_plan.md) §7, the [guideline evaluation](NEST_AI_guideline_evaluation.md) and the [needs analysis](NEST_AI_needs_analysis.md) §5–6.*
 
 Priority: **P1** blocks writing or funding · **P2** needed before submission · **P3** improves the proposal.
 
@@ -11,10 +11,11 @@ Priority: **P1** blocks writing or funding · **P2** needed before submission ·
 - [Needs analysis](NEST_AI_needs_analysis.md) v3 with Survey 932288 (n = 16, recomputed from `survey/materials/results-survey932288_counts.csv`) and requirements A1–A9
 - [Questionnaires](NEST_AI_questionnaires.md) Q1–Q4
 - [Guideline evaluation](NEST_AI_guideline_evaluation.md)
-- 1 architecture figure in `figures/` (AI host, MCP clients, three MCP servers with `<name>-codium` engine boxes, backend choice D11 open), one AI app in `ai-apps/` (NESTML model builder) and 12 use cases in `usecases/<name>/` (each with README, data script, drawing script, figure): MCP client, Jupyter AI, HuMAM, DBS twin, robotics, structural plasticity, microcircuit, Arbor/TVB, cross-simulator benchmark, Brunel 2000 reproduction, spatial activity (+ GIF), Senk notation; most with real NEST 3.10 / Elephant 1.2.1 data, the others labelled illustrative
+- 1 architecture figure in `figures/` (AI host with LLM agent and MCP clients, three MCP servers with `<name>-codium` engine boxes, Prompts line on `nest-mcp`; D11 decided as option C, the `nest-codium` / NEST Server connection still open), one AI app in `ai-apps/` (NESTML model builder) and 12 use cases in `usecases/<name>/` (each with README, data script, drawing script, figure): MCP client, Jupyter AI, HuMAM, DBS twin, robotics, structural plasticity, microcircuit, Arbor/TVB, cross-simulator benchmark, Brunel 2000 reproduction, spatial activity (+ GIF), Senk notation; most with real NEST 3.10 / Elephant 1.2.1 data, the others labelled illustrative
 - Plan split under the 400-line limit: [NEST_AI_servers.md](NEST_AI_servers.md) holds the NEST Server, NESTML Server and model builder client subsections
 - Prototypes in `../../prototypes/`: `nest-mcp-server_v1`, `nest-mcp-app-wrapper_v1`, `nest-codium-workspace`, `nestml-codium-workspace`; role of `nest-codium` set in plan **D11** (backend of `nest-mcp`, decided 2026-12-02); role of `nestml-codium` set in **D12** (engine of `nestml-mcp`, decided 2026-12-09, plan v3.10; the compile step goes into `nestml-codium`); needs and environment analysis and plan re-evaluated against it (2026-12-02)
-- Concept slides: plan and exported PDF in `slides/` (tracked); page 6 carries the new workflow figure
+- Concept slides: plan and exported PDF in `slides/` (tracked); slides 1–8 and 18 follow the new workflow in deck and PDF, page 6 carries the current workflow figure (2026-12-10)
+- **New workflow** written into plan v3.11 (§0 *Workflow*), the [interface concept](NEST_AI_interface_concept.md) and the [servers doc](NEST_AI_servers.md) (2026-12-10): each MCP server sits on a local `<name>-codium` engine and delivers ingredients, not code (result, templates, model and use-case references, an MCP prompt, `ui://` component; docs are MCP resources); the LLM agent writes `session.py` and changes it only when the user asks; OpenAPI only for hosted backends
 - NEST Desktop app figures: single Simulate button, status bar with login, backends and session; E → I indegree 200 vs 800 documented in the README
 - Network diagrams in the Senk et al. 2022 notation defined as MCP tools (`render_network_diagram`, `describe_network`)
 
@@ -40,7 +41,7 @@ Priority: **P1** blocks writing or funding · **P2** needed before submission ·
 | ☐ | Decide on a `profile_simulation` tool (performance profiling wanted by 9 of 16) and re-weigh priorities: network building and parameter exploration before the NESTML builder; hosted gateway and provenance viewer have little stated demand | P2 | all applicants | needs analysis §2.5, §4 |
 | ☐ | Slides plan (`slides/…slides_plan.md`, tracked): numbers already n = 16, but check them against v3 (75 %, 56 %, 44 %; the plan says 69 % code generation, 54 % debugging, v3 says 9 and 7 of 16) and remove the note "still to be confirmed" | P3 | SSp | slides |
 | ☐ | Fill placeholders in Q1 (server, responsible person, data protection officer, deletion date) and run Q1 (target ≥ 60 responses) | P1 | SSp | questionnaires Q1 |
-| ☐ | **Proof of concept**: prototypes exist (`nest-mcp-server_v1`, `nest-codium-workspace`); still to do: pick the one for the pilot (D11), align tools with `create_network`, `simulate`, `get_activity`, connect to one AI host | P1 | developer | plan step 3, D11 |
+| ☐ | **Proof of concept**: prototypes exist (`nest-mcp-server_v1`, `nest-codium-workspace`); still to do: pick the one for the pilot (D11), align tools with `create_network`, `simulate`, `get_activity`, let each tool result deliver the ingredients (templates, references, MCP prompt, `ui://` component) instead of code so the agent writes `session.py`, connect to one AI host | P1 | developer | plan step 3, D11 |
 | ☐ | **Pilot test** (Q2): generic AI vs. AI + proof of concept on 5 tasks; derive X and Y for the success criteria | P1 | SSp + developer | questionnaires Q2, plan WP6 |
 | ☐ | Interviews on AI concerns (Q3, 4–6) | P2 | SSp | questionnaires Q3 |
 | ☐ | Infrastructure partner questionnaire (Q4) | P2 | lead | questionnaires Q4 |
@@ -56,7 +57,8 @@ Priority: **P1** blocks writing or funding · **P2** needed before submission ·
 | ☐ | **Prioritise scope** for Phase 1 and 3 years: core WP0–WP3, gateway as test service, WP6; HPC jobs and closed loop as proofs of concept; clinical twin as outlook | P1 | all applicants | plan §3 |
 | ☐ | Budget: person months per WP and site, travel, workshops (module 52.06), compute; re-estimate after prioritising | P1 | each site | plan §6, proposal §6 |
 | ☐ | Gantt chart and final milestones | P2 | lead | proposal §2.3 |
-| ☐ | **Tool catalogue**: one table of all MCP tools (≈ 20 names used in examples, many not in any WP) — part of the interface concept outline | P2 | SSp | plan step 4b, WP0 |
+| ☐ | **Tool catalogue**: one table of all MCP tools (≈ 20 names used in examples, many not in any WP) with the **templates, resources and MCP prompts** each tool returns (prompt names so far: `balanced_ei_network`, `stdp_synapse`, `explain_raster`) — part of the interface concept outline | P2 | SSp | plan step 4b, WP0 |
+| ☐ | Session-script open points: how the agent is bound to "change `session.py` only on request" (host instruction or MCP prompt plus replay check), where the file lives in hosts without file access (e.g. Claude Desktop), how closed-loop sessions are logged | P2 | SSp | interface concept, plan risks |
 | ☐ | Page budget (15 + 10 pages); choose 2 figures for the main text, rest to attachments | P2 | lead | evaluation |
 | ☐ | Frame use cases (engram, DBS, HuMAM) as demonstrations, not research questions | P2 | lead | proposal §2 |
 | ☐ | Move OAuth token exchange, JWT validation in the backend servers, the script replay validation, HPC and closed loop to proofs of concept or Phase 2; rebalance MS3–MS5 (MS3 is overloaded; gateway "open for courses" and full-scale HuMAM look like Phase 2) | P1 | all applicants | plan §3, evaluation 2026-11-10 |
