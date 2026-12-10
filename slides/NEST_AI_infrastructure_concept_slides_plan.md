@@ -8,14 +8,14 @@ Sources: `NEST_AI_proposal_plan.md` (§0 core idea, NEST Desktop components, int
 ## Mockup graphs (already uploaded as deck assets)
 | Figure (`*.png`) | Folder | Used on slide |
 |---|---|---|
-| nest_ai_mcp_workflow | `figures/nest_ai_mcp_workflow` | Architecture (PDF page 6; **a deck, if rebuilt, needs the new PNG**) |
+| nest_ai_mcp_workflow | `figures/nest_ai_mcp_workflow` | Architecture (PDF page 6 and deck slide 6, both updated 2026-12-10 with the prompts version) |
 | nest_ai_chat | `usecases/mcp-client-chat` | MCP Apps in a chat |
 | jupyter_ai_usecase | `usecases/jupyter_ai` | From chat to notebook |
 | nestml_model_builder | `ai-apps/nestml-model-builder` | NESTML model builder |
 | notation_usecase | `usecases/network-notation` | Network diagrams (Senk notation) |
 | humam, dbs_twin, robotics, sp, publication, spatial | `usecases/` | Use-case gallery |
 
-**Exported PDF (20 pages, current):** the outline below is the page order; page numbers in older notes are obsolete. Vector pages (Lato, 960 x 540 pt): 4 (MCP server: Tools, Resources incl. docs, Prompts, UI; added 2026-12-10), 9 (comparison, six rows, closes with option C of D11), 10 (NEST Codium: graph, parameters, activity of a real NEST 3.10.0 run, screenshots of 2026-12-02), 16 (sessions), 17 (secure access); all other pages are rasters. The architecture figure is on page 6 (patched with the new figure on 2026-12-02; **a deck, if rebuilt, needs the new PNG**). The removed screenshot pages are in git history (`dcdf698`). The cover (page 1) was patched on 2026-12-09: title "NEST and AI", footer "plan v3.10" (IBM Plex Sans re-typeset, text layer updated).
+**Exported PDF (20 pages, current):** the outline below is the page order; page numbers in older notes are obsolete. Vector pages (Lato, 960 x 540 pt): 4 (MCP server: Tools, Resources incl. docs, Prompts, UI; added 2026-12-10), 6 (architecture: workflow figure merged in as vector, six steps of the current workflow; rebuilt 2026-12-10), 9 (comparison, six rows, closes with option C of D11), 10 (NEST Codium: graph, parameters, activity of a real NEST 3.10.0 run, screenshots of 2026-12-02), 16 (sessions), 17 (secure access); all other pages are rasters. The architecture figure is on page 6 (rebuilt on 2026-12-10 with the current figure: codium engines, Prompts line; the deck slide got the same figure as a 2x PNG asset). The removed screenshot pages are in git history (`dcdf698`). The cover (page 1) was patched on 2026-12-09: title "NEST and AI", footer "plan v3.10" (IBM Plex Sans re-typeset, text layer updated).
 
 Every figure gets a caption that says what is real and what is not. Example: "Mockup; data from a real NEST 3.10.0 / Elephant 1.2.1 simulation" or "illustrative", following the labels in the plan, as CLAUDE.md requires.
 
@@ -30,7 +30,7 @@ The PDF has bookmarks for the six sections. The old 15-slide outline is replaced
 
 **2 Concept**
 5. **Three tools, one interface:** NEST, NESTML, Elephant, each with a service and an MCP server.
-6. **Architecture:** the MCP workflow figure (nest-codium as backend of `nest-mcp`, D11) and the 6 steps of one session.
+6. **Architecture:** the MCP workflow figure (codium engine under each MCP server, nest-codium as backend of `nest-mcp`, D11) and the 6 steps of one session: the server returns result, templates, references, a prompt and a ui:// component; the agent writes `session.py`.
 7. **Top-level rule for the AI:** the hard-coded script is the source of truth; how the user reads and validates it.
 8. **NEST Desktop, three roles:** MCP server, provider of UI components (MCP Apps), MCP client.
 
