@@ -16,12 +16,13 @@ WORKFLOW (plan v3.11 §0 *Workflow*, figure `figures/nest_ai_mcp_workflow.svg`):
 
 ## Files
 - `NEST_AI_proposal_plan.md` - main plan (architecture, §0 Workflow, WP0–WP8, milestones, risks); keep it consistent when adding ideas; the other `NEST_AI_*.md` docs and the deck were updated to the workflow on 2026-12-10
-- `NEST_AI_interface_concept.md` - §0 details split from the plan: NEST Desktop UI components for MCP clients (MCP Apps), standard AI/MCP interface concept (WP0), session script
+- `NEST_AI_interface_concept.md` - §0 details split from the plan: NEST Desktop UI components for MCP clients (MCP Apps), standard AI/MCP interface concept (WP0), session script, network diagrams (Senk notation)
+- `NEST_AI_decisions.md` - full text of the long decisions D1, D3, D8, D11, D12 (plan §1 keeps one line each) · `NEST_AI_plan_changelog.md` - version history of the plan (add new entries there, not in the plan header)
 - `NEST_AI_nest_codium_remote_evaluation.md` - evaluation of nest-codium on a remote machine (D11; loopback test only, options A/B/C)
 - `NEST_AI_desktop_server_vs_codium.md` - difference between NEST Desktop + NEST Server and NEST Codium (same content as deck page 9)
 - `NEST_AI_servers.md` - §0 details split from the plan: `nest-codium` as backend of `nest-mcp` (NEST Server = remote runs), `nestml-codium` as engine of `nestml-mcp` (D12), NESTML Server, MCP client for the NESTML model builder
 - `NEST_AI_environment_analysis.md` - environment analysis (proposal §1.2); facts marked **[verify]** are unchecked
-- `NEST_AI_needs_analysis.md` (§1.1, requirements A1–A8) · `NEST_AI_questionnaires.md` (Q1–Q4) · `NEST_AI_guideline_evaluation.md` · `NEST_AI_open_tasks.md` (prioritised checklist; update when tasks are done)
+- `NEST_AI_needs_analysis.md` (§1.1, requirements A1–A9) · `NEST_AI_questionnaires.md` (Q1–Q4) · `NEST_AI_guideline_evaluation.md` · `NEST_AI_open_tasks.md` (prioritised checklist; update when tasks are done)
 - `usecases/<name>/` - one folder per use case: `README.md` (description, data, provenance, reproduction), data scripts (`*.py` → `.npz`), drawing scripts (`make_*.py` → `.svg`), figure; index in `usecases/README.md`; summary table in the plan (§0 Use cases)
 - `figures/` - architecture figure; `ai-apps/<name>/` - AI apps, MCP clients (`nestml-model-builder/`, `nest-desktop-app/`); same layout as use cases; `latex_template/` - LaTeX proposal template
 - `slides/` - `NEST_AI_infrastructure_concept_slides_plan.md` (deck outline) and the exported deck PDF (the deck artifact https://claude.ai/artifact/PP91aRUc5frca29b9XThW7 was rebuilt on 2026-12-09 and has 20 slides since slide 4 (MCP server) was added; pages 10 and 15 are page images there)

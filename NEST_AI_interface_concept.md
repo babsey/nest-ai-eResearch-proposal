@@ -130,3 +130,18 @@ How it works:
 Why this matters: LLM output is not deterministic and hard to audit; the script is deterministic once written and reviewable by any researcher. The agent writes from checked templates and use cases instead of from memory, which keeps the code close to documented practice, and replay shows whether the code does what the live session did. This builds trust (risk "mistrust of AI in research") and supports "no free code execution": the AI calls validated tools, and only allow-listed code is replayed.
 
 Open points: how the agent is bound to the rule "change only on request" (instruction in the host, e.g. `CLAUDE.md`/`AGENTS.md` or an MCP prompt, plus the replay check); where the file lives in hosts without file access (e.g. Claude Desktop); how to log closed-loop sessions (sensor input is recorded as data file, then replayed); handling of interactive actions in NEST Desktop (the code engine already generates the PyNEST script); size of recorded data in the crate (references and hashes instead of raw arrays).
+
+---
+
+## Network diagrams in the standard notation as an MCP function
+
+The `network-graph` component (NEST Desktop and MCP Apps) and the AI-generated network descriptions follow the notation of Senk et al. (2022), *Connectivity concepts in neuronal network modeling*, PLoS Comput Biol 18(9): e1010086 (nodes by type and population/unit, edges solid = deterministic and dashed = probabilistic, connectivity rule and parameter-type labels; details and figure in [usecases/network-notation](usecases/network-notation/README.md)). WP3 renders the network graph in this notation, and WP0 uses the same concepts (rule, constraints, parameter types) in the JSON schema for network descriptions, so the AI, the graph and the exported script describe connectivity identically.
+
+The diagram is not drawn by each client but produced by the MCP layer, so every AI host shows the same, correct notation:
+
+| Tool | Input | Output |
+|---|---|---|
+| `nest-mcp.render_network_diagram` | `session_id` (current network) **or** a network description in the WP0 JSON schema: populations (type E/I/generic, size, unit or population), devices (stimulating/recording), projections (rule δ/Ω/p/K_in/K_out/N_syn, autapses, multapses, weight and delay as constant, distribution or function of distance/time); options: layout, colour scheme, language of labels | SVG in Senk notation (for chats, papers, reports), the `ui://nest/network-graph` component (interactive, MCP Apps), and a text/LaTeX table of the same connectivity |
+| `nest-mcp.describe_network` | `session_id` | the network description in the WP0 JSON schema (the input of the tool above), so the AI can read, check and edit connectivity as data |
+
+Benefits: the AI never invents its own diagram style; the diagram is generated from the same data that builds the simulation (no mismatch between figure and model); it can be embedded in provenance and reproduction reports and in publications; non-NEST adapters (Brian, NEURON, Arbor, TVB) can reuse the renderer through the shared schema. Reference implementation: [make_notation_usecase.py](usecases/network-notation/make_notation_usecase.py) already contains the node, edge and label drawing functions and can be turned into the renderer.
