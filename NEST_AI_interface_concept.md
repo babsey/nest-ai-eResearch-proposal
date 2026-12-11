@@ -4,9 +4,9 @@
 
 ---
 
-## NEST Desktop components for MCP clients
+## NEST Codium components for MCP clients
 
-NEST Desktop packages its main views as **standalone UI components**. MCP servers return them together with their tool results, so an MCP client shows an interactive network graph or raster plot right in the chat, not just text or JSON.
+NEST Codium has its main views as **standalone UI components**. MCP servers return them together with their tool results, so an MCP client shows an interactive network graph or raster plot right in the chat, not just text or JSON.
 
 **Standard used: MCP Apps** (official MCP extension `io.modelcontextprotocol/ui`, SEP-1865, released Nov 2025; built on MCP-UI and the OpenAI Apps SDK):
 - UI templates are declared as MCP resources with the `ui://` scheme, as HTML (`text/html;profile=mcp-app`).
@@ -25,13 +25,13 @@ NEST Desktop packages its main views as **standalone UI components**. MCP server
 | `code-editor` | `nest-mcp.export_script` | CodeMirror-style editor for the session's PyNEST script with Run and Revert; only allow-listed PyNEST calls run, checked by `nest-mcp` (component name proposed) |
 | `analysis-view` | `elephant-mcp.*` | Plots of analysis results (CV, correlations, spectra) |
 | `nestml-editor` | `nestml-mcp.validate_model`, `compile_model` | NESTML code with errors marked at the right line; edit and recompile |
-| `open-in-nest-desktop` | all | Link that opens the same session in the full NEST Desktop app |
+| `open-in-nest-codium` | all | Link that opens the same script in the NEST Codium workbench (name proposed) |
 
 Why this matters:
-- **Reuse:** the components come from the existing NEST Desktop code (Vue/TypeScript); they are factored out, not rebuilt.
-- **Any client, same look:** researchers see the same validated visualisations whether they work in NEST Desktop, Claude Desktop, VS Code, another chat assistant or (if supported) Jupyter.
+- **Origin:** NEST Desktop was the inspiration for elements such as the network graph and the parameter editor; the components are NEST Codium's own and work on the script.
+- **Any client, same look:** researchers see the same validated visualisations whether they work in the NEST Codium workbench, Claude Desktop, VS Code, another chat assistant or (if supported) Jupyter.
 - **Human control in every client:** AI results are shown visually and can be checked and changed by the user, not just read as text.
-- **Same session:** components read and write the session state (§0, sessions), so a change in a chat component also shows up in the full NEST Desktop and vice versa.
+- **Same script:** components read and patch the session's script, so a change in a chat component also shows up in the workbench and vice versa.
 - **Also usable without MCP:** the components are published as a separate package (npm, web components) that other web tools, e.g. EBRAINS services, can embed.
 
 The **infrastructure** part is a hosted, authenticated set of MCP servers (an MCP gateway) on EBRAINS/JSC. Users get it without installing anything, and the same servers can also run locally.

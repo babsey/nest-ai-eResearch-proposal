@@ -22,16 +22,21 @@ engine has no MCP dependency; the server decides what is a tool, a resource or a
   values. The script is the only source of truth.
 - Runs a script only as approved, isolated by docker by default. Each run keeps the script, a record (hash, NEST
   version, limits, isolation, approval, status), the log and the data.
-- Draws the network from the script text or from what a run built.
+- Draws the network from the script text or from what a run built. Graph and parameter edits patch the script
+  (graph editing reaches plain top-level statements only).
 - Has four UI components (code editor, network graph, parameter editor, activity explorer) in a local web app on
   loopback with an access token; the editor also runs inside an MCP host as an MCP App.
 - Is exposed to AI hosts by [nest-mcp-server](#nest-mcp-server).
 
-**NEST Desktop elements:** elements of NEST Desktop are moved into `nest-codium`. So far: the network graph view in
-the notation NEST Desktop uses (an own renderer), the import of NEST Desktop projects and the NEST Desktop logo.
+**NEST Desktop as inspiration:** NEST Desktop inspired elements of NEST Codium such as the network graph and the
+parameter editor; they are built on the script, not taken over as code. NEST Codium also draws the graph in the
+notation NEST Desktop uses and uses its logo.
+
+**Import and export of NEST Desktop data:** import is built (a project becomes a plain PyNEST script; MCP
+`save_script` and the workbench's import). Export of a script as a NEST Desktop project is not built.
 
 **Still needed for the proposal:** sessions, HTTP transport behind the gateway with authentication, a runner that
-sends a run to a NEST Server. The graph is read-only so far.
+sends a run to a NEST Server, and export to NEST Desktop projects.
 
 See [D11](NEST_AI_decisions.md#d11), [servers](NEST_AI_servers.md#nest-codium-as-backend-of-the-nest-mcp-server) and
 the [remote evaluation](NEST_AI_nest_codium_remote_evaluation.md).

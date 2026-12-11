@@ -32,6 +32,7 @@ WORKFLOW (plan v3.11 §0 *Workflow*, figure `figures/nest_ai_mcp_workflow.svg`):
 
 ## Conventions
 - Proposal in English, DFG form 53.35 (09/26: §4.1 adds ethics-vote yes/no); Phase 1; write "objectives", never "research questions"
+- NEST Desktop and NEST Codium have different data concepts (project vs. script); NEST Desktop was the inspiration for elements of NEST Codium (network graph, parameter editor), not their code (user, 2026-12-11)
 - Names: "NESTML model builder" (not neuron builder); AI hosts = Claude Code, Claude Desktop, Codex, Jupyter AI, VS Code, others; NEST Desktop assistant panel and model builder appear only as graphics in figures
 - "NEST workspace" = the session's `nest-codium` instance (folder names `nest-codium-workspace` stay); never label a session with the letter "S" (write "the session", `<session>`); session folder mirrors `~/.local/share`: `nestml/{docs,library,models}`, `nest/{docs,scripts,runs,modules}`; NESTML builds in `/tmp`, only the module goes to `nest/modules`
 - Terminology: "use case" (`usecases/`, `*_usecase.*`, `make_*_usecase.py`), never "example"; apps/UI mockups live in `ai-apps/`. "NEST example", "FAQ examples" mean other things, keep them

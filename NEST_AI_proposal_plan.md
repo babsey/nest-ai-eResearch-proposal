@@ -1,6 +1,6 @@
 # Plan: DFG e-Research-Technologien proposal "NEST AI infrastructure"
 
-*Draft plan v3.12, 2026-12-11 (OpenAPI only for the hosted backends).*
+*Draft plan v3.13, 2026-12-11 (core idea built around NEST Codium).*
 
 *History: [NEST_AI_plan_changelog.md](NEST_AI_plan_changelog.md). Restructured 2026-12-11.*
 
@@ -12,12 +12,38 @@
 
 ## 0 Core idea and architecture
 
-**NEST AI infrastructure** turns the NEST ecosystem (NEST, NESTML, Elephant, NEST Desktop) into an *AI-accessible research infrastructure*. Each tool gets a **Model Context Protocol (MCP) server** on a local `<name>-codium` engine (`nest-codium`, `nestml-codium`; `elephant-codium` planned; D11, D12); hosted backends (NEST Server for remote runs, Elephant) keep documented **OpenAPI** interfaces behind the MCP servers. The servers deliver **ingredients, not code**; the LLM agent in the AI host writes the script (see *Workflow*). Researchers can then build, simulate, inspect and analyse spiking network models with the help of any MCP-capable AI host (Claude Code, Claude Desktop, Codex, JupyterLab/Jupyter AI, VS Code and others), using open models hosted in Germany or commercial ones.
+**NEST AI infrastructure** turns the NEST ecosystem into an *AI-accessible research infrastructure* built around
+**NEST Codium**: a workbench in which the **PyNEST script is the single source of truth**. AI hosts (Claude Code,
+Claude Desktop, Codex, JupyterLab/Jupyter AI, VS Code and others) reach it through MCP servers and help to write,
+check, run, inspect and analyse spiking network models, using open models hosted in Germany or commercial ones.
 
-NEST Desktop has three roles:
-- **MCP server (through `nest-mcp`):** it exposes its interactive **network graph visualisation**, **parameter editor** and **activity explorer** as tools and resources. An AI host can build or modify a network in the graph, set parameters and open or explain activity plots, while the user watches and controls each step in the GUI.
-- **Component provider for MCP clients:** NEST Desktop provides its views as **embeddable UI components** that any MCP client can show inline in the conversation (see below). The user doesn't have to switch to the full NEST Desktop app.
-- **MCP client:** a built-in assistant panel that connects to the NEST, NESTML and Elephant MCP servers (and to external ones). In the **fail-safe student environment** for courses this panel is switched off: no chat interface, no free prompts; students use fixed controls and only `nest-mcp` (see *AI apps*).
+- **NEST Codium** (`nest-codium` with `nest-mcp`, D11): facts of the installed NEST release, a versioned script
+  workspace with validation, approved and isolated runs with a record each, and views derived from the script (code
+  editor, network graph, parameter editor, activity explorer). An edit in the graph or the parameters changes the
+  script itself.
+- **NESTML Codium** (`nestml-codium` with `nestml-mcp`, D12): the same pattern for neuron and synapse models, with
+  the `.nestml` file as the source of truth.
+- **Analysis:** `elephant-mcp` (`elephant-codium` planned).
+- **Remote and hosted backends:** NEST Server (remote runs) and Elephant Server keep documented **OpenAPI**
+  interfaces behind the MCP servers.
+
+The servers deliver **ingredients, not code**; the LLM agent in the AI host writes the script (see *Workflow*).
+
+### NEST Codium and NEST Desktop: two data concepts
+
+| | NEST Desktop | NEST Codium |
+|---|---|---|
+| Source of truth | The project: the network of nodes and connections built in the GUI | The PyNEST script |
+| Script | Generated from the project | Written by the agent or the user |
+| Graph and parameters | Edit the project | Derived from the script; an edit patches the script |
+| History | Projects in the browser app | Script versions and run records |
+
+The two are therefore **not** two front ends of one session. NEST AI builds on NEST Codium. NEST Desktop stays a
+separate application with its own data concept; the link is the **import and export of NEST Desktop data**: a
+project is imported as a script (built in the prototype), and a script's network is exported as a project (to be
+built; parts of a script that a project cannot express are reported, not dropped silently). NEST Desktop was the inspiration for elements of NEST Codium such as the network graph and the
+parameter editor
+([prototypes](NEST_AI_prototypes.md#nest-codium)).
 
 ### Workflow
 
@@ -27,14 +53,17 @@ One session in six steps ([figure](figures/nest_ai_mcp_workflow.pdf)):
 2. The LLM agent chooses a tool.
 3. The host's MCP client for that server calls it (e.g. `create_network`, `simulate`, `get_activity`).
 4. The server returns the result and the **ingredients** for the script: templates, model and use-case references, an **MCP prompt** for writing that step and, where useful, a `ui://` component. Documentation is an MCP resource the agent reads when needed.
-5. The agent writes the step into `session.py` in the host session and asks the user to open the graph editor; it changes the file only when the user asks.
+5. The agent writes the step into `session.py` in the host session and asks the user to open the editor (code, network graph, parameters); it changes the file only when the user asks.
 6. The agent answers or calls the next tool.
 
 The server checks and runs the script on its engine; the script is the source of truth and replays without the AI (see *session script* below).
 
-### NEST Desktop components for MCP clients
+### NEST Codium components for MCP clients
 
-NEST Desktop packages its views (network graph, parameter editor, activity explorer, activity stats, code editor) as **standalone UI components** using **MCP Apps** (`ui://` resources in a sandboxed iframe, plain-text fallback). MCP servers return them with their tool results, so an MCP client shows them inline in the chat. Elements of NEST Desktop are moved into `nest-codium` ([prototypes](NEST_AI_prototypes.md#nest-codium)). Details: [NEST_AI_interface_concept.md](NEST_AI_interface_concept.md#nest-desktop-components-for-mcp-clients).
+The views of NEST Codium are **web components** (code editor, network graph, parameter editor, activity explorer).
+MCP servers offer them as **MCP Apps** (`ui://` resources in a sandboxed iframe, plain-text fallback), so an MCP
+client shows them inline in the chat; today the editor does this. Details:
+[interface concept](NEST_AI_interface_concept.md#nest-codium-components-for-mcp-clients).
 
 ### Network diagrams in the standard notation
 
@@ -57,10 +86,10 @@ Details are in [NEST_AI_servers.md](NEST_AI_servers.md):
 
 | Call wording | NEST AI |
 |---|---|
-| "Technologien … für die Bearbeitung und Auswertung … wissenschaftlich relevanter Informationen" | MCP tools for simulation (NEST), interactive network graph visualization with parameter editor and activity explorer (NEST Desktop), model generation (NESTML), analysis (Elephant) |
+| "Technologien … für die Bearbeitung und Auswertung … wissenschaftlich relevanter Informationen" | MCP tools for simulation (NEST Codium: scripts, runs, network graph, parameter editor, activity explorer), model generation (NESTML), analysis (Elephant) |
 | "Zugangs- und Authentifizierungsverfahren", "Workflows und Rahmenwerke" | Standard machine interfaces (OpenAPI + MCP) with EBRAINS/Helmholtz AAI |
 | Generic, reusable, cross-institutional ("modular, generic structures") | MCP servers work with *any* MCP host |
-| Platform / service for central access (FAQ examples) | Hosted MCP gateway with AAI as a single entry point to all four tools |
+| Platform / service for central access (FAQ examples) | Hosted MCP gateway with AAI as a single entry point to all MCP servers |
 | Standardisation (FAQ examples) | NEST AI interface specification (WP0) |
 | Training measures | AI-assisted tutorials, courses, workshops |
 
@@ -216,6 +245,7 @@ Apps built on the MCP servers (the NESTML model builder client and a NEST Deskto
 - **Closed-loop tool `run_closed_loop` in `nest-mcp`** (step-wise coupling to robots and other simulators; adapters for the Neurorobotics Platform and ROS 2 as proofs of concept), **HPC job tools in `nest-mcp`** (`submit_hpc_job`, `get_job_status`, `get_job_results`) for large and full-scale models such as HuMAM, with user confirmation before submission
 - **Session script writer in all MCP servers** (hard-coded Python/NESTML written to a file during the session, checkpoint replay and comparison)
 - Tools for hosted backends generated from or aligned with their OpenAPI specs
+- **Import and export of NEST Desktop data** in `nest-mcp` and the NEST Codium workbench: project → script (in the prototype), script → project (new)
 - Safe execution limits (validated calls instead of free scripts, time and size limits, quotas)
 
 #### WP3: NEST Desktop as MCP server and client
@@ -339,6 +369,6 @@ Plus travel, workshops (module 52.06), and possibly LLM inference compute (justi
 - ~~Current NEST Server endpoints, `/exec` restriction options and session handling~~ → checked 2026-11-08 (see [NEST_AI_servers.md](NEST_AI_servers.md)). Still open: is nest-server 3.0 final planned before submission, and does it get session support or is that new work for NEST AI?
 - NESTML compile step: does an installed module survive `ResetKernel` in NEST ≥ 3.10? Typical compile time per model on the target hardware? Status of the NEST plugin system for runtime model loading?
 - Move the `nest-codium` and `nestml-codium` prototypes and the NESTML Server prototype (source of the compile code) ([locations](NEST_AI_prototypes.md)) from `babsey/` to the `nest/` GitHub organisation before submission (shows they belong to the community)?
-- How easily NEST Desktop views (network graph, parameter editor, activity explorer) can be factored out as standalone components; current list of MCP clients supporting MCP Apps
+- Current list of MCP clients supporting MCP Apps
 - Whether NEST Desktop's current state store can be driven from outside (basis for the NEST Desktop tools in `nest-mcp`)
 - Final proposal title and acronym (working title: "NEST AI infrastructure")
