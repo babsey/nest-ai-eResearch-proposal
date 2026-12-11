@@ -5,10 +5,11 @@ This repository holds the working material for a proposal to the DFG call *e-Res
 
 ## What the proposal is about
 
-**NEST AI infrastructure** makes the NEST ecosystem usable by AI assistants. Each tool gets a documented
-**OpenAPI** service and a **Model Context Protocol (MCP) server** on top of it, so that any MCP-capable AI host
-(Claude Code, Claude Desktop, Codex, Jupyter AI, VS Code and others) can build, simulate and analyse spiking
-network models, with open models hosted in Germany or with commercial ones.
+**NEST AI infrastructure** makes the NEST ecosystem usable by AI assistants. Each tool gets a
+**Model Context Protocol (MCP) server** on a local `<name>-codium` engine (hosted backends keep documented
+**OpenAPI** interfaces), so that any MCP-capable AI host (Claude Code, Claude Desktop, Codex, Jupyter AI, VS Code
+and others) can build, simulate and analyse spiking network models, with open models hosted in Germany or with
+commercial ones.
 
 | Component | Role | MCP part |
 |---|---|---|
