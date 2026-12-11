@@ -12,7 +12,8 @@
 
 ## 0 Core idea and architecture
 
-**NEST AI infrastructure** turns the NEST ecosystem into an *AI-accessible research infrastructure* built around
+**NEST AI infrastructure** turns the NEST ecosystem (NEST, NESTML) and Elephant into an *AI-accessible research
+infrastructure* built around
 **NEST Codium**: a workbench in which the **PyNEST script is the single source of truth**. AI hosts (Claude Code,
 Claude Desktop, Codex, JupyterLab/Jupyter AI, VS Code and others) reach it through MCP servers and help to write,
 check, run, inspect and analyse spiking network models, using open models hosted in Germany or commercial ones.
