@@ -4,7 +4,7 @@
 
 ### nest-codium as backend of the NEST MCP server
 
-`nest-mcp` does **not** run NEST itself. It is a thin MCP layer that translates AI tool calls into calls of the **`nest-codium` engine** (`prototypes/nest-codium-workspace`: PyNEST worker, docs, script workspace and validation, runs, web components), which runs the simulation.
+`nest-mcp` does **not** run NEST itself. It is a thin MCP layer that translates AI tool calls into calls of the **`nest-codium` engine** ([prototype](NEST_AI_prototypes.md#nest-codium): PyNEST worker, docs, script workspace and validation, runs, web components), which runs the simulation.
 
 A **NEST workspace** is the session's `nest-codium` instance with its own scripts, versions and runs.
 
@@ -53,7 +53,7 @@ Draft tool set (simulation tools go through `/api/<call>`, so `/exec` can stay d
 | `list_functions` | `GET /api` | Which PyNEST calls this server allows |
 | `list_models` | `/api/Models` | Neuron, synapse and device models available |
 | `get_defaults` | `POST /api/GetDefaults` `{"model": …}` | Parameters and units of a model |
-| `create_network` | `/api/ResetKernel` → `/api/Create` → `/api/Connect` (recorders attached with `/api/Create` + `/api/Connect`) | Build the network from one specification (populations, connections, inputs, recorders); a draft is implemented by the proof-of-concept server `prototypes/nest-mcp-server_v1` with the finer tools `create_population`, `connect`, `record_spikes` |
+| `create_network` | `/api/ResetKernel` → `/api/Create` → `/api/Connect` (recorders attached with `/api/Create` + `/api/Connect`) | Build the network from one specification (populations, connections, inputs, recorders) |
 | `simulate` | `/api/Simulate` → `/api/GetStatus` | **Start the simulation** for a duration; returns biological time, spike counts and mean rates per population |
 | `get_activity` | `/api/GetStatus` on recorders (`events`) | Spike times, membrane potentials (JSON or a reference); proof of concept: `get_spikes` |
 | `get_kernel_status` | `/api/GetKernelStatus` | Resolution, time, threads |
@@ -105,7 +105,7 @@ Why this design (2026-12-02: `nest-codium` is the backend; NEST Server runs simu
 
 ### nestml-codium as engine of the NESTML MCP server
 
-`nestml-mcp` is a thin MCP layer over the **`nestml-codium` engine** (`prototypes/nestml-codium-workspace`, packages `nestml-codium` and `nestml-mcp-server`, 115 commits, last 2026-12-04), the same pattern as `nest-mcp` on `nest-codium` (plan **D12**, decided by the user 2026-12-09). The engine never imports `mcp` (a boundary test enforces it); `nestml-mcp-server` is stdio glue over the same `WorkbenchCore` as the browser editor.
+`nestml-mcp` is a thin MCP layer over the **`nestml-codium` engine** ([prototype](NEST_AI_prototypes.md#nestml-codium), packages `nestml-codium` and `nestml-mcp-server`, 115 commits, last 2026-12-04), the same pattern as `nest-mcp` on `nest-codium` (plan **D12**, decided by the user 2026-12-09). The engine never imports `mcp` (a boundary test enforces it); `nestml-mcp-server` is stdio glue over the same `WorkbenchCore` as the browser editor.
 
 In the workflow `nestml-mcp` works like `nest-mcp`: with each result (validation errors, generation check, library model) it delivers ingredients, not code: library models as **templates**, **references** to models and docs, an **MCP prompt** for the step (e.g. adding spike-frequency adaptation) and the editor as a `ui://` component. The LLM agent writes the `.nestml` file in the session; nothing is compiled without the user's confirmation.
 
@@ -131,7 +131,7 @@ In the workflow `nestml-mcp` works like `nest-mcp`: with each result (validation
 
 The **NESTML Server** turns a NESTML model into C++ code, builds it into a NEST extension module (shared library) and makes it available to **the NEST that runs the simulation of the same session**: the session's `nest-codium` NEST (local) or its NEST Server (remote run, plan D11 option C). The compiled model stays there for the whole session, so the user or the AI can simulate it as often as needed without recompiling.
 
-**Prototype (checked 2026-11-08, [github.com/babsey/nestml-server](https://github.com/babsey/nestml-server), v1.0, authors Eppler and Spreizer):** Flask service, default port `52426` (`NESTML_SERVER_HOST`, `NESTML_SERVER_PORT`), module directory `NESTML_MODULES_PATH`.
+**Prototype (checked 2026-11-08, [repository](NEST_AI_prototypes.md#nestml-codium), v1.0, authors Eppler and Spreizer):** Flask service, default port `52426` (`NESTML_SERVER_HOST`, `NESTML_SERVER_PORT`), module directory `NESTML_MODULES_PATH`.
 
 | Route | Method | Function |
 |---|---|---|

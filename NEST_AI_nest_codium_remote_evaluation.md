@@ -1,7 +1,7 @@
 # Evaluation: nest-codium on a remote machine
 
 *2026-12-02. Part of plan [D11](NEST_AI_proposal_plan.md#1-strategic-decisions-to-make-first-blocking).
-Prototype: `../../prototypes/nest-codium-workspace` (MCP SDK 2.3.0, Python 3.14). Method: code and docs
+Prototype: [`nest-codium`](NEST_AI_prototypes.md#nest-codium) (MCP SDK 2.3.0, Python 3.14). Method: code and docs
 reading plus one local test. **No real remote machine was used**: the HTTP test ran on loopback
 (`127.0.0.1`) as a stand-in, so network, firewall, latency and multi-host behaviour are untested.
 Updated 2026-12-10 for the new workflow (section below); the test results are unchanged.*

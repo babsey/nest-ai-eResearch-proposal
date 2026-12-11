@@ -34,7 +34,7 @@ The server checks and runs the script on its engine; the script is the source of
 
 ### NEST Desktop components for MCP clients
 
-NEST Desktop packages its views (network graph, parameter editor, activity explorer, activity stats, code editor) as **standalone UI components** using **MCP Apps** (`ui://` resources in a sandboxed iframe, plain-text fallback). MCP servers return them with their tool results, so an MCP client shows them inline in the chat. Details: [NEST_AI_interface_concept.md](NEST_AI_interface_concept.md#nest-desktop-components-for-mcp-clients).
+NEST Desktop packages its views (network graph, parameter editor, activity explorer, activity stats, code editor) as **standalone UI components** using **MCP Apps** (`ui://` resources in a sandboxed iframe, plain-text fallback). MCP servers return them with their tool results, so an MCP client shows them inline in the chat. Elements of NEST Desktop are moved into `nest-codium` ([prototypes](NEST_AI_prototypes.md#nest-codium)). Details: [NEST_AI_interface_concept.md](NEST_AI_interface_concept.md#nest-desktop-components-for-mcp-clients).
 
 ### Network diagrams in the standard notation
 
@@ -338,7 +338,7 @@ Plus travel, workshops (module 52.06), and possibly LLM inference compute (justi
 - Whether user studies need an ethics vote at Trier, Freiburg and FZJ
 - ~~Current NEST Server endpoints, `/exec` restriction options and session handling~~ → checked 2026-11-08 (see [NEST_AI_servers.md](NEST_AI_servers.md)). Still open: is nest-server 3.0 final planned before submission, and does it get session support or is that new work for NEST AI?
 - NESTML compile step: does an installed module survive `ResetKernel` in NEST ≥ 3.10? Typical compile time per model on the target hardware? Status of the NEST plugin system for runtime model loading?
-- Move the `nest-codium` and `nestml-codium` prototypes and the NESTML Server prototype (source of the compile code) from `babsey/` to the `nest/` GitHub organisation before submission (shows they belong to the community)?
+- Move the `nest-codium` and `nestml-codium` prototypes and the NESTML Server prototype (source of the compile code) ([locations](NEST_AI_prototypes.md)) from `babsey/` to the `nest/` GitHub organisation before submission (shows they belong to the community)?
 - How easily NEST Desktop views (network graph, parameter editor, activity explorer) can be factored out as standalone components; current list of MCP clients supporting MCP Apps
 - Whether NEST Desktop's current state store can be driven from outside (basis for the NEST Desktop tools in `nest-mcp`)
 - Final proposal title and acronym (working title: "NEST AI infrastructure")

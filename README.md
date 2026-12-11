@@ -38,7 +38,7 @@ Architecture figure: [figures/nest_ai_mcp_workflow.svg](figures/nest_ai_mcp_work
 | `survey/`, `interviews/` | Community survey (aggregates tracked, raw answers are not) and interviews |
 | `slides/` | Concept deck (outline and exported PDF) |
 | `latex_template/` | LaTeX proposal template |
-| `../../prototypes/` | Prototypes (separate repos): `nest-codium-workspace`, `nest-mcp-server_v1`, … |
+| [NEST_AI_prototypes.md](NEST_AI_prototypes.md) | Where the prototypes are (separate repos), with version and role |
 
 ## Reproducing figures
 

@@ -54,7 +54,7 @@ Full text of the long entries in [NEST_AI_proposal_plan.md §1](NEST_AI_proposal
 
 ## D11
 
-**Decision to make:** **Role of the `nest-codium` prototype** (`prototypes/nest-codium-workspace`, checked 2026-12-02)
+**Decision to make:** **Role of the `nest-codium` prototype** ([prototype](NEST_AI_prototypes.md#nest-codium), checked 2026-12-02)
 
 **Recommendation / decision**
 
@@ -76,7 +76,7 @@ Full text of the long entries in [NEST_AI_proposal_plan.md §1](NEST_AI_proposal
 
 ## D12
 
-**Decision to make:** **Role of the `nestml-codium` prototype** (`prototypes/nestml-codium-workspace`: engine, CodeMirror editor, `nestml-mcp-server`) **[decided by the user 2026-12-09]**
+**Decision to make:** **Role of the `nestml-codium` prototype** ([prototype](NEST_AI_prototypes.md#nestml-codium): engine, CodeMirror editor, `nestml-mcp-server`) **[decided by the user 2026-12-09]**
 
 **Recommendation / decision**
 

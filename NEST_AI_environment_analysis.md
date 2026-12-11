@@ -27,7 +27,7 @@ NEST AI infrastructure closes this gap by **reusing** existing components wherev
 | Component | What it is | Interface today | Gap for AI use | Licence |
 |---|---|---|---|---|
 | **NEST** | Simulator for large spiking networks; highly scalable | Python API (PyNEST); **NEST Server** REST API, now a separate package `nest-server` 3.0.0rc1 (Flask; routes `/`, `/api`, `/api/<call>`, `/exec`; token header `NESTServerAuth`; `/exec` off by default, RestrictedPython) used by NEST Desktop; the applicants' prototype `nest-codium` uses neither: a local PyNEST worker process, static validation and docker-isolated runs (no REST, no OAuth) | No OpenAPI description (checked in source, 2026-11-08); no sessions (one shared kernel per instance); no MCP | GPL-2.0+ |
-| **NESTML** | DSL plus code generator for neuron and synapse models (Linssen et al. 2025) | Python toolchain (`generate_nest_target`: NESTML → C++ → NEST module); **NESTML Server prototype** ([babsey/nestml-server](https://github.com/babsey/nestml-server), Flask, port 52426, routes `/generateModels`, `/getSpecs`, `/models`, `/modules`); **`nestml-codium` prototype** (applicants' own: versioned workspace, pynestml validator, generation check with the Python target, official model library and docs, language spec, characterisation without NEST, CodeMirror editor, `nestml-mcp-server`; no NEST build yet) | Installs modules into its own NEST process, not into NEST Server; no sessions (one global module directory); no OpenAPI, no auth; errors not structured for programmatic use; after D12 its compile code moves into `nestml-codium` | GPL-2.0 |
+| **NESTML** | DSL plus code generator for neuron and synapse models (Linssen et al. 2025) | Python toolchain (`generate_nest_target`: NESTML → C++ → NEST module); **NESTML Server prototype** ([repository](NEST_AI_prototypes.md#nestml-codium), Flask, port 52426, routes `/generateModels`, `/getSpecs`, `/models`, `/modules`); **`nestml-codium` prototype** (applicants' own: versioned workspace, pynestml validator, generation check with the Python target, official model library and docs, language spec, characterisation without NEST, CodeMirror editor, `nestml-mcp-server`; no NEST build yet) | Installs modules into its own NEST process, not into NEST Server; no sessions (one global module directory); no OpenAPI, no auth; errors not structured for programmatic use; after D12 its compile code moves into `nestml-codium` | GPL-2.0 |
 | **Elephant** | Electrophysiology analysis toolkit | Python library; Elephant Server planned (NEST Desktop proposal), NEAO ontology | No service API yet; analyses not exposed as described tools | BSD-3 |
 | **NEST Desktop** | Web GUI: network graph, parameter editor, activity explorer, code engine | Browser GUI (Vue/TypeScript) talking to NEST Server | Cannot be controlled from outside; no project schema or state API | MIT |
 
@@ -205,8 +205,8 @@ EBRAINS
 
 NEST ecosystem
 - NEST Server repository (source, README, pyproject) — <https://github.com/nest/nest-server>
-- NESTML Server prototype (source, README) — <https://github.com/babsey/nestml-server>
-- `nestml-codium` prototype (applicants' own, local: `prototypes/nestml-codium-workspace`; README and `packages/nestml-codium/PLAN.md`, read 2026-12-09)
+- NESTML Server prototype (source, README) — [location](NEST_AI_prototypes.md#nestml-codium)
+- `nestml-codium` prototype (applicants' own, [location](NEST_AI_prototypes.md#nestml-codium); README and `packages/nestml-codium/PLAN.md`, read 2026-12-09)
 - NEST docs, NEST Server page (main) — <https://github.com/nest/nest-simulator/blob/main/doc/htmldoc/interface_nest/nest_server.rst>
 - NEST Server docs v3.6 — <https://nest-simulator.readthedocs.io/en/v3.6/_sources/connect_nest/nest_server.rst.txt>
 - Linssen et al. 2025, NESTML (Front. Neuroinform.) — <https://www.frontiersin.org/articles/10.3389/fninf.2025.1544143/full>
